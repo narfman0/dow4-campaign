@@ -24,7 +24,7 @@ Spec:
      when        {"at": s} | {"every": s} | {"groupDead": g} | {"allDead": [g, ...]} | {"hqLost": slot}
                  | {"groupDead": g, "gone": true} (also true when its units vanish without dying, as a C'tan may; true for a
                    group that has not spawned yet, so arm it with "on" well after the spawn)
-                 | {"heroDown": g} (heroes are never "dead") | {"near": [x, y], "radius": r, "slot": 1} | {"said": dialog} | {"called": true}
+                 | {"heroDown": g} (a fallen hero is "downed"; not seen firing yet) | {"near": [x, y], "radius": r, "slot": 1} | {"said": dialog} | {"called": true}
      do          {"say": dialog} | {"spawn": [[unit, x, y], ...], "slot": n, "group": g, "attack": [x, y]}
                  | {"order": g, "attack": [x, y]} | {"set": flag} | {"objective": id} | {"on": event} | {"off": event}
                  | {"call": event} | {"message": text, "seconds": s} | {"ping": [x, y]} | {"ai": bool, "slot": n}
@@ -151,7 +151,8 @@ class Mission:
             return {"$type": kind % "ScriptGroupContainsDownedHeroScriptingConditionConfig", **base, "Identifier": "ContainsDownedHero",
                     "ScriptGroupSUID": self.group(c["heroDown"])["SUID"]}
         if "groupDead" in c and any("uniq" in u for u in self.units_of(c["groupDead"])):
-            raise SpecError(f"group '{c['groupDead']}' holds a hero, and heroes never count as dead: use \"heroDown\"")
+            raise SpecError(f"group '{c['groupDead']}' holds a hero; the game keeps fallen heroes as downed, "
+                            "so \"groupDead\" is not proven to fire: use \"heroDown\"")
         if "groupDead" in c:
             return {"$type": kind % "ScriptGroupEmptyScriptingConditionConfig", **base, "Identifier": "ScriptGroupEmpty",
                     "ScriptGroupSUID": self.group(c["groupDead"])["SUID"], "GroupMustExist": not c.get("gone", False)}

@@ -28,8 +28,9 @@ signal from the relay to a foundry with the Marshal's own seal on it, and from t
 ## Open
 
 1. **Play it.** Nobody has. Difficulty and pacing are guesses.
-2. **Full install.** Everything ran in the sandbox on `ai`, which has two of the game's map sets. Loading a campaign
-   save, and removing the plugin with a save present, are untested.
+2. **Full install.** Everything ran in the sandbox on `ai`, which has two of the game's map sets. Untested: a click on Start
+   Campaign (the tests start it from code), difficulties other than Normal, loading a campaign save, and removing the
+   plugin with a save present.
 3. **Voices.** The game looks for a clip named after the dialog line; text-to-speech could fill them. Not tried.
 4. **Shareable form**, see above.
 5. **More missions**: Schism (AdMech against AdMech, canvas `c02m11`) and a three-way finale (`c02m12`) were in the first plan.

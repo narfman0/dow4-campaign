@@ -9,8 +9,8 @@ On `ai`, no window, fast start, game speed 5 (really 1.5 to 4.7). Results in `~/
 | b1-m02 | mission 2, three ordinary squads a minute as a stand-in for a modest player | Victory at 8:49, all 7 waves, 14 squads left |
 | p6-m02 | mission 2, test army sent to the squig pens (before the last waves were cut) | pens reward and Onager arrive; headquarters lost at 7:26 |
 | p7-m02 | same, waves partly cut, base left without defenders | headquarters lost at 6:27 |
-| p7-m03 | mission 3, resonators destroyed, Void Dragon killed in the open by six Knights | Victory at 7:26 |
-| c3-ashes | campaign from the campaign screen, each mission ended by a test trigger | 1, Continue, 2, Continue, 3, Continue, then the game's credits |
+| p7-m03 | mission 3, resonators destroyed, Void Dragon killed in the open by five Knights and an Onager | Victory at 7:26 |
+| c3-ashes | campaign screen opened, campaign started from code (nobody clicked Start Campaign), each mission ended by a test trigger; before mission 2's Gorkanaut wave was trimmed | 1, Continue, 2, Continue, 3, Continue, then the game's credits |
 | l1-m01 | headquarters removed | Defeat |
 | s2-m01, s2-m02, s3-m03 | cutscenes at normal speed | [pictures](img/campaign.jpg) |
 
