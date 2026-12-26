@@ -1,17 +1,12 @@
-# Shared by boxtest.sh and boxcampaign.sh: one run at a time in the sandbox that every session on this machine uses.
+# Shared by boxtest.sh, boxcampaign.sh and batch.sh: one run at a time in the sandbox that every session on this machine uses.
 B=${DOW4_BOX:-$HOME/dow4-test/box1}/game/DawnOfWar4/BepInEx
-running() { pgrep -f '^bash [^ ]*tools/boxrun\.sh' >/dev/null || pgrep -f '^[A-Z]:.*DoW4Test\.exe' >/dev/null; }
-# dow4-factions' boxmatch.sh waits while any command line holds "tools/boxrun.sh", looking every 10 s, and then takes a
-# few seconds to install its packs. So: hold such a command line, wait that long, and give way if a run started meanwhile.
+# Get in line with the rule all sessions share (dow4-factions tools/box_wait.sh), then put up our own reservation, which
+# that rule respects once it is 12 s old and which lasts for a whole batch.
 take_box() {
   [ -z "${BOX_HELD:-}" ] || return 0   # tools/batch.sh holds it for several runs
-  while :; do
-    while running; do sleep 5; done
-    bash -c 'exec -a "campaign holds the sandbox: tools/boxrun.sh" sleep 3600' & HOLD=$!
-    sleep 25
-    running || break
-    kill $HOLD; wait $HOLD 2>/dev/null || true
-  done
+  . "$ROOT/../dow4-factions/tools/box_wait.sh"; box_wait 14400 || exit 3
+  bash -c 'exec -a "campaign holds the sandbox: tools/boxrun.sh" sleep 5400' & HOLD=$!
+  sleep 15; kill "$BOX_MARK" 2>/dev/null || true
 }
 # leave the sandbox with the main checkout's plugins and none of our missions
 leave_box() {

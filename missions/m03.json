@@ -387,9 +387,6 @@
      "group": "court"
     },
     {
-     "on": "lord_dead"
-    },
-    {
      "say": "awake"
     }
    ]
@@ -400,6 +397,9 @@
     "said": "awake"
    },
    "do": [
+    {
+     "on": "lord_dead"
+    },
     {
      "objective": "sleeper"
     },
@@ -436,7 +436,8 @@
   {
    "id": "lord_dead",
    "when": {
-    "groupDead": "lord"
+    "groupDead": "lord",
+    "gone": true
    },
    "on": false,
    "do": [
@@ -554,35 +555,6 @@
    ]
   },
   {
-   "id": "t_lord",
-   "when": {
-    "said": "awake"
-   },
-   "do": [
-    {
-     "order": "ta",
-     "attack": [
-      -266,
-      -64
-     ]
-    },
-    {
-     "order": "tb",
-     "attack": [
-      -266,
-      -64
-     ]
-    },
-    {
-     "order": "tc",
-     "attack": [
-      -266,
-      -64
-     ]
-    }
-   ]
-  },
-  {
    "id": "t_more",
    "when": {
     "every": 60
@@ -666,7 +638,7 @@
    ]
   },
   {
-   "id": "t_lord2",
+   "id": "t_lord",
    "when": {
     "said": "awake"
    },
@@ -676,41 +648,68 @@
       [
        "unit_adm_knightcastellan_standard_default",
        -262,
-       -66
-      ],
-      [
-       "unit_adm_knightcastellan_standard_default",
-       -286,
-       -60
+       110
       ],
       [
        "unit_adm_knightcastellan_standard_default",
        -240,
-       -62
+       112
+      ],
+      [
+       "unit_adm_knightcastellan_standard_default",
+       -250,
+       130
+      ],
+      [
+       "unit_adm_dunecrawler_eradicbeamer_default",
+       -270,
+       125
       ]
      ],
      "slot": 1,
      "group": "nl"
     },
     {
-     "wait": 5
+     "wait": 45
     },
     {
      "order": "nl",
      "attack": [
-      -258,
-      -105
+      -256,
+      60
      ]
     },
     {
-     "wait": 110
-    },
+     "on": "t_lord_more"
+    }
+   ]
+  },
+  {
+   "id": "t_lord_more",
+   "when": {
+    "every": 40
+   },
+   "on": false,
+   "do": [
     {
-     "message": "TEST: removing the enemy's units"
-    },
-    {
-     "killAll": "units",
-     "slot": 2
+     "spawn": [
+      [
+       "unit_adm_knightcastellan_standard_default",
+       -262,
+       110
+      ],
+      [
+       "unit_adm_knightcastellan_standard_default",
+       -240,
+       112
+      ]
+     ],
+     "slot": 1,
+     "group": "nl",
+     "attack": [
+      -256,
+      50
+     ]
     }
    ]
   }

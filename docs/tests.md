@@ -1,17 +1,23 @@
-# Sandbox runs, 2026-12-25
+# Sandbox runs, 2026-12-25 and 26
 
-On `ai`, no window, nobody playing (player 1 stands still, its units defend themselves). Results in `~/dow4-test/runs/<run>`.
+On `ai`, no window, fast start, game speed 5 (really 1.5 to 4.7). Results in `~/dow4-test/runs/<run>`.
+`play` builds add a scripted test army, because nobody is playing; everything else in the mission is as shipped.
 
 | Run | What | Result |
 |---|---|---|
-| cp-01 | stock mission `c02m02` started directly; dump of all battle plans and dialogs | runs, cutscene and dialog play |
-| cp-04 | mission 1, no dialogs yet (hook failed) | objectives, message, wave, second objective, Victory |
-| cp-05 | same | dialogs still silent: timeline files need an `ig_`/`bs_` name |
-| cp-06 | mission 1 with cutscene and dialogs | everything shows ([pictures](img/m01.jpg)); won by the test trigger at 120 s |
-| cp-07 | campaign from the campaign screen | mission 1 won, Continue, mission 2 won, campaign ends; then the menu does not load (sandbox lacks `AP_Common`) |
-| cp-08 | mission 1, own headquarters removed at 120 s | Defeat |
-| cp-09 | mission 2 at full length, no test trigger, game speed 3 | all 4 waves come, won at 7:00 ([pictures](img/m02.jpg)) with two squads left |
+| p6-m01 | mission 1, test army destroys kannon and base | Victory at 5:07: scouts, kannon reward, warboss scene, outro |
+| b1-m02 | mission 2, three ordinary squads a minute as a stand-in for a modest player | Victory at 8:49, all 7 waves, 14 squads left |
+| p6-m02 | mission 2, test army sent to the squig pens (before the last waves were cut) | pens reward and Onager arrive; headquarters lost at 7:26 |
+| p7-m02 | same, waves partly cut, base left without defenders | headquarters lost at 6:27 |
+| p7-m03 | mission 3, resonators destroyed, Void Dragon killed in the open by six Knights | Victory at 7:26 |
+| c3-ashes | campaign from the campaign screen, each mission ended by a test trigger | 1, Continue, 2, Continue, 3, Continue, then the game's credits |
+| l1-m01 | headquarters removed | Defeat |
+| s2-m01, s2-m02, s3-m03 | cutscenes at normal speed | [pictures](img/campaign.jpg) |
 
-What cp-09 says about mission 2: a player who does nothing still wins. The waves have to grow.
+The sandbox lacks a map set the menu preloads (Army Painter); AutoPlay skips that preload there.
 
-"Won by the test trigger" means the run ends itself: nobody has destroyed the Ork base in mission 1.
+## Learned
+
+- The skirmish AI is no stand-in for a player in a campaign mission: it builds Datasmiths and little else.
+- "Nothing happens" at the end of mission 3 was the boss winning. AutoPlay now logs the members of every script group.
+- A won mission could still be lost while its outro played. The compiler switches the defeat off for closing scenes.

@@ -22,6 +22,8 @@ Spec:
   loseWhen       hqLost, groupDead or heroDown (default: player HQ lost); off during a "stay" cutscene
   events         [{id, when, do: [...], on: bool}]     on = armed from the start (default true)
      when        {"at": s} | {"every": s} | {"groupDead": g} | {"allDead": [g, ...]} | {"hqLost": slot}
+                 | {"groupDead": g, "gone": true} (also true when its units vanish without dying, as a C'tan may; true for a
+                   group that has not spawned yet, so arm it with "on" well after the spawn)
                  | {"heroDown": g} (heroes are never "dead") | {"near": [x, y], "radius": r, "slot": 1} | {"said": dialog} | {"called": true}
      do          {"say": dialog} | {"spawn": [[unit, x, y], ...], "slot": n, "group": g, "attack": [x, y]}
                  | {"order": g, "attack": [x, y]} | {"set": flag} | {"objective": id} | {"on": event} | {"off": event}
@@ -152,7 +154,7 @@ class Mission:
             raise SpecError(f"group '{c['groupDead']}' holds a hero, and heroes never count as dead: use \"heroDown\"")
         if "groupDead" in c:
             return {"$type": kind % "ScriptGroupEmptyScriptingConditionConfig", **base, "Identifier": "ScriptGroupEmpty",
-                    "ScriptGroupSUID": self.group(c["groupDead"])["SUID"], "GroupMustExist": True}
+                    "ScriptGroupSUID": self.group(c["groupDead"])["SUID"], "GroupMustExist": not c.get("gone", False)}
         raise SpecError(f"unknown condition {c}")
 
     # ---- actions

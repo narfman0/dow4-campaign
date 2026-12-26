@@ -207,14 +207,9 @@
        12
       ],
       [
-       "unit_ork_meganob_kustomshoota_default",
+       "unit_ork_choppaboy_choppa_default",
        104,
        20
-      ],
-      [
-       "unit_ork_meganob_kustomshoota_default",
-       96,
-       2
       ]
      ],
      "slot": 2,
@@ -270,11 +265,6 @@
      "spawn": [
       [
        "unit_ork_stormboy_choppa_default",
-       -60,
-       150
-      ],
-      [
-       "unit_ork_stormboy_choppa_default",
        -52,
        150
       ],
@@ -307,11 +297,6 @@
        "unit_ork_shootaboy_shoota_default",
        100,
        18
-      ],
-      [
-       "unit_ork_shootaboy_shoota_default",
-       96,
-       2
       ]
      ],
      "slot": 2,
@@ -346,11 +331,6 @@
        20
       ],
       [
-       "unit_ork_meganob_kustomshoota_default",
-       96,
-       2
-      ],
-      [
        "unit_ork_flashgitz_snazzgun_default",
        104,
        4
@@ -373,11 +353,6 @@
       [
        "unit_ork_choppaboy_choppa_default",
        -52,
-       150
-      ],
-      [
-       "unit_ork_choppaboy_choppa_default",
-       -68,
        150
       ]
      ],
@@ -471,70 +446,34 @@
  ],
  "testPlay": [
   {
-   "id": "t_army",
+   "id": "t_buy",
    "when": {
-    "at": 25
+    "every": 60
    },
    "do": [
     {
      "spawn": [
       [
-       "unit_adm_knightcastellan_standard_default",
-       -6,
-       14
-      ],
-      [
-       "unit_adm_knightcastellan_standard_default",
+       "unit_adm_skiranger_galvrifle_default",
        -18,
-       10
+       18
       ],
       [
-       "unit_adm_dunecrawler_eradicbeamer_default",
+       "unit_adm_katabreach_hvyarcrifle_default",
+       -6,
+       16
+      ],
+      [
+       "unit_adm_ironstrider_cognisauto_default",
        -28,
-       22
-      ],
-      [
-       "unit_adm_dunecrawler_eradicbeamer_default",
-       -10,
-       24
+       28
       ]
      ],
      "slot": 1,
-     "group": "tarmy"
-    }
-   ]
-  },
-  {
-   "id": "t_pens",
-   "when": {
-    "at": 110
-   },
-   "do": [
-    {
-     "order": "tarmy",
+     "group": "bought",
      "attack": [
-      -40,
-      -110
-     ]
-    },
-    {
-     "wait": 50
-    },
-    {
-     "order": "tarmy",
-     "attack": [
-      14,
-      -98
-     ]
-    },
-    {
-     "wait": 50
-    },
-    {
-     "order": "tarmy",
-     "attack": [
-      -10,
-      30
+      -8,
+      34
      ]
     }
    ]
