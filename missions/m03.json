@@ -1,0 +1,1094 @@
+{
+ "id": "DesertWasteland_NecronRuins_Ashes_m03",
+ "canvas": "DesertWasteland_NecronRuins_c02m06_TheTomb",
+ "title": "Ashes of the Machine III: The Sleeper",
+ "description": "Three resonators carry the Sleeper's voice. Break them, and it will have to come in person.",
+ "keepUnits": {
+  "1": true,
+  "2": true
+ },
+ "resources": {
+  "Requisition": 1000.0,
+  "Power": 150.0
+ },
+ "startsWithCutscene": true,
+ "testAt": 60,
+ "groups": {
+  "north": [
+   223
+  ],
+  "east": [
+   101
+  ],
+  "west": [
+   100
+  ]
+ },
+ "objectives": [
+  {
+   "id": "north",
+   "text": "Destroy the resonator in the upper halls",
+   "start": true,
+   "at": [
+    -507,
+    255
+   ],
+   "done": {
+    "groupDead": "north"
+   }
+  },
+  {
+   "id": "east",
+   "text": "Destroy the resonator in the eastern crypt",
+   "start": true,
+   "at": [
+    -68,
+    -170
+   ],
+   "done": {
+    "groupDead": "east"
+   }
+  },
+  {
+   "id": "west",
+   "text": "Destroy the resonator in the western crypt",
+   "start": true,
+   "at": [
+    -474,
+    -211
+   ],
+   "done": {
+    "groupDead": "west"
+   }
+  },
+  {
+   "id": "sleeper",
+   "text": "Destroy the Sleeper",
+   "start": false,
+   "win": true,
+   "at": [
+    -268,
+    -110
+   ],
+   "done": {
+    "flag": "silence"
+   }
+  }
+ ],
+ "events": [
+  {
+   "id": "intro",
+   "when": {
+    "at": 0
+   },
+   "do": [
+    {
+     "say": "intro"
+    },
+    {
+     "spawn": [
+      [
+       "unit_adm_skimarshaluniq_default",
+       -256,
+       318
+      ],
+      [
+       "unit_adm_katabreach_hvyarcrifle_default",
+       -264,
+       316
+      ],
+      [
+       "unit_adm_dunecrawler_eradicbeamer_default",
+       -240,
+       322
+      ]
+     ],
+     "slot": 1,
+     "group": "cohort"
+    }
+   ]
+  },
+  {
+   "id": "wake1",
+   "when": {
+    "said": "intro"
+   },
+   "do": [
+    {
+     "wait": 120
+    },
+    {
+     "message": "The tomb is stirring"
+    },
+    {
+     "ping": [
+      -240,
+      190
+     ]
+    },
+    {
+     "spawn": [
+      [
+       "unit_nec_warrior_gaussflayer_default",
+       -240,
+       190
+      ],
+      [
+       "unit_nec_warrior_gaussflayer_default",
+       -250,
+       186
+      ],
+      [
+       "unit_nec_scarabs_standard_default",
+       -230,
+       186
+      ]
+     ],
+     "slot": 2,
+     "group": "p1",
+     "attack": [
+      -252,
+      330
+     ]
+    },
+    {
+     "on": "patrol"
+    }
+   ]
+  },
+  {
+   "id": "patrol",
+   "when": {
+    "every": 180
+   },
+   "on": false,
+   "do": [
+    {
+     "ping": [
+      -240,
+      190
+     ]
+    },
+    {
+     "spawn": [
+      [
+       "unit_nec_warrior_gaussflayer_default",
+       -240,
+       190
+      ],
+      [
+       "unit_nec_immortal_gaussblaster_default",
+       -250,
+       186
+      ]
+     ],
+     "slot": 2,
+     "group": "patrol",
+     "attack": [
+      -252,
+      330
+     ]
+    }
+   ]
+  },
+  {
+   "id": "north_dead",
+   "when": {
+    "groupDead": "north"
+   },
+   "do": [
+    {
+     "say": "north"
+    },
+    {
+     "give": "Requisition",
+     "amount": 250
+    },
+    {
+     "spawn": [
+      [
+       "unit_adm_kastelan_incencomb_default",
+       -256,
+       326
+      ]
+     ],
+     "slot": 1,
+     "group": "r1"
+    },
+    {
+     "wait": 10
+    },
+    {
+     "spawn": [
+      [
+       "unit_nec_destroyerskorpekh_blades_default",
+       -430,
+       140
+      ],
+      [
+       "unit_nec_warrior_gaussflayer_default",
+       -438,
+       150
+      ]
+     ],
+     "slot": 2,
+     "group": "c1",
+     "attack": [
+      -490,
+      250
+     ]
+    }
+   ]
+  },
+  {
+   "id": "east_dead",
+   "when": {
+    "groupDead": "east"
+   },
+   "do": [
+    {
+     "say": "east"
+    },
+    {
+     "give": "Requisition",
+     "amount": 250
+    },
+    {
+     "spawn": [
+      [
+       "unit_adm_dunecrawler_eradicbeamer_default",
+       -246,
+       326
+      ]
+     ],
+     "slot": 1,
+     "group": "r2"
+    },
+    {
+     "wait": 10
+    },
+    {
+     "spawn": [
+      [
+       "unit_nec_destroyerskorpekh_blades_default",
+       -60,
+       -10
+      ],
+      [
+       "unit_nec_lychguard_hyperphaseswd_default",
+       -52,
+       -16
+      ]
+     ],
+     "slot": 2,
+     "group": "c2",
+     "attack": [
+      -68,
+      -150
+     ]
+    }
+   ]
+  },
+  {
+   "id": "west_dead",
+   "when": {
+    "groupDead": "west"
+   },
+   "do": [
+    {
+     "say": "west"
+    },
+    {
+     "give": "Requisition",
+     "amount": 250
+    },
+    {
+     "spawn": [
+      [
+       "unit_adm_katabreach_hvyarcrifle_default",
+       -262,
+       326
+      ]
+     ],
+     "slot": 1,
+     "group": "r3"
+    },
+    {
+     "wait": 10
+    },
+    {
+     "spawn": [
+      [
+       "unit_nec_destroyerskorpekh_blades_default",
+       -440,
+       -64
+      ],
+      [
+       "unit_nec_immortal_gaussblaster_default",
+       -464,
+       -88
+      ]
+     ],
+     "slot": 2,
+     "group": "c3",
+     "attack": [
+      -460,
+      -190
+     ]
+    }
+   ]
+  },
+  {
+   "id": "all_dead",
+   "when": {
+    "allDead": [
+     "north",
+     "east",
+     "west"
+    ]
+   },
+   "do": [
+    {
+     "off": "patrol"
+    },
+    {
+     "wait": 14
+    },
+    {
+     "spawn": [
+      [
+       "unit_nec_voiddragon_standard_default",
+       -264,
+       -114
+      ]
+     ],
+     "slot": 2,
+     "group": "lord"
+    },
+    {
+     "spawn": [
+      [
+       "unit_nec_lychguard_hyperphaseswd_default",
+       -280,
+       -118
+      ],
+      [
+       "unit_nec_lychguard_hyperphaseswd_default",
+       -256,
+       -104
+      ],
+      [
+       "unit_nec_monolith_gaussfluxarcs_default",
+       -268,
+       -128
+      ]
+     ],
+     "slot": 2,
+     "group": "court"
+    },
+    {
+     "on": "lord_dead"
+    },
+    {
+     "say": "awake"
+    }
+   ]
+  },
+  {
+   "id": "awake_done",
+   "when": {
+    "said": "awake"
+   },
+   "do": [
+    {
+     "objective": "sleeper"
+    },
+    {
+     "spawn": [
+      [
+       "unit_adm_knightcastellan_standard_default",
+       -252,
+       322
+      ]
+     ],
+     "slot": 1,
+     "group": "knight"
+    },
+    {
+     "wait": 45
+    },
+    {
+     "order": "lord",
+     "attack": [
+      -256,
+      60
+     ]
+    },
+    {
+     "order": "court",
+     "attack": [
+      -256,
+      60
+     ]
+    }
+   ]
+  },
+  {
+   "id": "lord_dead",
+   "when": {
+    "groupDead": "lord"
+   },
+   "on": false,
+   "do": [
+    {
+     "wait": 2
+    },
+    {
+     "say": "outro"
+    }
+   ]
+  },
+  {
+   "id": "finish",
+   "when": {
+    "said": "outro"
+   },
+   "do": [
+    {
+     "set": "silence"
+    }
+   ]
+  }
+ ],
+ "testPlay": [
+  {
+   "id": "t_army",
+   "when": {
+    "at": 45
+   },
+   "do": [
+    {
+     "spawn": [
+      [
+       "unit_adm_knightcastellan_standard_default",
+       -280,
+       316
+      ],
+      [
+       "unit_adm_knightcastellan_standard_default",
+       -290,
+       310
+      ],
+      [
+       "unit_adm_dunecrawler_eradicbeamer_default",
+       -276,
+       308
+      ]
+     ],
+     "slot": 1,
+     "group": "ta"
+    },
+    {
+     "spawn": [
+      [
+       "unit_adm_knightcastellan_standard_default",
+       -226,
+       316
+      ],
+      [
+       "unit_adm_knightcastellan_standard_default",
+       -216,
+       310
+      ],
+      [
+       "unit_adm_dunecrawler_eradicbeamer_default",
+       -232,
+       308
+      ]
+     ],
+     "slot": 1,
+     "group": "tb"
+    },
+    {
+     "spawn": [
+      [
+       "unit_adm_knightcastellan_standard_default",
+       -252,
+       300
+      ],
+      [
+       "unit_adm_knightcastellan_standard_default",
+       -262,
+       296
+      ],
+      [
+       "unit_adm_dunecrawler_eradicbeamer_default",
+       -244,
+       296
+      ]
+     ],
+     "slot": 1,
+     "group": "tc"
+    },
+    {
+     "order": "ta",
+     "attack": [
+      -500,
+      246
+     ]
+    },
+    {
+     "order": "tb",
+     "attack": [
+      -74,
+      -160
+     ]
+    },
+    {
+     "order": "tc",
+     "attack": [
+      -466,
+      -200
+     ]
+    }
+   ]
+  },
+  {
+   "id": "t_lord",
+   "when": {
+    "said": "awake"
+   },
+   "do": [
+    {
+     "order": "ta",
+     "attack": [
+      -266,
+      -64
+     ]
+    },
+    {
+     "order": "tb",
+     "attack": [
+      -266,
+      -64
+     ]
+    },
+    {
+     "order": "tc",
+     "attack": [
+      -266,
+      -64
+     ]
+    }
+   ]
+  },
+  {
+   "id": "t_more",
+   "when": {
+    "every": 60
+   },
+   "do": [
+    {
+     "spawn": [
+      [
+       "unit_adm_knightcastellan_standard_default",
+       -500,
+       215
+      ],
+      [
+       "unit_adm_knightcastellan_standard_default",
+       -485,
+       240
+      ]
+     ],
+     "slot": 1,
+     "group": "na",
+     "attack": [
+      -505,
+      250
+     ]
+    },
+    {
+     "spawn": [
+      [
+       "unit_adm_knightcastellan_standard_default",
+       -80,
+       -145
+      ],
+      [
+       "unit_adm_knightcastellan_standard_default",
+       -60,
+       -140
+      ]
+     ],
+     "slot": 1,
+     "group": "nb",
+     "attack": [
+      -70,
+      -165
+     ]
+    },
+    {
+     "spawn": [
+      [
+       "unit_adm_knightcastellan_standard_default",
+       -455,
+       -190
+      ],
+      [
+       "unit_adm_knightcastellan_standard_default",
+       -460,
+       -175
+      ]
+     ],
+     "slot": 1,
+     "group": "nc",
+     "attack": [
+      -472,
+      -205
+     ]
+    }
+   ]
+  },
+  {
+   "id": "t_stop",
+   "when": {
+    "allDead": [
+     "north",
+     "east",
+     "west"
+    ]
+   },
+   "do": [
+    {
+     "off": "t_more"
+    }
+   ]
+  },
+  {
+   "id": "t_lord2",
+   "when": {
+    "said": "awake"
+   },
+   "do": [
+    {
+     "spawn": [
+      [
+       "unit_adm_knightcastellan_standard_default",
+       -262,
+       -66
+      ],
+      [
+       "unit_adm_knightcastellan_standard_default",
+       -286,
+       -60
+      ],
+      [
+       "unit_adm_knightcastellan_standard_default",
+       -240,
+       -62
+      ]
+     ],
+     "slot": 1,
+     "group": "nl"
+    },
+    {
+     "wait": 5
+    },
+    {
+     "order": "nl",
+     "attack": [
+      -258,
+      -105
+     ]
+    },
+    {
+     "wait": 110
+    },
+    {
+     "message": "TEST: removing the enemy's units"
+    },
+    {
+     "killAll": "units",
+     "slot": 2
+    }
+   ]
+  }
+ ],
+ "dialogs": {
+  "intro": {
+   "cutscene": true,
+   "shots": [
+    {
+     "at": [
+      -252,
+      250
+     ],
+     "to": [
+      -252,
+      322
+     ],
+     "rot": [
+      180,
+      160
+     ],
+     "zoom": [
+      1.0,
+      0.55
+     ],
+     "tilt": [
+      -6,
+      -20
+     ],
+     "seconds": 9
+    },
+    {
+     "at": [
+      -440,
+      170
+     ],
+     "to": [
+      -500,
+      248
+     ],
+     "rot": [
+      -60,
+      -20
+     ],
+     "zoom": [
+      0.9,
+      0.5
+     ],
+     "tilt": [
+      -12,
+      -20
+     ],
+     "seconds": 6
+    },
+    {
+     "at": [
+      -110,
+      -120
+     ],
+     "to": [
+      -72,
+      -164
+     ],
+     "rot": [
+      60,
+      100
+     ],
+     "zoom": [
+      0.9,
+      0.5
+     ],
+     "tilt": [
+      -12,
+      -20
+     ],
+     "seconds": 6
+    },
+    {
+     "at": [
+      -268,
+      -40
+     ],
+     "to": [
+      -284,
+      -180
+     ],
+     "rot": [
+      0,
+      0
+     ],
+     "zoom": [
+      1.0,
+      0.7
+     ],
+     "tilt": [
+      -6,
+      -14
+     ],
+     "seconds": 9
+    }
+   ],
+   "lines": [
+    [
+     "speaker_marshal",
+     "I know these halls. I have never been here, and I know them.",
+     6
+    ],
+    [
+     "speaker_magos",
+     "The first Marshal's memory was copied into every Marshal since. Yours is simply waking.",
+     7
+    ],
+    [
+     "speaker_marshal",
+     "Three resonators. They carry its voice.",
+     4
+    ],
+    [
+     "speaker_magos",
+     "Break them and it can no longer call.",
+     4
+    ],
+    [
+     "speaker_marshal",
+     "And then?",
+     2
+    ],
+    [
+     "speaker_magos",
+     "Then it will have to come up and ask in person.",
+     5
+    ]
+   ]
+  },
+  "north": {
+   "lines": [
+    [
+     "speaker_magos",
+     "The upper resonator is dark. A Kastelan has reached your landing site.",
+     5
+    ]
+   ]
+  },
+  "east": {
+   "lines": [
+    [
+     "speaker_marshal",
+     "The eastern crypt is quiet.",
+     3
+    ],
+    [
+     "speaker_magos",
+     "The Orks have gone silent as well. All of them. Reinforcements are down.",
+     5
+    ]
+   ]
+  },
+  "west": {
+   "lines": [
+    [
+     "speaker_magos",
+     "Western resonator destroyed. More Breachers for you, Marshal.",
+     4
+    ]
+   ]
+  },
+  "awake": {
+   "cutscene": true,
+   "shots": [
+    {
+     "at": [
+      -268,
+      -30
+     ],
+     "to": [
+      -268,
+      -90
+     ],
+     "rot": [
+      0,
+      0
+     ],
+     "zoom": [
+      1.0,
+      0.6
+     ],
+     "tilt": [
+      -6,
+      -16
+     ],
+     "seconds": 7
+    },
+    {
+     "at": [
+      -262,
+      -106
+     ],
+     "to": [
+      -264,
+      -114
+     ],
+     "rot": [
+      160,
+      200
+     ],
+     "zoom": [
+      0.6,
+      0.42
+     ],
+     "tilt": [
+      -20,
+      -14
+     ],
+     "seconds": 9
+    },
+    {
+     "at": [
+      -258,
+      310
+     ],
+     "to": [
+      -252,
+      324
+     ],
+     "rot": [
+      -30,
+      -70
+     ],
+     "zoom": [
+      0.7,
+      0.5
+     ],
+     "tilt": [
+      -14,
+      -20
+     ],
+     "seconds": 7
+    }
+   ],
+   "lines": [
+    [
+     null,
+     "",
+     2
+    ],
+    [
+     "speaker_voices",
+     "Marshal. You are late by four thousand years.",
+     5
+    ],
+    [
+     "speaker_voices",
+     "You pray to me every morning. You have only forgotten my name.",
+     6
+    ],
+    [
+     "speaker_marshal",
+     "I came to check the lock.",
+     3
+    ],
+    [
+     "speaker_magos",
+     "Kill it, Marshal. Quickly. Before I start to agree with it.",
+     5
+    ]
+   ]
+  },
+  "outro": {
+   "cutscene": true,
+   "stay": true,
+   "shots": [
+    {
+     "at": [
+      -266,
+      -60
+     ],
+     "to": [
+      -268,
+      -108
+     ],
+     "rot": [
+      30,
+      0
+     ],
+     "zoom": [
+      0.9,
+      0.5
+     ],
+     "tilt": [
+      -10,
+      -22
+     ],
+     "seconds": 8
+    },
+    {
+     "at": [
+      -252,
+      322
+     ],
+     "to": [
+      -252,
+      352
+     ],
+     "rot": [
+      180,
+      140
+     ],
+     "zoom": [
+      0.5,
+      0.7
+     ],
+     "tilt": [
+      -20,
+      -12
+     ],
+     "seconds": 9
+    },
+    {
+     "at": [
+      -272,
+      -60
+     ],
+     "to": [
+      -288,
+      -185
+     ],
+     "rot": [
+      0,
+      0
+     ],
+     "zoom": [
+      0.9,
+      0.5
+     ],
+     "tilt": [
+      -12,
+      -20
+     ],
+     "seconds": 10
+    }
+   ],
+   "lines": [
+    [
+     "speaker_marshal",
+     "It is done. The Sleeper is broken.",
+     4
+    ],
+    [
+     "speaker_magos",
+     "This shard of it. The relay, the foundry and the tomb are silent.",
+     6
+    ],
+    [
+     "speaker_marshal",
+     "Good. Seal it again.",
+     3
+    ],
+    [
+     "speaker_magos",
+     "Under whose mark?",
+     3
+    ],
+    [
+     "speaker_marshal",
+     "Mine. Someone will need to find it.",
+     4
+    ],
+    [
+     null,
+     "",
+     2
+    ],
+    [
+     "speaker_magos",
+     "Marshal. The relay is asking for the next one.",
+     5
+    ]
+   ]
+  }
+ }
+}

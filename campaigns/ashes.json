@@ -9,12 +9,16 @@
   {
    "scenario": "HiveCity_Manufactorum_Ashes_m02",
    "region": 13
+  },
+  {
+   "scenario": "DesertWasteland_NecronRuins_Ashes_m03",
+   "region": 14
   }
  ],
  "texts": {
   "": "Ashes of the Machine",
   "_title": "Ashes of the Machine",
   "_faction_title": "Adeptus Mechanicus",
-  "_description": "A relay silent for four thousand years calls a Skitarii cohort by name."
+  "_description": "A relay that has been silent for four thousand years calls a Skitarii cohort by name. Three missions."
  }
 }

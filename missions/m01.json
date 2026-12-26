@@ -2,7 +2,7 @@
  "id": "DesertWasteland_BarrenFrontline_Ashes_m01",
  "canvas": "DesertWasteland_BarrenFrontline_c02m02_ForwardBaseFabrication",
  "title": "Ashes of the Machine I: Dead Signal",
- "description": "A recovery cohort lands on a relay that should not be transmitting. The Orks found it first.",
+ "description": "A relay that has been silent for four thousand years calls a Skitarii cohort by name. The Orks reached it first.",
  "keepUnits": {
   "1": true,
   "2": true
@@ -11,26 +11,46 @@
   "Requisition": 600.0,
   "Power": 50.0
  },
+ "startsWithCutscene": true,
  "testAt": 120,
+ "groups": {
+  "kannon": [
+   9300
+  ]
+ },
  "objectives": [
   {
    "id": "hold",
-   "text": "Hold the relay against the Ork scouts",
-   "level": "primary",
+   "text": "Hold the landing site against the Ork scouts",
    "start": true,
-   "win": false,
    "done": {
-    "flag": "relay_held"
+    "flag": "held"
    }
   },
   {
    "id": "camp",
    "text": "Destroy the Ork headquarters",
-   "level": "primary",
    "start": false,
    "win": true,
+   "at": [
+    35,
+    -395
+   ],
    "done": {
-    "hqLost": 2
+    "flag": "camp_done"
+   }
+  },
+  {
+   "id": "kannon",
+   "text": "Silence the Mega-Kannon to stop the raids",
+   "level": "secondary",
+   "start": false,
+   "at": [
+    178,
+    -231
+   ],
+   "done": {
+    "groupDead": "kannon"
    }
   }
  ],
@@ -38,7 +58,7 @@
   {
    "id": "intro",
    "when": {
-    "at": 2
+    "at": 0
    },
    "do": [
     {
@@ -51,51 +71,75 @@
    ]
   },
   {
-   "id": "wave1",
+   "id": "scouts",
    "when": {
-    "at": 30
+    "said": "intro"
    },
    "do": [
     {
-     "message": "Orks approaching from the south"
+     "wait": 15
+    },
+    {
+     "message": "Ork scouts on the ridge road"
+    },
+    {
+     "ping": [
+      266,
+      -145
+     ]
     },
     {
      "spawn": [
       [
        "unit_ork_shootaboy_shoota_default",
-       300,
-       -130
+       266,
+       -145
       ],
       [
        "unit_ork_choppaboy_choppa_default",
-       306,
-       -124
+       260,
+       -133
+      ],
+      [
+       "unit_ork_gretchin_blasta_default",
+       256,
+       -143
       ]
      ],
      "slot": 2,
-     "group": "wave1",
+     "group": "scouts",
      "attack": [
       352,
       -68
      ]
     },
     {
-     "on": "wave1_dead"
+     "on": "scouts_dead"
     }
    ]
   },
   {
-   "id": "wave1_dead",
+   "id": "scouts_dead",
    "when": {
-    "groupDead": "wave1"
+    "groupDead": "scouts"
    },
    "on": false,
    "do": [
     {
-     "set": "relay_held"
+     "set": "held"
     },
     {
      "say": "held"
+    },
+    {
+     "objective": "camp"
+    },
+    {
+     "objective": "kannon"
+    },
+    {
+     "ai": true,
+     "slot": 2
     },
     {
      "spawn": [
@@ -109,11 +153,258 @@
      "group": "onager"
     },
     {
-     "objective": "camp"
+     "on": "raid"
     },
     {
-     "ai": true,
-     "slot": 2
+     "on": "boss"
+    }
+   ]
+  },
+  {
+   "id": "raid",
+   "when": {
+    "every": 150
+   },
+   "on": false,
+   "do": [
+    {
+     "message": "The Mega-Kannon covers another raid"
+    },
+    {
+     "ping": [
+      222,
+      -212
+     ]
+    },
+    {
+     "spawn": [
+      [
+       "unit_ork_shootaboy_shoota_default",
+       222,
+       -212
+      ],
+      [
+       "unit_ork_choppaboy_choppa_default",
+       214,
+       -204
+      ]
+     ],
+     "slot": 2,
+     "group": "raid",
+     "attack": [
+      352,
+      -68
+     ]
+    }
+   ]
+  },
+  {
+   "id": "kannon_dead",
+   "when": {
+    "groupDead": "kannon"
+   },
+   "do": [
+    {
+     "off": "raid"
+    },
+    {
+     "say": "kannon"
+    },
+    {
+     "give": "Requisition",
+     "amount": 250
+    },
+    {
+     "spawn": [
+      [
+       "unit_adm_katabreach_hvyarcrifle_default",
+       360,
+       -62
+      ]
+     ],
+     "slot": 1,
+     "group": "breachers"
+    }
+   ]
+  },
+  {
+   "id": "boss",
+   "when": {
+    "near": [
+     100,
+     -320
+    ],
+    "radius": 75
+   },
+   "on": false,
+   "do": [
+    {
+     "spawn": [
+      [
+       "unit_ork_warbossuniq_default",
+       92,
+       -352
+      ],
+      [
+       "unit_ork_meganob_kustomshoota_default",
+       100,
+       -360
+      ],
+      [
+       "unit_ork_meganob_kustomshoota_default",
+       84,
+       -344
+      ]
+     ],
+     "slot": 2,
+     "group": "boss"
+    },
+    {
+     "say": "boss"
+    }
+   ]
+  },
+  {
+   "id": "boss_go",
+   "when": {
+    "said": "boss"
+   },
+   "do": [
+    {
+     "order": "boss",
+     "attack": [
+      120,
+      -324
+     ]
+    }
+   ]
+  },
+  {
+   "id": "camp_down",
+   "when": {
+    "hqLost": 2
+   },
+   "do": [
+    {
+     "off": "raid"
+    },
+    {
+     "off": "boss"
+    },
+    {
+     "wait": 2
+    },
+    {
+     "say": "outro"
+    }
+   ]
+  },
+  {
+   "id": "finish",
+   "when": {
+    "said": "outro"
+   },
+   "do": [
+    {
+     "set": "camp_done"
+    }
+   ]
+  }
+ ],
+ "testPlay": [
+  {
+   "id": "t_army",
+   "when": {
+    "at": 25
+   },
+   "do": [
+    {
+     "spawn": [
+      [
+       "unit_adm_knightcastellan_standard_default",
+       340,
+       -90
+      ],
+      [
+       "unit_adm_knightcastellan_standard_default",
+       330,
+       -100
+      ],
+      [
+       "unit_adm_dunecrawler_eradicbeamer_default",
+       350,
+       -96
+      ],
+      [
+       "unit_adm_dunecrawler_eradicbeamer_default",
+       342,
+       -104
+      ]
+     ],
+     "slot": 1,
+     "group": "tarmy"
+    },
+    {
+     "wait": 15
+    },
+    {
+     "order": "tarmy",
+     "attack": [
+      186,
+      -226
+     ]
+    }
+   ]
+  },
+  {
+   "id": "t_camp",
+   "when": {
+    "groupDead": "kannon"
+   },
+   "do": [
+    {
+     "order": "tarmy",
+     "attack": [
+      60,
+      -372
+     ]
+    },
+    {
+     "on": "t_more"
+    }
+   ]
+  },
+  {
+   "id": "t_more",
+   "when": {
+    "every": 40
+   },
+   "on": false,
+   "do": [
+    {
+     "spawn": [
+      [
+       "unit_adm_knightcastellan_standard_default",
+       108,
+       -322
+      ],
+      [
+       "unit_adm_knightcastellan_standard_default",
+       124,
+       -330
+      ],
+      [
+       "unit_adm_knightcastellan_standard_default",
+       92,
+       -318
+      ]
+     ],
+     "slot": 1,
+     "group": "tmore",
+     "attack": [
+      50,
+      -380
+     ]
     }
    ]
   }
@@ -121,30 +412,102 @@
  "dialogs": {
   "intro": {
    "cutscene": true,
-   "camera": [
-    [
-     374,
-     -42,
-     1.0,
-     6
-    ],
-    [
-     300,
-     -130,
-     1.0,
-     6
-    ]
+   "shots": [
+    {
+     "at": [
+      334,
+      -80
+     ],
+     "to": [
+      352,
+      -64
+     ],
+     "rot": [
+      -150,
+      -120
+     ],
+     "zoom": [
+      1.0,
+      0.6
+     ],
+     "tilt": [
+      -10,
+      -18
+     ],
+     "seconds": 10
+    },
+    {
+     "at": [
+      206,
+      -218
+     ],
+     "to": [
+      180,
+      -230
+     ],
+     "rot": [
+      60,
+      90
+     ],
+     "zoom": [
+      0.8,
+      0.45
+     ],
+     "tilt": [
+      -15,
+      -20
+     ],
+     "seconds": 8
+    },
+    {
+     "at": [
+      92,
+      -352
+     ],
+     "to": [
+      42,
+      -388
+     ],
+     "rot": [
+      -60,
+      -40
+     ],
+     "zoom": [
+      0.9,
+      0.6
+     ],
+     "tilt": [
+      -12,
+      -18
+     ],
+     "seconds": 8
+    }
    ],
    "lines": [
     [
      "speaker_marshal",
-     "Relay Theta-Nine has been silent for four thousand years. Tonight it asked for us by name.",
+     "Relay Theta-Nine has been silent for four thousand years. Tonight it asked for this cohort by name.",
      6
     ],
     [
      "speaker_magos",
-     "Then something answered before we did. Greenskin engines, bearing south.",
-     6
+     "By designation, Marshal. Unit by unit. Including those not yet built.",
+     4
+    ],
+    [
+     "speaker_marshal",
+     "And the greenskins heard it too.",
+     3
+    ],
+    [
+     "speaker_magos",
+     "They have dragged a Mega-Kannon to the ridge. They mean to keep what they found.",
+     5
+    ],
+    [
+     "speaker_marshal",
+     "Then we remove them. Cohort: advance.",
+     4
     ]
    ]
   },
@@ -152,13 +515,169 @@
    "lines": [
     [
      "speaker_marshal",
-     "Scouts purged. Their camp is still between us and the signal.",
+     "Scouts purged. Their camp still stands between us and the signal.",
      5
     ],
     [
      "speaker_magos",
-     "An Onager is walking down from the lander. Spend it well.",
+     "An Onager is walking down from the lander. The kannon first, if you value your infantry.",
+     6
+    ]
+   ]
+  },
+  "kannon": {
+   "lines": [
+    [
+     "speaker_magos",
+     "Kannon silenced. Without it they will not cross the ridge again.",
+     5
+    ],
+    [
+     "speaker_marshal",
+     "Breachers, forward.",
+     2
+    ]
+   ]
+  },
+  "boss": {
+   "cutscene": true,
+   "shots": [
+    {
+     "at": [
+      78,
+      -356
+     ],
+     "to": [
+      92,
+      -352
+     ],
+     "rot": [
+      120,
+      160
+     ],
+     "zoom": [
+      0.6,
+      0.4
+     ],
+     "tilt": [
+      -22,
+      -20
+     ],
+     "seconds": 7
+    },
+    {
+     "at": [
+      88,
+      -354
+     ],
+     "to": [
+      94,
+      -350
+     ],
+     "rot": [
+      -10,
+      20
+     ],
+     "zoom": [
+      0.5,
+      0.35
+     ],
+     "tilt": [
+      -20,
+      -22
+     ],
+     "seconds": 6
+    }
+   ],
+   "lines": [
+    [
+     "speaker_ork",
+     "Oi! Dis talky-box iz OURS! It tells da boss fings!",
+     5
+    ],
+    [
+     "speaker_marshal",
+     "It speaks to them as well.",
+     3
+    ],
+    [
+     "speaker_magos",
+     "No, Marshal. It speaks through them.",
      4
+    ]
+   ]
+  },
+  "outro": {
+   "cutscene": true,
+   "stay": true,
+   "shots": [
+    {
+     "at": [
+      34,
+      -392
+     ],
+     "to": [
+      52,
+      -374
+     ],
+     "rot": [
+      0,
+      50
+     ],
+     "zoom": [
+      0.5,
+      0.9
+     ],
+     "tilt": [
+      -20,
+      -12
+     ],
+     "seconds": 9
+    },
+    {
+     "at": [
+      346,
+      -70
+     ],
+     "to": [
+      366,
+      -50
+     ],
+     "rot": [
+      -150,
+      -170
+     ],
+     "zoom": [
+      0.8,
+      0.6
+     ],
+     "tilt": [
+      -14,
+      -18
+     ],
+     "seconds": 11
+    }
+   ],
+   "lines": [
+    [
+     "speaker_marshal",
+     "The camp is ash. Report on the relay.",
+     4
+    ],
+    [
+     "speaker_magos",
+     "It has stopped calling us. It is giving a location instead: a foundry, sealed since before the relay fell silent.",
+     7
+    ],
+    [
+     "speaker_marshal",
+     "Whose foundry?",
+     2
+    ],
+    [
+     "speaker_magos",
+     "Ours. The seal carries your mark, Marshal.",
+     5
     ]
    ]
   }

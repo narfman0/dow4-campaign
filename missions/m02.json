@@ -2,24 +2,44 @@
  "id": "HiveCity_Manufactorum_Ashes_m02",
  "canvas": "HiveCity_Manufactorum_c02m13_ManufactorumDefence",
  "title": "Ashes of the Machine II: The Foundry Gate",
- "description": "The signal's twin sits in a Manufactorum the Orks have half eaten. Hold the gate until the archive is copied.",
+ "description": "The foundry's archive knows why the relay called. Copying it takes eight minutes. The Orks will not wait eight minutes.",
  "keepUnits": {
   "1": true,
   "2": true
  },
  "resources": {
-  "Requisition": 700.0,
-  "Power": 80.0
+  "Requisition": 800.0,
+  "Power": 100.0
  },
- "testAt": 40,
+ "startsWithCutscene": true,
+ "testAt": 60,
+ "groups": {
+  "pens": [
+   1763,
+   60079
+  ]
+ },
  "objectives": [
   {
    "id": "copy",
-   "text": "Hold the foundry until the archive is copied (7 minutes)",
+   "text": "Hold the foundry until the archive is copied (8 minutes)",
    "start": true,
    "win": true,
    "done": {
     "flag": "copied"
+   }
+  },
+  {
+   "id": "pens",
+   "text": "Burn the two squig pens at the southern yards",
+   "level": "secondary",
+   "start": false,
+   "at": [
+    -15,
+    -104
+   ],
+   "done": {
+    "groupDead": "pens"
    }
   }
  ],
@@ -27,7 +47,7 @@
   {
    "id": "intro",
    "when": {
-    "at": 2
+    "at": 0
    },
    "do": [
     {
@@ -36,25 +56,39 @@
    ]
   },
   {
-   "id": "wave1",
+   "id": "clock",
    "when": {
-    "at": 45
+    "said": "intro"
    },
    "do": [
     {
-     "message": "Attack from the north"
+     "wait": 30
+    },
+    {
+     "message": "Archive copy: 5 %. Orks at the east gate"
+    },
+    {
+     "ping": [
+      100,
+      10
+     ]
     },
     {
      "spawn": [
       [
        "unit_ork_choppaboy_choppa_default",
-       60,
-       150
+       100,
+       10
       ],
       [
        "unit_ork_shootaboy_shoota_default",
-       68,
-       150
+       100,
+       18
+      ],
+      [
+       "unit_ork_choppaboy_choppa_default",
+       96,
+       2
       ]
      ],
      "slot": 2,
@@ -63,34 +97,43 @@
       -10,
       40
      ]
-    }
-   ]
-  },
-  {
-   "id": "wave2",
-   "when": {
-    "at": 130
-   },
-   "do": [
+    },
     {
-     "message": "Attack from the east"
+     "objective": "pens"
+    },
+    {
+     "wait": 70
+    },
+    {
+     "message": "Archive copy: 20 %. Orks from the northern halls"
+    },
+    {
+     "ping": [
+      -60,
+      150
+     ]
     },
     {
      "spawn": [
       [
-       "unit_ork_choppaboy_choppa_default",
-       100,
-       10
+       "unit_ork_stormboy_choppa_default",
+       -60,
+       150
       ],
       [
        "unit_ork_shootaboy_shoota_default",
-       100,
-       18
+       -52,
+       150
       ],
       [
-       "unit_ork_stormboy_choppa_default",
-       96,
-       2
+       "unit_ork_choppaboy_choppa_default",
+       -68,
+       150
+      ],
+      [
+       "unit_ork_shootaboy_shoota_default",
+       -60,
+       142
       ]
      ],
      "slot": 2,
@@ -99,56 +142,40 @@
       -10,
       40
      ]
-    }
-   ]
-  },
-  {
-   "id": "half",
-   "when": {
-    "at": 210
-   },
-   "do": [
-    {
-     "say": "half"
     },
     {
-     "spawn": [
-      [
-       "unit_adm_katadestroy_gravcannon_default",
-       -30,
-       20
-      ]
-     ],
-     "slot": 1,
-     "group": "help"
-    }
-   ]
-  },
-  {
-   "id": "wave3",
-   "when": {
-    "at": 240
-   },
-   "do": [
+     "wait": 70
+    },
     {
-     "message": "Attack from the north and east"
+     "message": "Archive copy: 35 %"
+    },
+    {
+     "ping": [
+      100,
+      10
+     ]
     },
     {
      "spawn": [
       [
        "unit_ork_deffdread_bigshoota_default",
-       62,
-       152
-      ],
-      [
-       "unit_ork_choppaboy_choppa_default",
        100,
        10
       ],
       [
-       "unit_ork_shootaboy_shoota_default",
+       "unit_ork_choppaboy_choppa_default",
        100,
        18
+      ],
+      [
+       "unit_ork_choppaboy_choppa_default",
+       96,
+       2
+      ],
+      [
+       "unit_ork_stormboy_choppa_default",
+       104,
+       4
       ]
      ],
      "slot": 2,
@@ -157,54 +184,283 @@
       -10,
       40
      ]
+    },
+    {
+     "wait": 60
+    },
+    {
+     "call": "middle"
     }
    ]
   },
   {
-   "id": "wave4",
+   "id": "middle",
    "when": {
-    "at": 340
+    "called": true
    },
    "do": [
     {
-     "message": "Everything they have"
+     "spawn": [
+      [
+       "unit_ork_gorkanaut_megashoota_default",
+       98,
+       12
+      ],
+      [
+       "unit_ork_meganob_kustomshoota_default",
+       104,
+       20
+      ],
+      [
+       "unit_ork_meganob_kustomshoota_default",
+       96,
+       2
+      ]
+     ],
+     "slot": 2,
+     "group": "gork"
+    },
+    {
+     "say": "middle"
+    }
+   ]
+  },
+  {
+   "id": "after_middle",
+   "when": {
+    "said": "middle"
+   },
+   "do": [
+    {
+     "order": "gork",
+     "attack": [
+      -10,
+      40
+     ]
+    },
+    {
+     "spawn": [
+      [
+       "unit_adm_kastelan_incencomb_default",
+       -24,
+       22
+      ],
+      [
+       "unit_adm_kastelan_incencomb_default",
+       -14,
+       16
+      ]
+     ],
+     "slot": 1,
+     "group": "robots"
+    },
+    {
+     "wait": 60
+    },
+    {
+     "message": "Archive copy: 65 %. Both gates"
+    },
+    {
+     "ping": [
+      -60,
+      150
+     ]
+    },
+    {
+     "spawn": [
+      [
+       "unit_ork_stormboy_choppa_default",
+       -60,
+       150
+      ],
+      [
+       "unit_ork_stormboy_choppa_default",
+       -52,
+       150
+      ],
+      [
+       "unit_ork_choppaboy_choppa_default",
+       -68,
+       150
+      ],
+      [
+       "unit_ork_meganob_kustomshoota_default",
+       -60,
+       142
+      ]
+     ],
+     "slot": 2,
+     "group": "w5",
+     "attack": [
+      -10,
+      40
+     ]
+    },
+    {
+     "spawn": [
+      [
+       "unit_ork_deffdread_bigshoota_default",
+       100,
+       10
+      ],
+      [
+       "unit_ork_shootaboy_shoota_default",
+       100,
+       18
+      ],
+      [
+       "unit_ork_shootaboy_shoota_default",
+       96,
+       2
+      ]
+     ],
+     "slot": 2,
+     "group": "w5",
+     "attack": [
+      -10,
+      40
+     ]
+    },
+    {
+     "wait": 70
+    },
+    {
+     "message": "Archive copy: 80 %. Everything they have"
+    },
+    {
+     "ping": [
+      100,
+      10
+     ]
     },
     {
      "spawn": [
       [
        "unit_ork_gunwagon_kannon_default",
-       62,
-       152
+       98,
+       12
       ],
       [
        "unit_ork_meganob_kustomshoota_default",
-       70,
+       104,
+       20
+      ],
+      [
+       "unit_ork_meganob_kustomshoota_default",
+       96,
+       2
+      ],
+      [
+       "unit_ork_flashgitz_snazzgun_default",
+       104,
+       4
+      ]
+     ],
+     "slot": 2,
+     "group": "w6",
+     "attack": [
+      -10,
+      40
+     ]
+    },
+    {
+     "spawn": [
+      [
+       "unit_ork_deffdread_bigshoota_default",
+       -60,
        150
       ],
+      [
+       "unit_ork_choppaboy_choppa_default",
+       -52,
+       150
+      ],
+      [
+       "unit_ork_choppaboy_choppa_default",
+       -68,
+       150
+      ]
+     ],
+     "slot": 2,
+     "group": "w6",
+     "attack": [
+      -10,
+      40
+     ]
+    },
+    {
+     "wait": 70
+    },
+    {
+     "message": "Archive copy: 95 %"
+    },
+    {
+     "spawn": [
       [
        "unit_ork_stormboy_choppa_default",
        100,
        10
       ],
       [
-       "unit_ork_choppaboy_choppa_default",
+       "unit_ork_stormboy_choppa_default",
        100,
        18
+      ],
+      [
+       "unit_ork_choppaboy_choppa_default",
+       96,
+       2
       ]
      ],
      "slot": 2,
-     "group": "w4",
+     "group": "w7",
      "attack": [
       -10,
       40
      ]
+    },
+    {
+     "wait": 30
+    },
+    {
+     "say": "outro"
     }
    ]
   },
   {
-   "id": "copied",
+   "id": "pens_dead",
    "when": {
-    "at": 420
+    "groupDead": "pens"
+   },
+   "do": [
+    {
+     "say": "pens"
+    },
+    {
+     "give": "Requisition",
+     "amount": 300
+    },
+    {
+     "give": "Power",
+     "amount": 60
+    },
+    {
+     "spawn": [
+      [
+       "unit_adm_dunecrawler_eradicbeamer_default",
+       -26,
+       26
+      ]
+     ],
+     "slot": 1,
+     "group": "onager"
+    }
+   ]
+  },
+  {
+   "id": "finish",
+   "when": {
+    "said": "outro"
    },
    "do": [
     {
@@ -213,42 +469,337 @@
    ]
   }
  ],
+ "testPlay": [
+  {
+   "id": "t_army",
+   "when": {
+    "at": 25
+   },
+   "do": [
+    {
+     "spawn": [
+      [
+       "unit_adm_knightcastellan_standard_default",
+       -6,
+       14
+      ],
+      [
+       "unit_adm_knightcastellan_standard_default",
+       -18,
+       10
+      ],
+      [
+       "unit_adm_dunecrawler_eradicbeamer_default",
+       -28,
+       22
+      ],
+      [
+       "unit_adm_dunecrawler_eradicbeamer_default",
+       -10,
+       24
+      ]
+     ],
+     "slot": 1,
+     "group": "tarmy"
+    }
+   ]
+  },
+  {
+   "id": "t_pens",
+   "when": {
+    "at": 110
+   },
+   "do": [
+    {
+     "order": "tarmy",
+     "attack": [
+      -40,
+      -110
+     ]
+    },
+    {
+     "wait": 50
+    },
+    {
+     "order": "tarmy",
+     "attack": [
+      14,
+      -98
+     ]
+    },
+    {
+     "wait": 50
+    },
+    {
+     "order": "tarmy",
+     "attack": [
+      -10,
+      30
+     ]
+    }
+   ]
+  }
+ ],
  "dialogs": {
   "intro": {
    "cutscene": true,
-   "camera": [
-    [
-     -1,
-     49,
-     1.0,
-     5
-    ],
-    [
-     62,
-     150,
-     1.0,
-     5
-    ]
+   "shots": [
+    {
+     "at": [
+      -60,
+      20
+     ],
+     "to": [
+      -4,
+      44
+     ],
+     "rot": [
+      -130,
+      -170
+     ],
+     "zoom": [
+      1.0,
+      0.6
+     ],
+     "tilt": [
+      -8,
+      -18
+     ],
+     "seconds": 11
+    },
+    {
+     "at": [
+      60,
+      -60
+     ],
+     "to": [
+      96,
+      -20
+     ],
+     "rot": [
+      40,
+      80
+     ],
+     "zoom": [
+      0.9,
+      0.6
+     ],
+     "tilt": [
+      -12,
+      -18
+     ],
+     "seconds": 7
+    },
+    {
+     "at": [
+      -24,
+      22
+     ],
+     "to": [
+      -6,
+      34
+     ],
+     "rot": [
+      -140,
+      -165
+     ],
+     "zoom": [
+      0.55,
+      0.75
+     ],
+     "tilt": [
+      -22,
+      -14
+     ],
+     "seconds": 7
+    }
    ],
    "lines": [
     [
      "speaker_magos",
-     "The archive is intact. Copying it will take time we do not have.",
+     "The seal opened for you, Marshal. The archive beneath is intact.",
      5
     ],
     [
      "speaker_marshal",
-     "Then we shall take the time from the Orks.",
+     "I have never stood here.",
+     3
+    ],
+    [
+     "speaker_magos",
+     "The records disagree. I need eight minutes to copy them.",
      5
+    ],
+    [
+     "speaker_marshal",
+     "The greenskins followed the signal. They are already in the yards.",
+     5
+    ],
+    [
+     "speaker_magos",
+     "Then buy me the eight minutes.",
+     4
     ]
    ]
   },
-  "half": {
+  "middle": {
+   "cutscene": true,
+   "shots": [
+    {
+     "at": [
+      106,
+      24
+     ],
+     "to": [
+      98,
+      12
+     ],
+     "rot": [
+      60,
+      110
+     ],
+     "zoom": [
+      0.7,
+      0.4
+     ],
+     "tilt": [
+      -10,
+      -24
+     ],
+     "seconds": 7
+    },
+    {
+     "at": [
+      -34,
+      30
+     ],
+     "to": [
+      -18,
+      18
+     ],
+     "rot": [
+      -60,
+      -100
+     ],
+     "zoom": [
+      0.6,
+      0.5
+     ],
+     "tilt": [
+      -20,
+      -16
+     ],
+     "seconds": 8
+    }
+   ],
+   "lines": [
+    [
+     "speaker_ork",
+     "GORKANAUT! Stomp da shiny gits!",
+     4
+    ],
+    [
+     "speaker_marshal",
+     "Magos. Tell me you have something large.",
+     4
+    ],
+    [
+     "speaker_magos",
+     "Two Kastelans, asleep in the vault. They answer to your voice. I did not ask them to.",
+     6
+    ]
+   ]
+  },
+  "pens": {
+   "lines": [
+    [
+     "speaker_marshal",
+     "The pens are burning.",
+     3
+    ],
+    [
+     "speaker_magos",
+     "I am diverting the foundry's reserves to you. And an Onager.",
+     4
+    ]
+   ]
+  },
+  "outro": {
+   "cutscene": true,
+   "stay": true,
+   "shots": [
+    {
+     "at": [
+      -10,
+      30
+     ],
+     "to": [
+      -2,
+      48
+     ],
+     "rot": [
+      180,
+      130
+     ],
+     "zoom": [
+      0.8,
+      0.45
+     ],
+     "tilt": [
+      -12,
+      -22
+     ],
+     "seconds": 12
+    },
+    {
+     "at": [
+      -2,
+      48
+     ],
+     "to": [
+      -40,
+      30
+     ],
+     "rot": [
+      130,
+      90
+     ],
+     "zoom": [
+      0.5,
+      1.0
+     ],
+     "tilt": [
+      -22,
+      -8
+     ],
+     "seconds": 12
+    }
+   ],
    "lines": [
     [
      "speaker_magos",
-     "Half the archive is ours. It speaks of a tomb, Marshal. Not a relay.",
-     6
+     "Copied. All of it. Marshal, the relay never called us.",
+     5
+    ],
+    [
+     "speaker_marshal",
+     "It used our names.",
+     2
+    ],
+    [
+     "speaker_magos",
+     "As a key. Four thousand years ago this cohort sealed something beneath the necropolis. It has spent that time learning who locked the door.",
+     9
+    ],
+    [
+     "speaker_marshal",
+     "Then it knows we are coming.",
+     4
+    ],
+    [
+     "speaker_magos",
+     "It asked us to.",
+     3
     ]
    ]
   }
