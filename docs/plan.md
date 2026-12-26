@@ -42,8 +42,9 @@ inside the plugin on the player's own files, as the map recipes already do (step
 | Intro cutscene with camera moves, portrait dialogs during play | works; no voice (no clip exists for our lines) |
 | Campaign entry, mission 1 won, Continue, mission 2 won, end of campaign | works |
 | Autosaves of the campaign | files are written; loading one is not tested |
-| Defeat, and mission 2 at full length | see `docs/tests.md` |
-| Return to the main menu after the last mission | hangs in the sandbox. Its copy of the game lacks a menu scene (`AP_Common`); the same error is in other sandbox runs at start-up. Not tested on a full install |
+| Defeat | works |
+| Mission 2 at full length | works, but too easy: standing still wins with two squads left |
+| Return to the main menu after the last mission | hangs in the sandbox. Its copy of the game lacks a menu scene (`AP_Common`); the same error shows at start-up there without our campaign. Not tested on a full install |
 
 Nobody has played either mission by hand: difficulty, pacing and fun are unknown.
 
