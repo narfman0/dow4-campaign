@@ -1,0 +1,6 @@
+# built missions contain game data
+out/
+__pycache__/
+build/
+obj/
+bin/

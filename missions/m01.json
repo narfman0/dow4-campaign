@@ -1,0 +1,166 @@
+{
+ "id": "DesertWasteland_BarrenFrontline_Ashes_m01",
+ "canvas": "DesertWasteland_BarrenFrontline_c02m02_ForwardBaseFabrication",
+ "title": "Ashes of the Machine I: Dead Signal",
+ "description": "A recovery cohort lands on a relay that should not be transmitting. The Orks found it first.",
+ "keepUnits": {
+  "1": true,
+  "2": true
+ },
+ "resources": {
+  "Requisition": 600.0,
+  "Power": 50.0
+ },
+ "testAt": 120,
+ "objectives": [
+  {
+   "id": "hold",
+   "text": "Hold the relay against the Ork scouts",
+   "level": "primary",
+   "start": true,
+   "win": false,
+   "done": {
+    "flag": "relay_held"
+   }
+  },
+  {
+   "id": "camp",
+   "text": "Destroy the Ork headquarters",
+   "level": "primary",
+   "start": false,
+   "win": true,
+   "done": {
+    "hqLost": 2
+   }
+  }
+ ],
+ "events": [
+  {
+   "id": "intro",
+   "when": {
+    "at": 2
+   },
+   "do": [
+    {
+     "say": "intro"
+    },
+    {
+     "ai": false,
+     "slot": 2
+    }
+   ]
+  },
+  {
+   "id": "wave1",
+   "when": {
+    "at": 30
+   },
+   "do": [
+    {
+     "message": "Orks approaching from the south"
+    },
+    {
+     "spawn": [
+      [
+       "unit_ork_shootaboy_shoota_default",
+       300,
+       -130
+      ],
+      [
+       "unit_ork_choppaboy_choppa_default",
+       306,
+       -124
+      ]
+     ],
+     "slot": 2,
+     "group": "wave1",
+     "attack": [
+      352,
+      -68
+     ]
+    },
+    {
+     "on": "wave1_dead"
+    }
+   ]
+  },
+  {
+   "id": "wave1_dead",
+   "when": {
+    "groupDead": "wave1"
+   },
+   "on": false,
+   "do": [
+    {
+     "set": "relay_held"
+    },
+    {
+     "say": "held"
+    },
+    {
+     "spawn": [
+      [
+       "unit_adm_dunecrawler_eradicbeamer_default",
+       366,
+       -52
+      ]
+     ],
+     "slot": 1,
+     "group": "onager"
+    },
+    {
+     "objective": "camp"
+    },
+    {
+     "ai": true,
+     "slot": 2
+    }
+   ]
+  }
+ ],
+ "dialogs": {
+  "intro": {
+   "cutscene": true,
+   "camera": [
+    [
+     374,
+     -42,
+     1.0,
+     6
+    ],
+    [
+     300,
+     -130,
+     1.0,
+     6
+    ]
+   ],
+   "lines": [
+    [
+     "speaker_marshal",
+     "Relay Theta-Nine has been silent for four thousand years. Tonight it asked for us by name.",
+     6
+    ],
+    [
+     "speaker_magos",
+     "Then something answered before we did. Greenskin engines, bearing south.",
+     6
+    ]
+   ]
+  },
+  "held": {
+   "lines": [
+    [
+     "speaker_marshal",
+     "Scouts purged. Their camp is still between us and the signal.",
+     5
+    ],
+    [
+     "speaker_magos",
+     "An Onager is walking down from the lander. Spend it well.",
+     4
+    ]
+   ]
+  }
+ }
+}

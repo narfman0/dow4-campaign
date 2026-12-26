@@ -1,0 +1,256 @@
+{
+ "id": "HiveCity_Manufactorum_Ashes_m02",
+ "canvas": "HiveCity_Manufactorum_c02m13_ManufactorumDefence",
+ "title": "Ashes of the Machine II: The Foundry Gate",
+ "description": "The signal's twin sits in a Manufactorum the Orks have half eaten. Hold the gate until the archive is copied.",
+ "keepUnits": {
+  "1": true,
+  "2": true
+ },
+ "resources": {
+  "Requisition": 700.0,
+  "Power": 80.0
+ },
+ "testAt": 40,
+ "objectives": [
+  {
+   "id": "copy",
+   "text": "Hold the foundry until the archive is copied (7 minutes)",
+   "start": true,
+   "win": true,
+   "done": {
+    "flag": "copied"
+   }
+  }
+ ],
+ "events": [
+  {
+   "id": "intro",
+   "when": {
+    "at": 2
+   },
+   "do": [
+    {
+     "say": "intro"
+    }
+   ]
+  },
+  {
+   "id": "wave1",
+   "when": {
+    "at": 45
+   },
+   "do": [
+    {
+     "message": "Attack from the north"
+    },
+    {
+     "spawn": [
+      [
+       "unit_ork_choppaboy_choppa_default",
+       60,
+       150
+      ],
+      [
+       "unit_ork_shootaboy_shoota_default",
+       68,
+       150
+      ]
+     ],
+     "slot": 2,
+     "group": "w1",
+     "attack": [
+      -10,
+      40
+     ]
+    }
+   ]
+  },
+  {
+   "id": "wave2",
+   "when": {
+    "at": 130
+   },
+   "do": [
+    {
+     "message": "Attack from the east"
+    },
+    {
+     "spawn": [
+      [
+       "unit_ork_choppaboy_choppa_default",
+       100,
+       10
+      ],
+      [
+       "unit_ork_shootaboy_shoota_default",
+       100,
+       18
+      ],
+      [
+       "unit_ork_stormboy_choppa_default",
+       96,
+       2
+      ]
+     ],
+     "slot": 2,
+     "group": "w2",
+     "attack": [
+      -10,
+      40
+     ]
+    }
+   ]
+  },
+  {
+   "id": "half",
+   "when": {
+    "at": 210
+   },
+   "do": [
+    {
+     "say": "half"
+    },
+    {
+     "spawn": [
+      [
+       "unit_adm_katadestroy_gravcannon_default",
+       -30,
+       20
+      ]
+     ],
+     "slot": 1,
+     "group": "help"
+    }
+   ]
+  },
+  {
+   "id": "wave3",
+   "when": {
+    "at": 240
+   },
+   "do": [
+    {
+     "message": "Attack from the north and east"
+    },
+    {
+     "spawn": [
+      [
+       "unit_ork_deffdread_bigshoota_default",
+       62,
+       152
+      ],
+      [
+       "unit_ork_choppaboy_choppa_default",
+       100,
+       10
+      ],
+      [
+       "unit_ork_shootaboy_shoota_default",
+       100,
+       18
+      ]
+     ],
+     "slot": 2,
+     "group": "w3",
+     "attack": [
+      -10,
+      40
+     ]
+    }
+   ]
+  },
+  {
+   "id": "wave4",
+   "when": {
+    "at": 340
+   },
+   "do": [
+    {
+     "message": "Everything they have"
+    },
+    {
+     "spawn": [
+      [
+       "unit_ork_gunwagon_kannon_default",
+       62,
+       152
+      ],
+      [
+       "unit_ork_meganob_kustomshoota_default",
+       70,
+       150
+      ],
+      [
+       "unit_ork_stormboy_choppa_default",
+       100,
+       10
+      ],
+      [
+       "unit_ork_choppaboy_choppa_default",
+       100,
+       18
+      ]
+     ],
+     "slot": 2,
+     "group": "w4",
+     "attack": [
+      -10,
+      40
+     ]
+    }
+   ]
+  },
+  {
+   "id": "copied",
+   "when": {
+    "at": 420
+   },
+   "do": [
+    {
+     "set": "copied"
+    }
+   ]
+  }
+ ],
+ "dialogs": {
+  "intro": {
+   "cutscene": true,
+   "camera": [
+    [
+     -1,
+     49,
+     1.0,
+     5
+    ],
+    [
+     62,
+     150,
+     1.0,
+     5
+    ]
+   ],
+   "lines": [
+    [
+     "speaker_magos",
+     "The archive is intact. Copying it will take time we do not have.",
+     5
+    ],
+    [
+     "speaker_marshal",
+     "Then we shall take the time from the Orks.",
+     5
+    ]
+   ]
+  },
+  "half": {
+   "lines": [
+    [
+     "speaker_magos",
+     "Half the archive is ours. It speaks of a tomb, Marshal. Not a relay.",
+     6
+    ]
+   ]
+  }
+ }
+}

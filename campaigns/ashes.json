@@ -1,0 +1,20 @@
+{
+ "id": "campaign_ashes",
+ "order": 5,
+ "missions": [
+  {
+   "scenario": "DesertWasteland_BarrenFrontline_Ashes_m01",
+   "region": 41
+  },
+  {
+   "scenario": "HiveCity_Manufactorum_Ashes_m02",
+   "region": 13
+  }
+ ],
+ "texts": {
+  "": "Ashes of the Machine",
+  "_title": "Ashes of the Machine",
+  "_faction_title": "Adeptus Mechanicus",
+  "_description": "A relay silent for four thousand years calls a Skitarii cohort by name."
+ }
+}
