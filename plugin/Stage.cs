@@ -14,6 +14,7 @@ namespace DoW4Campaign
     ///   "packs": {"4": "csm"}   which slot plays a faction pack; handed to the DoW4 Factions plugin through
     ///                           AppDomain data "dow4.mission.packs" (scenario id -> "4:csm,2:dae"), no reference needed
     ///   "cues":  {"cue_...": {"light": "Night", "sun": 40, "seconds": 20}}
+    ///   "names": {"speaker_chaplain": "Chaplain Ossian"}   who speaks, instead of the game's own character of that portrait
     /// A cue is a bool global variable of the mission. When the script sets it, the cue plays here, and every listener in
     /// AppDomain data "dow4.cue.listeners" (List&lt;Action&lt;string, bool&gt;&gt;: name, true = catching up after a load) hears its name.
     /// </summary>
@@ -30,6 +31,8 @@ namespace DoW4Campaign
         static readonly List<string> Order = new List<string>();
         static readonly HashSet<string> Played = new HashSet<string>(StringComparer.Ordinal);
         static readonly List<Action<string, bool>> Listeners = new List<Action<string, bool>>();
+        static readonly Dictionary<string, Dictionary<string, string>> Names = new Dictionary<string, Dictionary<string, string>>(StringComparer.Ordinal);
+        static Dictionary<string, string> _names;
         static IntPtr _battle;
         static int _frame, _errors;
         static bool _first;
@@ -52,6 +55,13 @@ namespace DoW4Campaign
                             var pairs = new List<string>();
                             foreach (var s in p.EnumerateObject()) pairs.Add(s.Name + ":" + s.Value.GetString());
                             if (pairs.Count > 0) packs[Path.GetFileName(dir)] = string.Join(",", pairs);
+                        }
+
+                        if (doc.RootElement.TryGetProperty("names", out var names))
+                        {
+                            var who = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
+                            foreach (var n in names.EnumerateObject()) who[n.Name] = n.Value.GetString();
+                            Names[Path.GetFileName(dir)] = who;
                         }
 
                         if (doc.RootElement.TryGetProperty("cues", out var cues))
@@ -80,7 +90,7 @@ namespace DoW4Campaign
 
         internal static void Arm(Harmony h)
         {
-            if (Cues.Count == 0) return;
+            if (Cues.Count == 0 && Names.Count == 0) return;
             h.Patch(AccessTools.Method(typeof(KingArt.GameCore.Internal.ApplicationUpdater.ApplicationUpdateBehaviour), "Update"),
                 postfix: new HarmonyMethod(typeof(Stage), nameof(Tick)));
         }
@@ -100,6 +110,9 @@ namespace DoW4Campaign
             }
         }
 
+        /// <summary>The name of a speaker in the mission that is running, or null: the game's own missions keep their characters.</summary>
+        internal static string Speaker(string key) => _names != null && _names.TryGetValue(key, out var name) ? name : null;
+
         static void Look()
         {
             var battle = KingArt.BattleLib.Battle.Instance;
@@ -107,6 +120,7 @@ namespace DoW4Campaign
             if (plan == null)
             {
                 _battle = IntPtr.Zero;
+                _names = null;
                 _sunUntil = -1;
                 return;
             }
@@ -116,6 +130,10 @@ namespace DoW4Campaign
                 _battle = battle.Pointer;
                 _first = true;
                 Played.Clear();
+                _names = null;
+                // the compiler marks a mission with a variable "film_<scenario>"
+                foreach (var m in Names)
+                    if (plan.TryGetGlobalVarialbe("film_" + m.Key, out var mark) && mark != null) _names = m.Value;
             }
 
             var set = new HashSet<string>(StringComparer.Ordinal);

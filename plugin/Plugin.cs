@@ -203,6 +203,12 @@ namespace DoW4Campaign
                 return;
             }
 
+            if (key.StartsWith("speaker_", StringComparison.OrdinalIgnoreCase))
+            {
+                __result = Stage.Speaker(key) ?? __result;
+                return;
+            }
+
             // a key of ours without a text: say so once, so the spec can be completed
             foreach (var c in All)
             {

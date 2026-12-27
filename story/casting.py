@@ -33,6 +33,11 @@ SPEAKER = {"speaker_companymaster": "vael", "speaker_chaplain": "ossian", "speak
            "speaker_governor": "priest", "speaker_intercessor_br": "idris", "speaker_lieutenant": "vox", "speaker_voices": "bells"}
 
 
+# shown with the portrait; without these the game writes the names of its own characters
+NAMES = {"speaker_companymaster": "Captain Vael", "speaker_chaplain": "Chaplain Ossian", "speaker_guardveteran": "Colonel Marek", "speaker_techpriest": "Enginseer Tal", "speaker_magosboss": "The Magos",
+         "speaker_governor": "Priest", "speaker_intercessor_br": "Captain Idris", "speaker_lieutenant": "Fleet Command", "speaker_voices": "The Bells"}
+
+
 def spoken(speaker, text, scene=""):
     """(who, mood, words to say) for a line of the script"""
     who, mood, say = SPEAKER.get(speaker), "calm", text.replace("...", " ").strip()

@@ -5467,5 +5467,12 @@
     }
    ]
   }
- ]
+ ],
+ "speakers": {
+  "speaker_companymaster": "Captain Vael",
+  "speaker_chaplain": "Chaplain Ossian",
+  "speaker_governor": "Priest",
+  "speaker_intercessor_br": "Captain Idris",
+  "speaker_voices": "The Bells"
+ }
 }

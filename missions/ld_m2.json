@@ -5395,5 +5395,12 @@
     }
    ]
   }
- ]
+ ],
+ "speakers": {
+  "speaker_companymaster": "Captain Vael",
+  "speaker_chaplain": "Chaplain Ossian",
+  "speaker_techpriest": "Enginseer Tal",
+  "speaker_magosboss": "The Magos",
+  "speaker_voices": "The Bells"
+ }
 }

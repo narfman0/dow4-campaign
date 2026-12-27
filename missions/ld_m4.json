@@ -12633,5 +12633,11 @@
     }
    ]
   }
- ]
+ ],
+ "speakers": {
+  "speaker_companymaster": "Captain Vael",
+  "speaker_chaplain": "Chaplain Ossian",
+  "speaker_lieutenant": "Fleet Command",
+  "speaker_voices": "The Bells"
+ }
 }

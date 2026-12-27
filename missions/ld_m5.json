@@ -9585,5 +9585,11 @@
     }
    ]
   }
- ]
+ ],
+ "speakers": {
+  "speaker_companymaster": "Captain Vael",
+  "speaker_guardveteran": "Colonel Marek",
+  "speaker_lieutenant": "Fleet Command",
+  "speaker_voices": "The Bells"
+ }
 }

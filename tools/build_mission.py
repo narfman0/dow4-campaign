@@ -51,6 +51,7 @@ Spec:
                  stay = the camera does not return to the player (last scene of a mission)
   slotPacks      {"2": "dae"}: slots that play a faction pack of DoW4 Factions (their faction must be the pack's donor;
                  units and buildings are named by the donor's ids and become the pack's)
+  speakers       {"speaker_chaplain": "Chaplain Ossian"}: the name shown with a portrait in this mission (missions with films only)
   cues           {name: {light: Dawn|Morning|Noon|Afternoon|Dusk|Night, sun: degrees, seconds: n}}, in story order. Played by the
                  campaign plugin (plugin/Stage.cs) when an event says {"cue": name}; other plugins can listen for the name
   light, sun     the mission's own time of day and sun angle (default: the canvas's)
@@ -695,8 +696,8 @@ class Mission:
         dump(out / "battleplan.json", self.plan)
         dump(out / "meta.json", {"title": self.s["title"], "description": self.s["description"], "source": self.s["canvas"],
                                  "texts": self.texts})
-        if self.s.get("slotPacks") or self.s.get("cues"):
-            dump(out / "stage.json", {"packs": self.s.get("slotPacks", {}),
+        if self.s.get("slotPacks") or self.s.get("cues") or self.s.get("speakers"):
+            dump(out / "stage.json", {"packs": self.s.get("slotPacks", {}), "names": self.s.get("speakers", {}),
                                       "cues": {self.cue_name(n): c for n, c in self.s.get("cues", {}).items()}})
         if self.s.get("sets"):
             cues = {self.cue_name(n): c for n, c in self.s.get("cues", {}).items()}
