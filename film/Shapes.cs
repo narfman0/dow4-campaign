@@ -14,7 +14,7 @@ namespace DoW4Film
 
         internal static void Build(string kind, Transform at, Func<string, float, float> num, Func<string, string, string> str)
         {
-            var stone = str("stone", kind == "nave" || kind == "tower" || kind == "rubble" || kind == "arch" ? "lime" : kind == "gantry" || kind == "bell" || kind == "ship" ? "iron" : "basalt");
+            var stone = str("stone", kind == "causeway" || kind == "nave" || kind == "tower" || kind == "rubble" || kind == "arch" ? "lime" : kind == "gantry" || kind == "bell" || kind == "ship" ? "iron" : "basalt");
             switch (kind)
             {
                 case "nave": Nave(at, stone, (int)num("bays", 6), num("width", 16), num("bay", 7), num("height", 17), num("ruin", .35f)); break;
@@ -23,6 +23,7 @@ namespace DoW4Film
                 case "dais": Dais(at, stone, num("radius", 12), (int)num("steps", 3), num("rise", .3f)); break;
                 case "hive": Hive(at, stone, num("radius", 60), num("inner", 0), num("arc", 360), (int)num("count", 40), num("height", 60), num("ruin", 0), (int)num("seed", 1)); break;
                 case "rotunda": Rotunda(at, stone, num("radius", 18), num("height", 20), (int)num("ribs", 12), num("eye", 3), num("door", 1)); break;
+                case "causeway": Causeway(at, stone, num("width", 13), num("length", 90), (int)num("seed", 1)); break;
                 case "obelisk": Obelisk(at, stone, num("height", 11)); break;
                 case "brazier": Brazier(at, stone); break;
                 case "bell": Bell(at, num("size", 2.4f)); break;
@@ -229,6 +230,21 @@ namespace DoW4Film
             m.M = r.M = Matrix4x4.identity;
             if (ruin <= 0) { m.M = Matrix4x4.Rotate(Quaternion.Euler(0, 45, 0)); m.Lathe(4, h * 1.3f, body, h * 1.1f, body + 1.2f, .05f, height); m.M = Matrix4x4.identity; }
             Put(at, "tower", m, stone); Put(at, "trim", r, stone);
+        }
+
+        /// <summary>A raised road of worn slabs between kerbs, from the origin along +z; its top is the ground of what stands on it.</summary>
+        static void Causeway(Transform at, string stone, float W, float L, int seed)
+        {
+            var m = new MB { Uvs = .2f }; var k = new MB { Uvs = .28f }; float h = W / 2; int n = (int)(L / 2.4f), c = 5;
+            m.Box(new Vector3(-h, -7, 0), new Vector3(h, -.12f, L));
+            for (int i = 0; i < n; i++) for (int j = 0; j < c; j++)
+            {
+                int id = seed * 777 + i * 13 + j; float z = i * L / n, x = -h + j * W / c + (i % 2) * .0f, y = -.05f + .06f * Rnd(id); if (Rnd(id + 3) < .04f) continue;
+                m.Box(new Vector3(x + .03f, -.6f, z + .03f), new Vector3(x + W / c - .03f, y, z + L / n - .03f));
+            }
+
+            for (int s = -1; s <= 1; s += 2) for (int i = 0; i < n; i += 2) { if (Rnd(seed + i * 5 + s) < .12f) continue; float z = i * L / n; k.Box(new Vector3(s > 0 ? h - .1f : -h - .6f, -7, z + .05f), new Vector3(s > 0 ? h + .6f : -h + .1f, .5f + .12f * Rnd(i + s), z + 2 * L / n - .05f)); if (i % 6 == 0) { k.M = Matrix4x4.Translate(new Vector3(s * (h + .25f), .4f, z + .6f)); k.Lathe(8, .55f, 0, .42f, .3f, .34f, 1.4f, .55f, 1.6f, .5f, 1.8f); k.M = Matrix4x4.identity; } }
+            Put(at, "causeway", m, stone); Put(at, "kerbs", k, stone);
         }
 
         /// <summary>A round hall under a ribbed dome with an open eye; niches between the pilasters, a doorway at the back (-z) if "door".</summary>

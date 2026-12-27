@@ -5,7 +5,7 @@
 # Rebuilds the engine and the film first, so what you see is what the files say.
 set -uo pipefail
 ROOT=$(cd "$(dirname "$0")/.." && pwd); B=$HOME/dow4-test/box1/game/DawnOfWar4/BepInEx; F=$B/plugins/DoW4Campaign/film; OUT=$HOME/dow4-test/film; mkdir -p "$OUT"
-[ "$1" != quit ] || { echo quit > "$B/autoplay/cmd/q"; exit; }
+[ "$1" != quit ] || { echo quit > "$B/autoplay/cmd/q.txt"; exit; }
 [ -d "$F/cmd" ] || { echo "no workshop is running"; exit 1; }
 N=$(wc -l < "$F/log.txt" 2>/dev/null || echo 0)
 send() { cat > "$F/cmd/c.tmp"; mv "$F/cmd/c.tmp" "$F/cmd/c$(date +%s%N).txt"; for _ in $(seq 1 "$1"); do sleep 1; tail -n +$((N + 1)) "$F/log.txt" | grep -q " mark$" && break; done; tail -n +$((N + 1)) "$F/log.txt" | grep -vE " (mark|shot .*)$" | cut -c1-400; }

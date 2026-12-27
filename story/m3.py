@@ -13,6 +13,7 @@ def procession(rows=9, **more):
 
 
 ROAD = [
+    shape("causeway", (0, 0, -30), id="way", width=15.5, length=100, seed=8),
     *[shape("arch", (0, 0, z), id=f"arch{z}", width=11, height=13, depth=2.2, stone="lime") for z in range(-12, 61, 12)],
     *[figure(f"saint{z}{s}", "sob/bld_shrine", (s * 8.6, 0, z + 6), yaw=s * -90, scale=.75) for z in range(-12, 49, 12) for s in (-1, 1)],
     *[shape("candles", (s * 5.6, 0, z + 6), id=f"rc{z}{s}", count=34, radius=1.1, seed=z + 40 + s) for z in range(-12, 49, 12) for s in (-1, 1)],
@@ -26,7 +27,7 @@ ROAD = [
 ]
 
 SETS = {
-    "road": {"at": [-250, 252], "yaw": 100, "items": ROAD + procession() + [
+    "road": {"at": [254.9, -138.5, 1.6], "yaw": 105, "plot": [-20, 20, -30, 70], "items": ROAD + procession() + [
         figure("ossian", "inq/chaplain", O3, 215, "idle_2_sword"), figure("vael", "inq/justicar", V3, 40, "idle_justicar_1", tint=RED),
         figure("preacher", "sob/confessor", (0, 0, 24), 180, "idle_2"),
         figure("squad", "inq/grey_knight", (0, 0, -14), 180, "idle_3", count=5, cols=5, gap=3, tint=RED, loose=.5),
@@ -48,13 +49,13 @@ SETS = {
         spot("moon", [-24, 34, -20], [0, 0, 4], 0, ICE, angle=40, range=90, shadow=1024, vol=1.4),
         fog("bank", [0, 3, 30], [90, 9, 100], 13, (.9, .9, 1)), fx("sparks", "embers", [0, 0, 20], size=[50, 14, 60], count=500, grain=.07, color=[1, .25, .1], power=0)]},
     # a field chapel: one candle
-    "vigil": {"at": [-420, -20], "yaw": 0, "items": [
-        shape("arch", (0, 0, 8), id="a", width=6, height=8, depth=1.4), shape("arch", (0, 0, -4), id="a2", width=6, height=8, depth=1.4),
+    "vigil": {"at": [-300, 220, -60], "yaw": 0, "items": [
+        shape("rotunda", id="chapel", radius=8.5, height=12, ribs=8, eye=1.6, door=1, stone="lime"),
         shape("dais", (0, -.2, 5.6), id="step", radius=2.6, steps=2, rise=.22, stone="lime"), figure("saint", "sob/bld_shrine", (0, .2, 7), 180, scale=.6),
         shape("candles", (-.95, .25, 4.5), id="one", count=5, radius=.22, seed=5), lamp("one_l", [-.95, 1.0, 4.4], 0, FIRE, range=16, flicker=.7, shadow=1024),
         figure("ossian", "inq/chaplain", OC, 180, "idle_1_sword"), figure("vael", "inq/justicar", VC, 322, "idle_justicar_2", tint=RED),
         shape("rubble", (-5, 0, 2), id="r", radius=3, count=40, size=.9, seed=41), shape("banner", (2.6, 6, 7.4), id="bn"),
-        spot("night", [14, 18, -10], [0, 0, 3], 0, [1, .22, .14], angle=30, range=60, shadow=1024, vol=3), spot("rim", [-5, 5, -3], [.5, 1.7, 2.4], 0, ICE, angle=44, range=20, vol=.2),
+        spot("night", [3, 40, -3], [0, 0, 1.6], 0, [1, .22, .14], angle=14, range=80, shadow=1024, vol=4), spot("rim", [-5, 5, -3], [.5, 1.7, 2.4], 0, ICE, angle=44, range=20, vol=.2),
         fog("still", [0, 3, 2], [24, 8, 24], 24, (.95, .9, .9)), fx("motes", "dust", [0, 0, 2], size=[8, 5, 9], count=160, grain=.025, color=[1, .7, .4], power=1)]},
 }
 
@@ -90,14 +91,14 @@ def vespers():
     f.shot(a + 3, [[-4.4, .8, 20.5], [-3.6, .9, 19.5]], [[1, 1.7, 27], [1.2, 1.7, 27]], [38, 34], focus=-1)
     f.face(b, VAEL3, dist=(2.6, 2.3), side=(.9, .7))
     f.shot(c, [[7.6, 5.5, 36], [6.5, 4.8, 30]], [[-1, 1.4, 22], [-1, 1.4, 18]], [44, 40])
-    f.face(c + 8, OSS3, dist=(3.0, 2.5), side=(-.9, -.6))
+    f.face(c + 8, OSS3, dist=(2.2, 1.9), side=(1.0, .8))
     f.shot(d + 3, [[-5.2, .55, 22.5], [-4.9, .6, 21.5]], [[-5.6, .5, 18.2], [-5.5, .6, 18]], [34, 28], focus=[4, 3.2])
     f.face(d + 10, OSS3, dist=(2.3, 1.8), side=(.7, .4), fov=(28, 25))
     f.over(e, OSS3, VAEL3, back=1.5, side=.8)
     f.face(g, OSS3, dist=(2.1, 1.7), side=(-.5, -.3), fov=(27, 24))
     f.shot(h, [[2.5, 1.7, -17], [1.5, 1.8, -16]], [[0, 6, 40], [0, 9, 60]], [36, 32])
     f.shot(i, [[0, 1.2, 33], [0, 2.2, 38]], [[0, 1.6, 10], [0, 2.4, 6]], [40, 36])
-    f.hold(look_ev=6.9, look_fog=150, look_fogcolor=[1, .78, .58], look_sky=-.8, look_ambient=.4, look_bloom=.34, look_sat=4, sun_yaw=205, sun_high=8, sun_power=4200, sun_temp=2500, sun_vol=1.6)
+    f.hold(look_ev=6.5, look_fog=150, look_fogcolor=[1, .78, .58], look_sky=-.8, look_ambient=.4, look_bloom=.34, look_sat=4, sun_yaw=205, sun_high=8, sun_power=4200, sun_temp=2500, sun_vol=1.6)
     candles(f, 0, 3000)
     people(f)
     f.key("road.key.power", (0, 7500)); f.key("road.rim.power", (0, 9000)); f.key("road.pilgrims.z", (0, 6), (f.t, -6), lin=True)
@@ -129,10 +130,10 @@ def opens():
     f.shot(i, [[0, 1.9, -4.5], [0, 1.7, -2.4]], [[0, 2.0, 6], [0, 2.0, 6]], [34, 26], focus=-1, ease=.3)
     f.light(N, "Night")
     f.hold(look_fog=130, look_bloom=.4, look_ambient=.35, look_con=18, sun_yaw=205, sun_vol=1.4)
-    f.key("look.ev", (0, 6.9), (N - .1, 6.7), (N, 6.4), (h, 5.8)); f.key("look.fogcolor", (0, [1, .8, .62]), (N, [1, .5, .42])); f.key("look.sky", (0, -1), (N, -2.6)); f.key("look.sat", (0, 0), (N, 10), (i, 4))
+    f.key("look.ev", (0, 6.6), (N - .1, 6.5), (N, 7.4), (h, 6.8)); f.key("look.fogcolor", (0, [1, .8, .62]), (N, [1, .5, .42])); f.key("look.sky", (0, -1), (N, -2.6)); f.key("look.sat", (0, 0), (N, 10), (i, 4))
     f.key("sun.power", (0, 3000), (N - 5, 2200), (N - .2, 10), (N, 4)); f.key("sun.high", (0, 6), (N, 1)); f.key("sun.temp", (0, 2400), (N - .1, 1800), (N, 9000))
     for s in ("post", "road"):
-        f.key(f"{s}.tear.power", (0, 0), (N, 0), (N + .5, 1.5), (N + 3, 1)); f.key(f"{s}.glare.power", (0, 0), (N, 0), (N + .4, 9000000), (N + 2.5, 3200000))
+        f.key(f"{s}.tear.power", (0, 0), (N, 0), (N + .5, .6), (N + 3, .3)); f.key(f"{s}.glare.power", (0, 0), (N, 0), (N + .4, 2600000), (N + 2.5, 750000))
     f.key("road.storm.power", (0, 0), (N, 0), (N + .5, 1)); f.key("road.ash.power", (0, 0), (N, 0), (N + 4, 1)); f.key("post.sparks.power", (0, 0), (N, 0), (N + 1, 1))
     f.key("post.moon.power", (0, 60000), (N, 60000), (N + 1, 26000)); f.key("post.flame.power", (0, .9), (h - .4, .9), (h, 0)); f.key("post.flame_l.power", (0, 3000), (h - .4, 3000), (h, 0))
     # his men are his men until the count; afterwards they are not
@@ -174,7 +175,7 @@ def vigil(gift):
     f.face(h, (VC, 322), dist=(2.2, 1.8), side=(.4, .2), fov=(28, 25))
     f.over(i, (VC, 322), (OC, 180), back=1.6, side=-.8)
     f.shot(j - 2, [[0, 1.8, 0], [0, 2.4, -7]], [[-.3, 1.5, 4], [0, 1.9, 4]], [30, 34], ease=.8)
-    f.hold(look_ev=4.4, look_fog=70, look_fogcolor=[1, .82, .78], look_sky=-3.4, look_ambient=.14, look_vig=.42, look_sat=-4, look_con=16, sun_power=1.2)
+    f.hold(look_reflect=.15, look_ev=5.7, look_fog=60, look_fogcolor=[1, .82, .78], look_sky=-3.4, look_ambient=.14, look_vig=.42, look_sat=-4, look_con=16, sun_power=1.2)
     f.key("vigil.one_l.power", (0, 900), (j, 900), (j + 1.5, 260), (f.t - 1, 8), (f.t, 0)); f.key("vigil.night.power", (0, 9000), (g, 9000), (j, 30000)); f.key("vigil.rim.power", (0, 1700))
     return f.done()
 
@@ -196,11 +197,9 @@ def mission():
         "title": "The Last Dawn III: Vespers", "description": "Eleven thousand people walk the pilgrims' road by candlelight. Hold it until the last of them is through.",
         "keepUnits": {"1": False, "2": False, "3": False}, "clearSlots": [2, 3], "slotPacks": {"2": "dae"}, "light": "Dusk", "sun": 205, "startsWithCutscene": True, "nudge": 40, "testAt": 200,
         "resources": {"Requisition": 1200.0, "Power": 300.0}, "sets": SETS,
-        "start": {"show": ["road"], "hold": {"look.fog": 240, "look.fogcolor": [1, .8, .6], "sun.yaw": 205, "sun.high": 9, "sun.temp": 2700,
-                                           **{f"road.rl{z}{s}.power": 1800 for z in range(-12, 49, 12) for s in (-1, 1)}, "road.pilgrims.scale": .001, "road.ossian.scale": .001, "road.vael.scale": .001, "road.preacher.scale": .001, "road.squad.scale": .001}},
+        "start": {"hold": {"look.fog": 240, "look.fogcolor": [1, .8, .6], "sun.yaw": 205, "sun.high": 9, "sun.temp": 2700}},
         "cues": {
-            "night": {"light": "Night", "hold": {"look.fog": 170, "look.fogcolor": [1, .5, .42], "look.ambient": .7, "sun.yaw": 140, "sun.high": 32, "sun.temp": 9000, "road.tear.power": 1, "road.storm.power": 1, "road.ash.power": .7, "road.glare.power": 2200000,
-                                                 **{f"road.rl{z}{s}.power": 0 for z in range(-12, 49, 12) for s in (-1, 1)}}, "seconds": 1},
+            "night": {"light": "Night", "hold": {"look.fog": 170, "look.fogcolor": [1, .5, .42], "look.ambient": .7, "sun.yaw": 140, "sun.high": 32, "sun.temp": 9000}, "seconds": 1},
             "mercy": {"hold": {"look.tint": [1, .82, .62], "look.sat": 25}, "seconds": 2}, "cold": {"hold": {"look.tint": [.88, .92, 1], "look.sat": -12}, "seconds": 8}},
         "objectives": [
             {"id": "road", "text": "Hold the pilgrims' road until the last column is through", "start": True, "win": True, "at": HOLD, "done": {"flag": "won"}},

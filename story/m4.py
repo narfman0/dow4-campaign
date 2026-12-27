@@ -79,7 +79,7 @@ def fold():
     f.shot(j, [[0, 1.6, 8.6], [0, 1.9, 7.4]], [[0, 1.6, 0], [0, 1.5, 0]], [40, 34], focus=[7, 6])
     f.shot(k - 4, [[-6.4, 1.0, -4], [-5.8, 1.1, -3.4]], [[1, 1.7, 1.4], [1, 1.7, 1.4]], [36, 33], focus=-1)
     f.face(l - 1, OSSF, dist=(2.2, 1.4), side=(.2, 0), fov=(27, 22), ease=.3)
-    f.hold(look_ev=4.9, look_fog=100, look_fogcolor=[.9, .92, 1], look_sky=-2.6, look_ambient=.22, look_vig=.4, look_con=16, look_sat=-2, sun_power=1.4, sun_yaw=140, sun_high=32)
+    f.hold(look_ev=5.8, look_fog=80, look_fogcolor=[.9, .92, 1], look_sky=-2.6, look_ambient=.22, look_vig=.4, look_con=16, look_sat=-2, sun_power=1.4, sun_yaw=140, sun_high=32)
     f.key("fold.moon.power", (0, 26000)); f.key("fold.orim.power", (0, 1700)); f.key("fold.fire.power", (0, 1), (j, 1), (l, .7)); f.key("fold.fire_l.power", (0, 5200), (j, 5200), (l, 3000)); f.key("fold.damp.power", (0, 1))
     return f.done()
 

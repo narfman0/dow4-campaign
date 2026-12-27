@@ -34,8 +34,9 @@ SETS = {
         fx("bolts", "bolts", [0, .6, 0], size=[24, 12, 24], count=5, color=[1, .45, .3], power=0),
         fx("eye", "disc", [0, .85, 0], size=[14, 0, 14], tex="vortex1", color=HELL, power=0, spin=14)]},
     # a line of sleeping war machines: the thing that is offered this time
-    "sleepers": {"at": [-120, 268], "yaw": 90, "items": [
-        *[shape("arch", (0, 0, z), id=f"bay{z}", width=15, height=13, depth=2.4, stone="iron") for z in range(-12, 37, 12)],
+    "sleepers": {"at": [-120, 268, -60], "yaw": 90, "items": [
+        shape("nave", (0, 0, -24), id="hall", bays=9, bay=7, width=17, height=17, ruin=0, glass=0, stone="iron"),
+        *[shape("gantry", (0, 0, z), id=f"rail{z}", width=15, height=12, depth=3) for z in (-8, 6, 18, 30)],
         *[figure(f"engine{i}", "inq/dreadnought", (x, 0, z), yaw=y) for i, (x, z, y) in enumerate(((-5, 0, 90), (5, 0, -90), (-5, 12, 90), (5, 12, -90), (-5, 24, 90), (5, 24, -90)))],
         figure("ossian", "inq/chaplain", (0, 0, 7), 180, "idle_1_sword"), figure("vael", "inq/justicar", (1.2, 0, 2.6), 0, "idle_justicar_1", tint=RED),
         *[lamp(f"eye{i}", [x * .62, 2.5, z], 0, HELL, range=12) for i, (x, z) in enumerate(((-5, 0), (5, 0), (-5, 12), (5, 12), (-5, 24), (5, 24)))],
@@ -98,7 +99,7 @@ def quiet():
     f.face(e, ([0, 0, 7], 180), dist=(2.4, 1.6), side=(-.5, -.1), fov=(29, 25), ease=.3)
     f.shot(g, [[0, 2.0, 27], [0, 2.4, 22]], [[0, 2.2, 7], [0, 2.2, 7]], [46, 40])
     f.over(h, ([1.2, 0, 2.6], 0), ([0, 0, 7], 180), back=1.8, side=.8)
-    f.hold(look_ev=5.2, look_fog=90, look_fogcolor=[.9, .92, 1], look_sky=-3, look_ambient=.25, look_vig=.36, sun_power=0)
+    f.hold(look_reflect=.2, look_ev=5.2, look_fog=90, look_fogcolor=[.9, .92, 1], look_sky=-3, look_ambient=.25, look_vig=.36, sun_power=0)
     for z in (0, 12, 24):
         f.key(f"sleepers.roof{z}.power", (0, 26000), (g, 26000), (g + .5, 5000), (h, 14000))
     for n in range(6):
