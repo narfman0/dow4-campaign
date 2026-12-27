@@ -15,7 +15,7 @@ namespace DoW4Film
     /// </summary>
     public static class Entry
     {
-        internal static string Dir, Maps; internal static Action<string> Note; static string _file; static DateTime _stamp; static int _frame, _wait; static readonly Queue<string> Todo = new Queue<string>(); static Texture3D _noise; static bool _shop;
+        internal static string Dir, Maps; internal static Action<string> Note; static string _file; static DateTime _stamp; static int _frame, _wait; static readonly Queue<string> Todo = new Queue<string>(); static Texture3D _noise; static bool _shop; static int _rec = -1; internal static bool Recording => _rec >= 0;
 
         public static void Start(string dir, string maps, Action<string> note) { Dir = dir; Maps = maps; Note = note; _shop = Directory.Exists(Path.Combine(dir, "cmd")); }
         public static void Stop() { Director.Unload(); if (_noise != null) UnityEngine.Object.Destroy(_noise); }
@@ -25,12 +25,12 @@ namespace DoW4Film
 
         public static void Tick()
         {
-            Director.Tick(); if (!_shop) return;
+            Director.Tick(); if (!_shop) return; if (_rec >= 0) Frame();
             if (_frame++ % 30 == 0) { if (_file != null && File.Exists(_file) && File.GetLastWriteTimeUtc(_file) != _stamp) { Note("film.json changed: reloading"); Director.Unload(); } foreach (var f in Directory.GetFiles(Path.Combine(Dir, "cmd"), "*.txt").OrderBy(x => x)) { foreach (var l in File.ReadAllLines(f)) if (l.Trim() != "") Todo.Enqueue(l.Trim()); File.Delete(f); } }
-            if (_wait > 0) { _wait--; return; } if (Todo.Count == 0) return; var line = Todo.Dequeue(); try { Command(line.Split(' ', StringSplitOptions.RemoveEmptyEntries)); } catch (Exception e) { Note(line + ": " + e); }
+            if (_rec >= 0) return; if (_wait > 0) { _wait--; return; } if (Todo.Count == 0) return; var line = Todo.Dequeue(); try { Command(line.Split(' ', StringSplitOptions.RemoveEmptyEntries)); } catch (Exception e) { Note(line + ": " + e); }
         }
 
-        /// <summary>film name second (a still) | play name [second] | let | cam x height y pitch yaw fov | wait frames | shot name | cue id | ground x y | mark</summary>
+        /// <summary>film name second (a still) | play name [second] | rec name fps [from] [to] (every frame as a picture, at even steps, silent) | let | cam x height y pitch yaw fov | wait frames | shot name | cue id | ground x y | mark</summary>
         static void Command(string[] w)
         {
             float F(int i) => float.Parse(w[i], CultureInfo.InvariantCulture);
@@ -39,6 +39,7 @@ namespace DoW4Film
                 case "film": Director.Free = false; Director.Force(w[1], F(2)); break;
                 case "let": Director.Let(); break;
                 case "play": Director.Play(w[1], w.Length > 2 ? F(2) : 0f); break;
+                case "rec": _rec = 0; Time.captureDeltaTime = 1f / F(2); Directory.CreateDirectory(Path.Combine(Dir, "frames")); Director.Play(w[1], w.Length > 3 ? F(3) : 0f); _recTo = w.Length > 4 ? F(4) : 9999f; Frame(); break;
                 case "cam": Director.Free = true; Director.FreePos = new Vector3(F(1), F(2), F(3)); Director.FreeRot = new Vector3(F(4), F(5), 0); Director.FreeFov = F(6); break;
                 case "wait": _wait = int.Parse(w[1]); break;
                 case "shot": ScreenCapture.CaptureScreenshot(Path.Combine(Dir, "shots", w[1] + ".png")); Note("shot " + w[1]); _wait = 4; break;
@@ -57,6 +58,13 @@ namespace DoW4Film
                 case "mark": Note("mark"); break;
                 default: Note("? " + w[0]); break;
             }
+        }
+
+        static float _recTo;
+        static void Frame()
+        {
+            if (Director.Clock >= 0 && Director.Clock < _recTo) { ScreenCapture.CaptureScreenshot(Path.Combine(Dir, "frames", $"f{_rec++:00000}.png")); return; }
+            Note($"recorded {_rec} frames"); _rec = -1; Time.captureDeltaTime = 0f; Director.Let();
         }
 
         internal static IEnumerable<string> Missions() => Directory.Exists(Maps) ? Directory.GetDirectories(Maps).Where(d => File.Exists(Path.Combine(d, "film.json"))).Select(Path.GetFileName) : new string[0];

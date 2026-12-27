@@ -206,7 +206,7 @@ namespace DoW4Film
         static void Hear()
         {
             var seq = KingArt.BattleLib.Battle.BattlePlanSystem?.TryCast<BattlePlanSystem>()?._currentTimelineSequence; bool on = seq != null && seq.IsPlaying && !seq._wasSkipped;
-            Sound.Tick(_now?.Name, _t, _now != null && Freeze < 0 && (Solo || on && !seq.IsPaused), on && _now == null ? seq.SUID : 0, on ? seq._seconds : 0);
+            Sound.Tick(_now?.Name, _t, _now != null && Freeze < 0 && !Entry.Recording && (Solo || on && !seq.IsPaused), on && _now == null ? seq.SUID : 0, on ? seq._seconds : 0);
         }
 
         /// <summary>Which timeline runs, and where it is.</summary>
