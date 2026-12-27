@@ -21,9 +21,10 @@ for id in $(python3 -c "import json,sys;print(*sorted({p for f in sys.argv[1:] f
   git -C "$repo" ls-files 'pack/*.json' ':!pack/sources.json' ':!pack/art' | while read -r f; do cp "$repo/$f" "$P/DoW4Factions/packs/$id/"; done
   cp "$repo/README.md" "$P/DoW4Factions/packs/$id/"
 done
+cp "$ROOT/docs/licenses/NVorbis-LICENSE.txt" "$P/DoW4Campaign/film/"; cp "$ROOT/docs/licenses/NVorbis-LICENSE.txt" "$P/DoW4Factions/"
 cp "$ROOT/LICENSE" "$P/DoW4Campaign/"; sed "s/@VERSION@/$V/" "$ROOT/docs/release-readme.md" > "$P/DoW4Campaign/README.md"
 # nothing else may leave: every file must be of a kind and in a place we know to be ours
-BAD=$(cd "$P" && find . -type f | grep -vE '^\./(DoW4CustomMaps/(DoW4CustomMaps\.dll|maps/[^/]+/((patch|meta|stage|film)\.json|config/.*\.json))|DoW4Campaign/(DoW4Campaign\.dll|LICENSE|README\.md|campaigns/[a-z]+\.json|film/(DoW4Film|NVorbis)\.dll|film/assets/(standins\.json|tex/[a-z0-9_]+\.(png|raw))|film/sound/[^/]+/([a-z0-9_]+\.ogg|index\.json))|DoW4Factions/((DoW4Factions|NVorbis)\.dll|LICENSE|CREDITS\.md|packs/[a-z]+/[a-z_]+\.json|packs/[a-z]+/README\.md))$' || true)
+BAD=$(cd "$P" && find . -type f | grep -vE '^\./(DoW4CustomMaps/(DoW4CustomMaps\.dll|maps/[^/]+/((patch|meta|stage|film)\.json|config/.*\.json))|DoW4Campaign/(DoW4Campaign\.dll|LICENSE|README\.md|campaigns/[a-z]+\.json|film/((DoW4Film|NVorbis)\.dll|NVorbis-LICENSE\.txt)|film/assets/(standins\.json|tex/[a-z0-9_]+\.(png|raw))|film/sound/[^/]+/([a-z0-9_]+\.ogg|index\.json))|DoW4Factions/((DoW4Factions|NVorbis)\.dll|NVorbis-LICENSE\.txt|LICENSE|CREDITS\.md|packs/[a-z]+/[a-z_]+\.json|packs/[a-z]+/README\.md))$' || true)
 [ -z "$BAD" ] || { printf 'these may not be in a release:\n%s\n' "$BAD" >&2; exit 1; }
 for i in "$P"/DoW4Campaign/film/sound/*/index.json; do grep -q '"keepMusic": true' "$i" || { echo "$i is not our own sound" >&2; exit 1; }; done
 for t in "$P"/DoW4Campaign/film/assets/tex/*; do git -C "$ROOT" ls-files --error-unmatch "film/assets/tex/$(basename "$t")" > /dev/null; done

@@ -15,6 +15,7 @@ It brings its own copies of three plugins: DoW4 Custom Maps, DoW4 Factions and D
 replaced by the versions this campaign was tested with.
 
 To remove it: delete `DoW4Campaign`, and the five `*_LastDawn_m*` folders in `DoW4CustomMaps/maps`, from `BepInEx/plugins`.
+DoW4 Factions also adds Chaos and Daemons to the skirmish lobby; delete `DoW4Factions` too if you do not want them.
 
 ## What is in it, and what is not
 
@@ -25,6 +26,8 @@ factions whose rules they use.
 
 A mission is only built on the version of the game it was made for (Patch 2). After a game update it may be missing until there is a
 new download; `BepInEx/LogOutput.log` then says so.
+
+The plugins read sound with [NVorbis](https://github.com/NVorbis/NVorbis) by Andrew Ward (MIT, `NVorbis-LICENSE.txt`).
 
 Source, licence (MIT) and how it was made: https://github.com/narfman0/dow4-campaign
 

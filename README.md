@@ -16,17 +16,14 @@ The Last Dawn, from mission 4.
 **Status:** experimental. Both campaigns run from the first mission to the last in automated tests; nobody has played them by hand yet,
 so difficulty and pacing are guesses. The sound of The Last Dawn has been checked inside the game for mission 1 only.
 
-## No ready-made download
+## Download
 
-This repository holds only what we made: code, mission specs, story, reference clips of the voices, and textures drawn by scripts.
-**It does not hold, and there is no release with:**
+**The Last Dawn 0.1.0 (pre-release):** [releases](https://github.com/narfman0/dow4-campaign/releases). Install the DoW4 BepInEx Pack from
+Nexus Mods, start the game once, then unpack the zip next to `DawnOfWar4.exe`.
 
-- compiled missions: they are built on the game's own missions and contain its data,
-- finished sound mixes: they use the game's music and effects,
-- the figures in the films: they are converted from other games' models.
-
-Those are made on your own machine from games you own, and must not be passed on. A version that is simple to install needs the
-compiler to run inside the plugin, on the player's own files. That does not exist yet.
+It holds only what we made. The missions are stored as changes to the game's own missions and put together from your copy, the films
+borrow the game's figures, and the music is the game's. The pictures and the video on this page show our full version, which has
+converted models and a score; that one contains other people's work and is not for download. Ashes of the Machine has no download yet.
 
 ## What is where
 
