@@ -340,6 +340,12 @@ def draw(t, path):
     sc.camera = cam
     sc.render.engine = "CYCLES"; sc.cycles.samples = SAMPLES; sc.cycles.use_denoising = True; sc.cycles.volume_bounces = 0; sc.cycles.max_bounces = 3; sc.cycles.transparent_max_bounces = 24
     sc.render.resolution_x, sc.render.resolution_y = W, H; sc.view_settings.view_transform = "AgX"; sc.view_settings.exposure = math.log2(max(.0005, 1 - vals.get("black", [0])[0])) + vals.get("white", [0])[0]
+    if os.environ.get("DEBUG"):
+        bpy.context.view_layer.update()
+        for o in bpy.data.objects:
+            if o.type == "MESH" and o.parent and o.parent.parent and any(k in (o.parent.name, o.parent.parent.name) for k in os.environ["DEBUG"].split(",")):
+                c = [o.matrix_world @ Vector(x) for x in o.bound_box]; print("DEBUG", o.parent.parent.name, [round(min(q[i] for q in c), 1) for i in range(3)], [round(max(q[i] for q in c), 1) for i in range(3)])
+        print("DEBUG cam", list(cam.location))
     sc.render.filepath = path; sc.render.image_settings.file_format = "JPEG"; bpy.ops.render.render(write_still=True)
 
 

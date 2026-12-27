@@ -21,6 +21,7 @@ namespace DoW4Film
                 case "tower": Tower(at, stone, num("size", 9), num("height", 34), num("ruin", 0)); break;
                 case "arch": Arch(at, stone, num("width", 8), num("height", 12), num("depth", 1.6f)); break;
                 case "dais": Dais(at, stone, num("radius", 12), (int)num("steps", 3), num("rise", .3f)); break;
+                case "hive": Hive(at, stone, num("radius", 60), num("inner", 0), num("arc", 360), (int)num("count", 40), num("height", 60), num("ruin", 0), (int)num("seed", 1)); break;
                 case "obelisk": Obelisk(at, stone, num("height", 11)); break;
                 case "brazier": Brazier(at, stone); break;
                 case "bell": Bell(at, num("size", 2.4f)); break;
@@ -227,6 +228,42 @@ namespace DoW4Film
             m.M = r.M = Matrix4x4.identity;
             if (ruin <= 0) { m.M = Matrix4x4.Rotate(Quaternion.Euler(0, 45, 0)); m.Lathe(4, h * 1.3f, body, h * 1.1f, body + 1.2f, .05f, height); m.M = Matrix4x4.identity; }
             Put(at, "tower", m, stone); Put(at, "trim", r, stone);
+        }
+
+        /// <summary>A quarter of a hive city: stepped towers with buttresses and spires, bridges between them, lit windows ("glass").
+        /// They stand in a ring sector (inner..radius, arc degrees around +z), the highest at its far edge.</summary>
+        static void Hive(Transform at, string stone, float radius, float inner, float arc, int count, float height, float ruin, int seed)
+        {
+            var m = new MB { Uvs = .07f }; var trim = new MB { Uvs = .12f }; var g = new MB(); var dot = new[] { new Vector2(.4f, .4f), new Vector2(.6f, .4f), new Vector2(.6f, .6f), new Vector2(.4f, .6f) };
+            var tops = new List<Vector3>();
+            for (int i = 0; i < count; i++)
+            {
+                int id = seed * 1000 + i * 17; float u = (i + .5f) / count, a = (i * 137.508f % arc) - arc / 2, r = Mathf.Lerp(inner, radius, Mathf.Sqrt(u)); var p = Kit.Ring(r, a) + new Vector3(Rnd(id) - .5f, 0, Rnd(id + 1) - .5f) * 6f;
+                float H = height * (.35f + .65f * Rnd(id + 2)) * (.6f + .6f * u), w = 5f + 6f * Rnd(id + 3), y = -6f; int tiers = 2 + (int)(3 * Rnd(id + 4)); bool broken = Rnd(id + 5) < ruin; if (broken) H *= .55f;
+                var turn = Matrix4x4.TRS(p, Quaternion.Euler(0, a + 20f * (Rnd(id + 6) - .5f), 0), Vector3.one);
+                for (int t = 0; t < tiers; t++)
+                {
+                    float y1 = H * (t + 1) / tiers * (.8f + .2f * (t + 1) / tiers), d = w * (.75f + .4f * Rnd(id + 7 + t)); m.M = trim.M = g.M = turn; m.Box(new Vector3(-w, y, -d), new Vector3(w, y1, d)); trim.Box(new Vector3(-w - .5f, y1 - .7f, -d - .5f), new Vector3(w + .5f, y1 + .3f, d + .5f));
+                    int fins = 2 + (int)(w / 2.5f); for (int f = 0; f <= fins; f++) { float x = Mathf.Lerp(-w, w, f / (float)fins); trim.Box(new Vector3(x - .28f, y, -d - .75f), new Vector3(x + .28f, y1 - 1.6f, d + .75f)); }
+                    for (int s = -1; s <= 1; s += 2) for (int c = -1; c <= 1; c += 2) { trim.M = turn * Matrix4x4.Translate(new Vector3(s * w, y1 + .3f, c * d)); trim.Lathe(4, .55f, 0, .45f, 1.6f, 0f, 5f + 3f * Rnd(id + t)); }
+                    trim.M = turn; int rows = Mathf.Max(1, (int)((y1 - Mathf.Max(y, 0)) / 2.6f)), cols = fins * 2;
+                    for (int q = 0; q < rows; q++) for (int c = 0; c < cols; c++) for (int s = -1; s <= 1; s += 2)
+                    {
+                        if (Rnd(id + q * 31 + c * 7 + s * 3 + t * 101) > .34f) continue; float x = Mathf.Lerp(-w, w, (c + .5f) / cols), h = Mathf.Max(y, 0) + 1.2f + q * 2.6f, z = s * (d + .06f); if (h > y1 - 1.5f) continue;
+                        g.Quad2(new Vector3(x - .3f, h - .62f, z), new Vector3(x + .3f, h - .62f, z), new Vector3(x + .3f, h + .62f, z), new Vector3(x - .3f, h + .62f, z), dot);
+                        float sx = s * (w + .06f), sz = Mathf.Lerp(-d, d, (c + .5f) / cols); g.Quad2(new Vector3(sx, h - .62f, sz - .3f), new Vector3(sx, h - .62f, sz + .3f), new Vector3(sx, h + .62f, sz + .3f), new Vector3(sx, h + .62f, sz - .3f), dot);
+                    }
+
+                    y = y1; w *= .62f + .2f * Rnd(id + 12 + t);
+                }
+
+                if (!broken) { m.M = turn * Matrix4x4.Translate(new Vector3(0, y, 0)); m.Lathe(8, w * .9f, 0, w * .7f, H * .06f, w * .22f, H * .14f, w * .16f, H * .22f, 0f, H * .42f); tops.Add(p + Vector3.up * (H * .5f)); }
+                else for (int k = 0; k < 4; k++) { m.M = turn; float x = (Rnd(id + 40 + k) - .5f) * 2 * w; m.Box(new Vector3(x - w * .2f, y, -w * .5f), new Vector3(x + w * .2f, y + H * .3f * Rnd(id + 50 + k), w * .5f)); }
+            }
+
+            trim.M = Matrix4x4.identity;
+            for (int i = 0; i + 1 < tops.Count; i++) for (int j = i + 1; j < tops.Count; j++) { var d = tops[j] - tops[i]; if (d.sqrMagnitude > 900f || Rnd(seed + i * 41 + j) > .3f) continue; var b = new Vector3(tops[j].x, tops[i].y, tops[j].z); trim.Beam(tops[i], b, 1.7f); }
+            Put(at, "hive", m, stone); Put(at, "hivetrim", trim, "iron"); if (!g.Empty) Kit.Obj("glass", g.Build("hivelights"), Kit.Glow("glow", Color.white, 0, .1f), at, false).name = "film_glass";
         }
 
         static void Arch(Transform at, string stone, float width, float height, float depth)

@@ -56,6 +56,7 @@ class Film:
         (ax, ay, az), (bx, by, bz) = a[0], b[0]
         d = math.hypot(bx - ax, bz - az)
         fx_, fz_ = (bx - ax) / d, (bz - az) / d
+        back, side = back * 1.35, side * 1.45  # power armour is wide
         put = lambda k: [round(ax - fx_ * k + fz_ * side, 3), round(ay + up, 3), round(az - fz_ * k - fx_ * side, 3)]
         self.shot(t, [put(back), put(back - push)], [bx, by + 1.65, bz], fov, **{"focus": -1, "shake": .03, **more})
 
@@ -200,11 +201,12 @@ def fall(f, s, id, t, power=3000000, shake=1.0):
     f.hit(t + .1, shake, .9)
 
 
-def skyline(n=11, near=34, seed=5):
-    """a ring of hive towers, broken and whole, to look down on"""
-    rnd = lambda i: (lambda v: v - math.floor(v))(math.sin((i + seed) * 127.1 + 311.7) * 43758.547)
-    return [shape("tower", [round(x, 1) for x in ring_at(near + 58 * rnd(i), i * 360 / n + 20 * rnd(i + 50), -4)], yaw=round(90 * rnd(i + 9)), id=f"hive{i}", size=round(8 + 6 * rnd(i + 20), 1),
-                  height=round(26 + 34 * rnd(i + 30), 1), ruin=round(.7 * rnd(i + 40), 2)) for i in range(n)]
+def skyline(glass=3.0):
+    """three quarters of a hive city around an open middle, to look down on from the south; "north" is the one that burns"""
+    lit = [1, .72, .4]
+    return [shape("hive", id="north", radius=170, inner=30, arc=136, count=64, height=84, seed=3, glass=glass, color=lit, stone="basalt"),
+            shape("hive", yaw=-112, id="west", radius=130, inner=34, arc=88, count=26, height=52, ruin=.4, seed=4, glass=glass, color=lit, stone="basalt"),
+            shape("hive", yaw=112, id="east", radius=130, inner=34, arc=88, count=26, height=56, ruin=.4, seed=5, glass=glass, color=lit, stone="basalt")]
 
 
 def fleet(n=3, length=260):

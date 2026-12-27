@@ -11,7 +11,7 @@ OSSB, VAELB = (OB, 180), (VB, facing(VB, OB))
 BASIN = [
     shape("pit", (0, 0, 0), id="pit", radius=31, height=7.5, steps=4, stone="basalt"),
     shape("seal", (0, .2, 0), id="seal", radius=13, glass=0, color=HELL, stone="obsidian"),
-    *[shape("obelisk", ring_at(18.5, a), yaw=a, id=f"ob{n}", height=12 + 3 * (n % 3), glass=0, color=HELL, stone="obsidian") for n, a in enumerate(range(22, 360, 45))],
+    *[shape("obelisk", ring_at(18.5, a), yaw=a, id=f"ob{n}", height=12 + 3 * (n % 3), glass=0, color=HELL, stone="obsidian") for n, a in enumerate((38, 76, 114, 146, 214, 246, 284, 322))],
     # the gate: three arches, one inside the other, and what will stand in them
     shape("arch", (0, 0, 24), id="gate", width=22, height=30, depth=4, stone="basalt"), shape("arch", (0, 0, 27.5), id="gate2", width=17, height=24, depth=3, stone="obsidian"),
     shape("tower", (-19, 0, 27), id="horn1", size=9, height=40, ruin=.35), shape("tower", (19, 0, 27), id="horn2", size=9, height=46, ruin=.5),
@@ -21,16 +21,16 @@ BASIN = [
     shape("rubble", (-24, 0, -6), id="r1", radius=6, count=80, size=1.4, seed=61, stone="basalt"), shape("rubble", (23, 0, 4), id="r2", radius=5, count=60, size=1.2, seed=62, stone="basalt"),
     figure("ossian", "inq/chaplain", OB, 180, "idle_2_sword"), figure("fallen", "csm/apostle", OB, 180, "idle_2"), figure("vael", "inq/justicar", VB, VAELB[1], "idle_justicar_1", tint=RED),
     figure("loyal", "inq/grey_knight", (4.5, 0, -19), -8, "idle_3", count=6, cols=3, gap=2.8, loose=.6, tint=RED),
-    *[figure(f"lost{i}", "inq/grey_knight", p, facing(p, OB), "idle_2", tint=RED) for i, p in enumerate(([-3.6, 0, -16.4], [-6.4, 0, -15.2], [-8.6, 0, -13.2]))],
-    *[figure(f"turned{i}", "csm/chaos_marine", p, 140, "idle_2") for i, p in enumerate(([-3.6, 0, -16.4], [-6.4, 0, -15.2], [-8.6, 0, -13.2]))],
+    *[figure(f"lost{i}", "inq/grey_knight", p, facing(p, OB), "idle_2", tint=RED) for i, p in enumerate(([-3.4, 0, -16.6], [-5.9, 0, -15.6], [-7.9, 0, -13.8]))],
+    *[figure(f"turned{i}", "csm/chaos_marine", p, 140, "idle_2") for i, p in enumerate(([-3.4, 0, -16.6], [-5.9, 0, -15.6], [-7.9, 0, -13.8]))],
     figure("choir", "csm/cultist", (0, 2.6, 0), 0, "idle_3", count=30, ring=25.5, arc=300, **{"from": 30}, loose=.6), figure("host", "csm/chaos_marine", (0, 0, 0), 0, "idle_1", count=16, ring=21.6, arc=250, **{"from": 235}, loose=.3),
-    figure("thirster", "dae/bloodthirster", (0, 1.8, 24), 180, "idle_1", scale=1.25), figure("letters", "dae/bloodletter", (0, 1.8, 20), 180, "fb_idle_stand_02", count=8, cols=8, gap=2.6, loose=.8),
+    figure("thirster", "dae/bloodthirster", (0, 1.8, 24), 180, "idle_1", scale=2.1), spot("lkey", [-9, 6, -2], [0, 12, 16], 0, [1, .42, .2], angle=70, range=60, shadow=1024, vol=.1), spot("lrim", [12, 26, 27], [0, 13, 16], 0, [1, .24, .1], angle=70, range=50, vol=.3), figure("letters", "dae/bloodletter", (0, 1.8, 20), 180, "fb_idle_stand_02", count=8, cols=8, gap=2.6, loose=.8),
     fx("rift", "rift", [0, 14, 25.6], size=[13, 13, 1], color=[1, .16, .06], power=0), fx("eye", "disc", [0, 1.0, 0], size=[22, 0, 22], tex="vortex1", color=HELL, power=0, spin=20), fx("beam", "glow", [0, 34, 0], size=[7, 70, 1], tex="beam", color=[1, .3, .1], power=0),
     fx("bolts", "bolts", [0, .8, 0], size=[34, 26, 34], count=7, color=[1, .35, .2], power=0, grain=.4), fx("sparks", "embers", [0, .5, 0], size=[30, 24, 30], count=900, grain=.08, color=HELL, power=0),
     fx("ash", "ash", [0, 0, 0], size=[60, 26, 60], count=700, grain=.07, color=[1, .4, .2], power=0, speed=2), fx("smoke", "smoke", [0, 0, 22], size=[22, 26, 6], count=60, grain=10, color=[.5, .12, .05], power=0),
     spot("moon", [-16, 46, -26], [0, 0, 0], 0, ICE, angle=36, range=110, shadow=2048, vol=3.2, radius=.05), spot("moon2", [22, 44, -14], [2, 0, -14], 0, ICE, angle=20, range=90, shadow=1024, vol=2.4, radius=.05),
-    spot("up", [0, .9, 0], [0, 20, 0], 0, HELL, angle=120, range=80, vol=3), lamp("core", [0, 3.4, 0], 0, HELL, range=60, shadow=1024, radius=.4),
-    spot("gatelight", [0, 13, 31], [0, 1, -8], 0, [1, .2, .07], angle=62, range=110, shadow=2048, vol=5, radius=.4),
+    spot("up", [0, .9, 0], [0, 20, 0], 0, HELL, angle=120, range=80, vol=1.2), lamp("core", [0, 3.4, 0], 0, HELL, range=60, shadow=1024, radius=.4),
+    spot("gatelight", [0, 13, 31], [0, 1, -8], 0, [1, .2, .07], angle=62, range=110, shadow=2048, vol=2.2, radius=.4),
     spot("okey", [-3.2, 3.4, -3.4], [0, 2.4, 1.6], 0, GOLD, angle=38, range=18, shadow=1024, vol=.2), spot("vkey", [-1.6, 3.6, -11.4], [2.0, 1.7, -15.2], 0, GOLD, angle=38, range=18, shadow=1024, vol=.2), spot("vrim", [5, 6, -20], [1.6, 1.8, -15], 0, ICE, angle=46, range=26, vol=.2),
     fog("mist", [0, 3, 0], [80, 9, 80], 20, (.9, .92, 1), tile=[5, .8, 5]),
 ]
@@ -73,7 +73,7 @@ def fold():
     f.face(d - 1, OSSF, dist=(2.3, 1.7), side=(.5, .2), fov=(28, 24))
     f.face(e, VAELF, dist=(2.5, 2.2), side=(-.7, -.5))
     # along the wall with the lamp, and every face is one he knows
-    f.shot(g, [[-3.2, 1.8, -2.0], [0, 1.8, -2.4], [3.2, 1.8, -2.0]], [[-4.6, 1.8, -3.0], [0, 1.8, -5.6], [4.8, 1.8, -2.8]], [36, 36], focus=3, ease=.4)
+    f.shot(g, [[-.6, 1.8, -1.9], [0, 1.8, -1.7], [.6, 1.8, -1.9]], [[4.9, 1.75, -2.3], [2.0, 1.75, -5.0], [-2.8, 1.75, -4.6], [-5.2, 1.75, -1.4]], [38, 38], focus=3.4, ease=.4)
     f.over(h, VAELF, OSSF, back=1.6, side=.8)
     f.face(i, OSSF, dist=(2.5, 1.9), side=(-.9, -.5), fov=(29, 26))
     f.shot(j, [[0, 1.6, 8.6], [0, 1.9, 7.4]], [[0, 1.6, 0], [0, 1.5, 0]], [40, 34], focus=[7, 6])
@@ -123,21 +123,21 @@ def fell(n):
     f.shot(k - 3, [[-1.3, .95, -3.6], [-.8, 1.1, -2.6]], [[0, 2.7, 1.6], [0, 3.0, 1.6]], [40, 34], focus=-1)
     f.shot(k + 1, [[1.6, 2.2, -1.6], [1.0, 2.5, -1.0]], [[0, 3.1, 1.6], [0, 3.2, 1.6]], [34, 28], focus=-1)
     if n:
-        f.shot(l + 1, [[2.4, 1.6, -11.0], [-.6, 1.6, -10.6]], [[-4.2, 1.7, -16.2], [-6.4, 1.7, -15.2]], [38, 34], focus=-1)
+        f.shot(l + 1, [[1.2, 1.8, -17.4], [.2, 1.8, -17.0]], [[-4.6, 1.7, -16.0], [-6.4, 1.7, -15.2]], [44, 38], focus=-1)
     else:
         f.shot(l + 3, [[4.4, 1.3, -11.6], [3.6, 1.4, -11.8]], [[2.2, 1.9, -15.2], [2.6, 1.9, -15.6]], [36, 30], focus=-1)
     f.face(m, VAELB, dist=(2.6, 2.0), side=(-.5, -.2), up=1.3, fov=(32, 28), shake=.12)
-    f.shot(o, [[0, 2.2, -13], [0, 1.8, -8]], [[0, 7.5, 24], [0, 9.5, 24]], [46, 40], ease=.4, shake=.1)
-    f.shot(f.t - 6, [[11, 2.0, -27], [6, 9, -34], [0, 18, -44]], [[0, 7, 12], [0, 9, 12], [0, 11, 12]], [50, 56], ease=.6, shake=.1)
+    f.shot(o, [[4.6, 1.6, -9], [3.6, 1.4, -4]], [[0, 7.5, 22], [0, 11, 20]], [56, 52], ease=.4, shake=.1)
+    f.shot(f.t - 6, [[5, 2.6, -21], [3, 7, -27], [0, 15, -40]], [[0, 10, 14], [0, 10, 14], [0, 10, 12]], [54, 52], ease=.6, shake=.1)
     T = f.t
-    f.hold(look_fog=120, look_bloom=.42, look_con=20, look_vig=.36, sun_power=1.2, sun_yaw=140, sun_high=30, look_sky=-3)
-    f.key("look.ev", (0, 5.4), (i, 5.0), (open_, 7.4), (open_ + 3, 6.6), (T, 6.9)); f.key("look.fogcolor", (0, [.86, .9, 1]), (open_, [.86, .9, 1]), (open_ + 1, [1, .52, .4]))
+    f.hold(look_bloom=.42, look_con=20, look_vig=.36, sun_power=1.2, sun_yaw=140, sun_high=30, look_sky=-3)
+    f.key("look.ev", (0, 4.6), (i, 4.4), (open_, 8.4), (open_ + 3, 7.5), (m, 7.4), (T, 7.0)); f.key("basin.mist.power", (0, 1), (open_, 1), (open_ + 2, .3)); f.key("look.fog", (0, 150), (open_, 150), (open_ + 2, 260)); f.key("basin.lkey.power", (0, 0), (m + 1, 0), (o + 3, 60000)); f.key("basin.lrim.power", (0, 0), (m, 0), (o, 160000)); f.key("look.fogcolor", (0, [.86, .9, 1]), (open_, [.86, .9, 1]), (open_ + 1, [1, .52, .4]))
     f.key("look.sat", (0, -14), (i, -18), (open_ + .5, 12)); f.key("look.ambient", (0, .22), (open_, .22), (open_ + 1, .4)); f.key("look.chroma", (0, 0), (open_, 0), (open_ + .1, .8), (open_ + 4, .15))
     f.key("basin.moon.power", (0, 210000), (i, 210000), (open_, 30000)); f.key("basin.moon2.power", (0, 90000), (open_, 60000), (open_ + 1, 18000))
     f.key("basin.okey.power", (0, 2600), (i, 2600), (open_, 0)); f.key("basin.vkey.power", (0, 2600), (open_, 2200), (open_ + 1, 5200)); f.key("basin.vkey.color", (0, GOLD), (open_, GOLD), (open_ + .5, [1, .36, .14])); f.key("basin.vrim.power", (0, 3000), (T, 6000))
-    f.key("basin.seal.glass", (0, .08), (d, .4), (h, 1.4), (i, 2.4), (open_, 9), (open_ + 4, 5)); f.key("basin.up.power", (0, 0), (d, 300), (h, 2600), (open_ - .1, 5000), (open_, 190000), (open_ + 3, 70000)); f.key("basin.core.power", (0, 0), (h, 900), (open_, 60000), (open_ + 3, 17000))
+    f.key("basin.seal.glass", (0, .08), (d, .4), (h, 1.4), (i, 2.4), (open_, 9), (open_ + 4, 5)); f.key("basin.up.power", (0, 0), (d, 300), (h, 2600), (open_ - .1, 5000), (open_, 60000), (open_ + 3, 24000)); f.key("basin.core.power", (0, 0), (h, 900), (open_, 22000), (open_ + 3, 6000))
     f.key("basin.eye.power", (0, 0), (open_, 0), (open_ + 1, 4)); f.key("basin.beam.power", (0, 0), (open_ - .1, 0), (open_, 7), (open_ + 5, 5), (open_ + 9, 0))
-    f.key("basin.gatelight.power", (0, 0), (open_ + .8, 0), (open_ + 1.4, 900000), (open_ + 4, 420000), (o, 520000)); f.key("basin.rift.power", (0, 0), (open_ + .8, 0), (open_ + 1.4, 1.6), (open_ + 4, 1))
+    f.key("basin.gatelight.power", (0, 0), (open_ + .8, 0), (open_ + 1.4, 500000), (open_ + 4, 240000), (o, 300000)); f.key("basin.rift.power", (0, 0), (open_ + .8, 0), (open_ + 1.4, 1.6), (open_ + 4, 1))
     f.key("basin.bolts.power", (0, 0), (open_, 0), (open_ + .1, 1)); f.key("basin.sparks.power", (0, 0), (h, .15), (open_, .3), (open_ + 1, 1)); f.key("basin.ash.power", (0, 0), (open_ + 2, 0), (open_ + 6, 1)); f.key("basin.smoke.power", (0, 0), (open_ + 2, 0), (open_ + 5, 1))
     for q in range(8):
         f.key(f"basin.ob{q}.glass", (0, 0), (h + q, 0), (h + q + .5, 2), (open_, 3), (open_ + .5, 8))
@@ -146,7 +146,7 @@ def fell(n):
     hide, show = (lambda w, t: f.key(f"basin.{w}.scale", (0, 1), (t - .01, 1), (t, .001))), (lambda w, t: f.key(f"basin.{w}.scale", (0, .001), (t - .01, .001), (t, 1)))
     hide("ossian", j + 1); show("fallen", j + 1); show("choir", j); show("host", j); show("letters", o - .5)
     f.key("basin.fallen.y", (0, 0), (k, 0), (k + 5, 1.1))
-    f.key("basin.thirster.scale", (0, .001), (m - .01, .001), (m, .8), (o + 4, 1)); f.key("basin.thirster.y", (0, -9), (m, -9), (o + 5, 0)); f.key("basin.thirster.z", (0, 6), (m, 6), (o + 5, 0))
+    f.key("basin.thirster.scale", (0, .001), (m - .01, .001), (m, .9), (o + 4, 1)); f.key("basin.thirster.y", (0, -15), (m, -15), (o + 5, 0), (o + 8, 0), (o + 9, -1.6)); f.key("basin.thirster.z", (0, 5), (m, 5), (o + 5, 0), (T, -9))
     f.clip(o + 5, "basin.thirster", "melee_1", .8, False)
     for q in range(3):
         if q < n:
@@ -181,20 +181,20 @@ def order(gift):
     f.pause(4)
     f.fades(4, 1.2)
     low, L = [2.6, 0, -4.4], (0, 0, 0)
-    f.shot(0, [[-20, 19, -30], [-9, 12, -24]], [[0, 1, 0], [0, 1, 0]], [44, 38], ease=.8)
+    f.shot(0, [[-3, 24, -36], [-1, 14, -24]], [[0, 1, 0], [.6, 1, -1]], [44, 38], ease=.8)
     f.shot(a + 1, [[-2.3, .5, -3.6], [-1.9, .6, -3.2]], [[.2, .9, .6], [.3, 1.0, .8]], [36, 33], focus=-1)
     f.face(b, (low, facing(low, L)), dist=(2.6, 2.2), side=(.8, .6), up=1.3)
     f.shot(c + 1, [[4.4, 2.6, -6.6], [4.0, 2.5, -6.2]], [[0, .8, .8], [0, .8, .8]], [34, 31], focus=-1)
     f.shot(d, [[-3.4, 1.1, .4], [-2.6, 1.3, -.4]], [[2.4, 1.9, -4.4], [2.4, 1.9, -4.4]], [32, 28], focus=-1)
     f.shot(e - 5, [[0, 3, -14], [0, 5, -18]], [[0, 9, 24], [0, 13, 24]], [40, 46], ease=.7)
     f.shot(e + 5, [[5.6, 1.5, -8.6], [5.0, 1.6, -8.2]], [[2.6, 1.9, -4.4], [2.6, 2.0, -4.4]], [32, 29], focus=-1)
-    f.shot(g + 2, [[15, 1.0, -21], [12, 1.4, -19]], [[2.4, 1.8, -4.4], [2.4, 1.8, -4.4]], [28, 25], focus=-1)
+    f.shot(g + 2, [[6.6, 1.5, -10.0], [5.8, 1.6, -9.4]], [[2.4, 1.8, -4.4], [2.4, 1.8, -4.4]], [28, 25], focus=-1)
     f.shot(i - 2, [[2.6, 1.6, .6], [2.6, 1.7, -.4]], [[2.6, 1.85, -4.4], [2.6, 1.85, -4.4]], [28, 25], focus=-1)
     f.shot(j, [[2.6, 24, -5], [2.6, 17, -4.6]], [[2.6, 0, -4.3], [2.6, 0, -4.3]], [46, 40], roll=[0, 10])
     f.shot(k - 4, [[2.2, 1.7, -1.6], [2.5, 1.82, -2.55]], [[2.6, 1.8, -4.4], [2.6, 1.84, -4.4]], [28, 20], focus=-1, ease=.2)
     T = f.end
     f.hold(look_fog=85, look_fogcolor=[1, .86, .82], look_sky=-3, look_ambient=.2, look_vig=.42, look_con=18, look_sat=-18, sun_power=1.2, sun_yaw=140)
-    f.key("look.ev", (0, 5.2), (k - 4, 4.9), (T, 5.6)); f.key("black", (0, 1), (4, 0), (k + 3, 0), (k + 3.1, 1)) if not gift else None
+    f.key("look.ev", (0, 4.5), (k - 4, 4.2), (T, 4.6)); f.key("black", (0, 1), (4, 0), (k + 3, 0), (k + 3.1, 1)) if not gift else None
     f.key("basin.moon.power", (0, 150000), (k, 90000)); f.key("basin.moon2.power", (0, 60000)); f.key("basin.vrim.power", (0, 0)); f.key("basin.seal.glass", (0, .35), (d, .06), (k - 1, .06), (k, 2.6 if gift else .3)); f.key("basin.core.power", (0, 700), (d, 200), (k - 1, 200), (k, 5200 if gift else 300))
     f.key("basin.gatelight.power", (0, 26000), (e, 9000)); f.key("basin.okey.power", (0, 900), (d, 300), (T, 300)); f.key("basin.okey.az", (0, -5)); f.key("basin.okey.ax", (0, 1.4)); f.key("basin.ash.power", (0, .8)); f.key("basin.smoke.power", (0, .5)); f.key("basin.sparks.power", (0, .12))
     for w in ("ossian", "lost0", "lost1", "lost2", "turned0", "turned1", "turned2", "choir", "host", "letters", "thirster"):

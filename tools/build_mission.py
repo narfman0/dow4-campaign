@@ -178,7 +178,8 @@ class Mission:
         return "_".join([self.s["id"].lower(), *parts])
 
     def make(self, kind, **fields):
-        return {"$type": BP + kind + LIB, "SUID": self.id(), "Enabled": True, **fields}
+        space = "KingArt.BattleLib.Public.BattlePlan.Actions.Instant.InstantActions." if kind == "SetCampaignFlagScriptingActionConfig" else BP
+        return {"$type": space + kind + LIB, "SUID": self.id(), "Enabled": True, **fields}
 
     def look(self, table, name, what):
         if name not in table:

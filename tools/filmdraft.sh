@@ -14,6 +14,6 @@ M=$(cd "$ROOT/tools" && python3 -c "
 import json,sys; from build_mission import model_file
 print(','.join(f'{m}={model_file(m)}' for m in sorted({i['model'] for s in json.load(open(sys.argv[1]))['sets'].values() for i in s['items'] if 'model' in i})))" "$J")
 # a few pictures at a time: each uses several cores
-printf '%s\n' "$@" | xargs -P "${JOBS:-3}" -I{} env -i HOME="$HOME" PATH=/usr/bin:/bin DRAFT="${DRAFT:-640x360x40}" "$BL" -b -noaudio --factory-startup --python-exit-code 3 -P "$ROOT/tools/filmdraft.py" -- "$J" "$FILM" "$X" "$ROOT/film/assets/tex" "$M" "$OUT" {} > "$OUT/log.txt" 2>&1 || { grep -E "Error|error|line " "$OUT/log.txt" | tail -12; exit 1; }
+printf '%s\n' "$@" | xargs -P "${JOBS:-3}" -I{} env -i HOME="$HOME" PATH=/usr/bin:/bin DRAFT="${DRAFT:-640x360x40}" DEBUG="${DEBUG:-}" "$BL" -b -noaudio --factory-startup --python-exit-code 3 -P "$ROOT/tools/filmdraft.py" -- "$J" "$FILM" "$X" "$ROOT/film/assets/tex" "$M" "$OUT" {} > "$OUT/log.txt" 2>&1 || { grep -E "Error|error|line " "$OUT/log.txt" | tail -12; exit 1; }
 cd "$OUT"; L=(); for t in "$@"; do L+=(-label "$t" "$FILM-$t.jpg"); done
 magick montage "${L[@]}" -tile "${COLS}x" -geometry 640x360+3+3 -background '#222' -fill white "$FILM.jpg"; echo "$OUT/$FILM.jpg"

@@ -15,14 +15,14 @@ def crowd(id, at, yaw, count, cols, **more):
 
 SETS = {
     "ruin": {"at": [-430, -84], "yaw": 0, "items": cathedral(ruin=.8, burnt=True) + [
-        figure("vael", "inq/justicar", VR, VAELR[1], "idle_justicar_2", tint=RED), figure("marek", "inq/storm_trooper", MR, MARR[1], "idle_1", tint=GUARDS),
+        figure("vael", "inq/justicar", VR, VAELR[1], "idle_justicar_2", tint=RED), figure("marek", "inq/inquisitor", MR, MARR[1], "idle_1", tint=GUARDS),
         crowd("sleepers", (-4.8, 0, 30), 0, 18, 3), crowd("sleepers2", (5, 0, 22), 0, 14, 3),
         *fire("f1", (7.8, 0, 26), 3.4, 5, 0, 0), *fire("f2", (-7.6, 0, 14), 2.8, 4, 0, 0), *fire("f3", (3.4, 0, 47), 2.4, 3.6, 0, 0),
         spot("burn", [34, 13, 26], [-4, 3, 32], 0, [1, .34, .12], angle=44, range=110, shadow=2048, vol=3, radius=.3), spot("burn2", [28, 9, 6], [-4, 6, 14], 0, [1, .28, .1], angle=40, range=80, shadow=1024, vol=3, radius=.3),
         fx("ash", "ash", [0, 0, 26], size=[24, 20, 56], count=600, grain=.06, color=[1, .5, .25], power=0, speed=1.4), fx("reek", "smoke", [9, 4, 28], size=[14, 26, 26], count=40, grain=9, color=[.35, .12, .06], power=0)]},
     # the city from the bell tower: what is about to be taken away
-    "vista": {"at": [-259, -160, 0], "yaw": 45, "items": skyline(13, 40) + [
-        *fleet(4, 240)[0:0], *[{**x, "at": [x["at"][0], x["at"][1] + 230, x["at"][2] + 120], "id": f"ship{i}"} for i, x in enumerate(fleet(4, 260))],
+    "vista": {"at": [-259, -160, 0], "yaw": 45, "items": skyline() + [
+        *[{**x, "at": [x["at"][0], x["at"][1] + 230, x["at"][2] + 120], "id": f"ship{i}"} for i, x in enumerate(fleet(4, 260))],
         *[y for i, (x, z, w) in enumerate(((6, 96, 13), (-64, 62, 11), (70, 44, 12), (-30, 10, 15), (34, -14, 14), (0, 40, 26))) for y in strike(f"s{i}", [x, 0, z], w)],
         *[fx(f"burn{i}", "fire", (x, 0, z), size=[9, 13, 9], power=0) for i, (x, z) in enumerate(((22, 70), (-44, 40), (52, 20), (-10, -20)))], *[lamp(f"burn{i}_l", [x, 10, z], 0, FIRE, range=70, flicker=1) for i, (x, z) in enumerate(((22, 70), (-44, 40), (52, 20), (-10, -20)))],
         fx("reek", "smoke", [0, 0, 30], size=[150, 70, 130], count=130, grain=26, color=[.45, .16, .08], power=0), fx("ash", "ash", [0, 10, -30], size=[120, 70, 120], count=900, grain=.14, color=[1, .5, .22], power=0, speed=3), fx("bolts", "bolts", [0, 0, 40], size=[150, 90, 120], count=6, color=[1, .2, .14], power=0, grain=.8),
@@ -31,7 +31,7 @@ SETS = {
     "pad": {"at": PAD, "yaw": 20, "items": [
         shape("ship", (0, 9.5, 14), yaw=180, id="lander", length=46, glass=3, color=[1, .8, .5]), shape("gantry", (-13, 0, 6), yaw=90, id="g1", width=14, height=17, depth=5), shape("gantry", (13, 0, 8), yaw=90, id="g2", width=14, height=15, depth=5),
         shape("dais", (0, 0, 4), id="ramp", radius=6.5, steps=5, rise=.38, stone="iron"), shape("barricade", (-9, 0, -14), yaw=195, id="b1", width=10, seed=71), shape("barricade", (9, 0, -14), yaw=165, id="b2", width=10, seed=72),
-        crowd("people", (0, 0, -9.5), 0, 48, 8), crowd("last", (-6.4, 0, 1), 60, 9, 3), figure("vael", "inq/justicar", VP, VAELP[1], "idle_justicar_1", tint=RED), figure("lordvael", "csm/lord", VP, 180, "idle_2"), figure("marek", "inq/storm_trooper", MP, MARP[1], "idle_2", tint=GUARDS),
+        crowd("people", (0, 0, -9.5), 0, 48, 8), crowd("last", (-6.4, 0, 1), 60, 9, 3), figure("vael", "inq/justicar", VP, VAELP[1], "idle_justicar_1", tint=RED), figure("lordvael", "csm/lord", VP, 180, "idle_2"), figure("marek", "inq/inquisitor", MP, MARP[1], "idle_2", tint=GUARDS),
         figure("guard", "inq/storm_trooper", (0, 0, -15.5), 180, "idle_1", count=10, cols=10, gap=2.2, loose=.5, tint=GUARDS), figure("brothers", "inq/grey_knight", (-7, 0, -8), 150, "idle_3", count=4, cols=2, gap=2.4, loose=.5, tint=RED), figure("letters", "dae/bloodletter", (0, 0, -34), 0, "fb_idle_stand_01", count=22, cols=11, gap=3, loose=1.6),
         spot("door", [0, 7.5, 11], [0, .5, -5], 0, [1, .84, .58], angle=50, range=60, shadow=2048, vol=5, radius=.1), *[spot(f"flood{s}", [s * 13, 15, 3], [s * 2, 0, -9], 0, PALE, angle=34, range=50, shadow=1024, vol=3) for s in (-1, 1)],
         spot("key", [-.4, 3.6, -10.6], [0, 1.7, -6.6], 0, [1, .7, .42], angle=60, range=20, shadow=1024, vol=.2), spot("cityglow", [6, 20, -80], [0, 1, 0], 0, [1, .36, .12], angle=44, range=190, shadow=2048, vol=2.5, radius=.5),
@@ -69,7 +69,7 @@ def back():
     f.shot(j - 1, [[-1.1, 1.0, 45.6], [-1.0, 1.4, 44.4]], [[-.8, 1.7, 38.6], [-.8, 1.8, 38.6]], [32, 28], focus=-1, **{"in": "ruin"})
     f.shot(k, [[0, 1.7, 31], [0, 5.5, 17], [0, 9.5, 8]], [[.4, 1.7, 38], [.2, 3, 40], [0, 6, 44]], [32, 46], ease=.7, **{"in": "ruin"})
     f.hold(look_fog=130, look_fogcolor=[1, .72, .58], look_sky=-2.8, look_ambient=.28, look_bloom=.38, look_con=18, look_vig=.38, look_sat=0, sun_power=1.5, sun_yaw=120, sun_high=30)
-    f.key("look.ev", (0, 6.4), (a + .99, 6.4), (a + 1, 5.6), (e + 2.99, 5.6), (e + 3, 6.4), (g - .01, 6.4), (g, 5.6)); f.key("look.fog", (0, 420), (a + .99, 420), (a + 1, 110), (e + 2.99, 110), (e + 3, 420), (g - .01, 420), (g, 110))
+    f.key("look.ev", (0, 5.8), (a + .99, 5.8), (a + 1, 5.6), (e + 2.99, 5.6), (e + 3, 5.8), (g - .01, 5.8), (g, 5.6)); f.key("look.fog", (0, 420), (a + .99, 420), (a + 1, 110), (e + 2.99, 110), (e + 3, 420), (g - .01, 420), (g, 110))
     f.key("ruin.burn.power", (0, 240000)); f.key("ruin.burn2.power", (0, 130000)); f.key("ruin.rose.power", (0, 26000)); f.key("ruin.rose.color", (0, [.5, .6, 1])); f.key("ruin.nave.glass", (0, .5)); f.key("ruin.nave.color", (0, [1, .4, .2])); f.key("ruin.key.power", (0, 1500)); f.key("ruin.rim.power", (0, 3000)); f.key("ruin.rim.color", (0, [1, .4, .16]))
     for q, w in (("f1", 15000), ("f2", 11000), ("f3", 7000)):
         f.key(f"ruin.{q}.power", (0, 1)); f.key(f"ruin.{q}_l.power", (0, w))
@@ -79,9 +79,9 @@ def back():
 
 
 def city(f, fires=1.0):
-    f.key("vista.sky.power", (0, 1500000)); f.key("vista.reek.power", (0, .8 * fires)); f.key("vista.ash.power", (0, .8)); f.key("vista.bolts.power", (0, .8)); f.key("vista.pall.power", (0, 1))
+    f.key("vista.sky.power", (0, 9000000)); f.key("vista.reek.power", (0, .8 * fires)); f.key("vista.ash.power", (0, .8)); f.key("vista.bolts.power", (0, .8)); f.key("vista.pall.power", (0, 1))
     for i in range(4):
-        f.key(f"vista.burn{i}.power", (0, fires)); f.key(f"vista.burn{i}_l.power", (0, 90000 * fires))
+        f.key(f"vista.burn{i}.power", (0, fires)); f.key(f"vista.burn{i}_l.power", (0, 700000 * fires))
 
 
 def lance():
@@ -101,11 +101,13 @@ def lance():
     f.shot(a + 5, [[-26, 30, -70], [-20, 30, -60]], [[0, 18, 60], [0, 18, 60]], [36, 32])
     f.shot(c, [[14, 7, 24], [12, 8, 28]], [[4, 22, 80], [5, 24, 84]], [54, 48], ease=.5)
     f.shot(T0 - .8, [[-6, 34, -78], [-4, 38, -90]], [[4, 26, 80], [2, 32, 70]], [44, 52], ease=.3, shake=.25)
-    f.shot(T0 + 5, [[-86, 14, 8], [-74, 24, -10]], [[-20, 24, 70], [-10, 26, 60]], [52, 48], shake=.2)
+    f.shot(T0 + 5, [[-24, 10, -34], [-28, 16, -48]], [[6, 34, 80], [6, 38, 70]], [52, 48], shake=.2)
     f.shot(T0 + 10, [[0, 98, -120], [0, 120, -150]], [[0, 10, 50], [0, 0, 40]], [46, 50], shake=.1)
     f.hold(look_fog=460, look_fogcolor=[1, .74, .6], look_sky=-2.6, look_ambient=.3, look_bloom=.45, look_con=18, look_vig=.32, sun_power=1.5, sun_yaw=120, sun_high=30)
-    f.key("look.ev", (0, 6.6), (T0, 6.4), (T0 + .2, 8.8), (T0 + 9, 8.2), (f.end, 7.4)); f.key("look.sat", (0, -8), (T0, -14), (T0 + 1, 10))
+    f.key("look.ev", (0, 5.8), (T0, 5.8), (T0 + .2, 8.6), (T0 + 9, 7.6), (f.end, 6.8)); f.key("look.sat", (0, -8), (T0, -14), (T0 + 1, 10))
     city(f, .7)
+    f.key("vista.north.glass", (0, 3), (T0, 3), (T0 + .3, .25))
+    f.key("vista.north.color", (0, [1, .72, .4]), (T0, [1, .72, .4]), (T0 + .5, [1, .3, .1]))
     fall(f, "vista", "s0", T0, 9000000, 1.8); fall(f, "vista", "s1", T0 + 2.6, 7000000, 1.0); fall(f, "vista", "s2", T0 + 5.6, 8000000, 1.3)
     f.key("white", (0, 0), (T0, 0), (T0 + .08, .7), (T0 + 1.0, 0))
     return f.done()
@@ -211,6 +213,8 @@ def finale(kind):
         f.shot(h, [[30, 420, -260], [0, 560, -320]], [[0, 60, 40], [0, 160, 200]], [46, 40], **{"in": "vista"}, ease=.6)
         f.light(g, "Dawn")
         city(f, 1)
+        for q, w in enumerate(("north", "east", "west")):
+            f.key(f"vista.{w}.glass", (0, 3), (T0 + 2 * q, 3), (T0 + 2 * q + .3, .1))
         for q, (t, pw) in enumerate(((0, 9e6), (1.4, 8e6), (2.5, 8e6), (4.2, 9e6), (5.3, 9e6), (8, 3e7))):
             fall(f, "vista", f"s{q}", T0 + t, pw, 1.4 if q < 5 else 2.4)
         f.key("look.fog", (0, 90), (g - .01, 90), (g, 900)); f.key("sun.yaw", (0, 120)); f.key("sun.high", (0, 30), (g - .01, 30), (g, 3), (E, 9)); f.key("sun.power", (0, 1.4), (g - .01, 1.4), (g, 1500), (E, 7000)); f.key("sun.temp", (0, 9000), (g - .01, 9000), (g, 2200), (E, 3400))
