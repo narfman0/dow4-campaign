@@ -30,7 +30,7 @@ namespace DoW4Film
         static readonly List<Track> All = new List<Track>();
         static readonly string[] Hushed = { "Music_Settings_Volume", "InGameSFX_Settings_Volume", "Atmo_Settings_Volume", "VO_Gameplay_Settings_Volume", "VO_Dialog_Settings_Volume" };
         static readonly Dictionary<string, float> _was = new Dictionary<string, float>(StringComparer.Ordinal);
-        static AudioSource _film, _talk; static Track _now, _said; static int _talkDone; static float _hush; static bool _groups; static int _jumps; static float _last;
+        static AudioSource _film, _talk; static Track _now, _said; static int _talkDone; static float _hush; static bool _groups; static int _jumps; static float _worst; static float _last, _lost, _volume = -1f;
 
         internal static void Load(string mission, Transform root)
         {
@@ -49,7 +49,7 @@ namespace DoW4Film
 
         internal static void Drop()
         {
-            Hush(0f, true); foreach (var t in All) { t.Alive = 0; if (t.Clip != null) UnityEngine.Object.Destroy(t.Clip); }
+            Hush(0f, true); if (_volume >= 0f) { AudioListener.volume = _volume; _volume = -1f; } foreach (var t in All) { t.Alive = 0; if (t.Clip != null) UnityEngine.Object.Destroy(t.Clip); }
             All.Clear(); Films.Clear(); Talks.Clear(); _now = _said = null; _film = _talk = null; _talkDone = 0;
         }
 
@@ -61,7 +61,7 @@ namespace DoW4Film
             Hush(Mathf.MoveTowards(_hush, want != null || _now != null && _film.isPlaying ? 1f : 0f, Time.unscaledDeltaTime / (want != null ? .35f : 1.5f)), false);
             // a film that ran to its end may ring on for the few seconds its mix is longer; a skipped one is cut off
             bool ring = want == null && _now != null && _film.isPlaying && _now.Clip != null && _now.Clip.length - _last < 6f;
-            if (want != _now && !ring) { _film.Stop(); _film.clip = null; _now = want; _jumps = 0; }
+            if (want != _now && !ring) { if (_now != null) Entry.Note($"sound of {Path.GetFileName(_now.File)} ends: {_jumps} jumps, never more than {_worst:0.00} s off"); _film.Stop(); _film.clip = null; _film.pitch = 1f; _now = want; _jumps = 0; _worst = _lost = 0f; }
             if (_now != null && !ring) { Follow(_film, _now, t, running); if (want != null) _last = t; }
             if (talk == 0) { _talkDone = 0; if (_said != null) { _talk.Stop(); _said = null; } }
             else if (talk != _talkDone && Talks.TryGetValue(talk, out var w))
@@ -76,12 +76,19 @@ namespace DoW4Film
             if (!running || t >= w.Clip.length - .05f) { if (s.isPlaying) s.Pause(); return; }
             if (s.clip != w.Clip) { s.clip = w.Clip; s.Play(); s.time = t; Entry.Note($"sound of {Path.GetFileName(w.File)} from {t:0.00}"); return; }
             if (!s.isPlaying) { s.Play(); s.time = t; return; }
-            float off = s.time - t; if (Mathf.Abs(off) > .12f) { s.time = t; if (_jumps++ < 8) Entry.Note($"sound was {off:0.00} s off at {t:0.0}"); } // the picture's clock counts
+            // the picture's clock counts. After a hitch the sound walks back to it, up to 3 % faster or slower, which nobody hears;
+            // it only jumps when it is far off and stays there, not for one long frame
+            float off = s.time - t; s.pitch = Mathf.Abs(off) < .03f ? 1f : 1f - Mathf.Clamp(off * .3f, -.03f, .03f);
+            _lost = Mathf.Abs(off) > .7f ? _lost + Time.unscaledDeltaTime : 0f;
+            if (_lost > .4f) { _lost = 0f; s.time = t; if (_jumps++ < 8) Entry.Note($"sound was {off:0.00} s off at {t:0.0}: jumped"); }
+            if (Mathf.Abs(off) > _worst) _worst = Mathf.Abs(off);
         }
 
         // ---------------------------------------------------------------- the game's mixer
         static void Groups()
         {
+            // tests run with the master volume at 0; tools/hear.sh, which has the game on a silent output, asks for a run that can be recorded
+            if (File.Exists(Path.Combine(Entry.Dir, "listen"))) { if (_volume < 0f) { _volume = AudioListener.volume; Entry.Note($"listening: master volume was {_volume:0.00}"); } AudioListener.volume = 1f; }
             if (_groups) return; var m = AudioManager.Mixer; if (m == null) return; _groups = true; AudioMixerGroup cut = null, vo = null; var names = new List<string>();
             foreach (var g in m.FindMatchingGroups("")) { names.Add(g.name); var n = g.name.ToLowerInvariant(); if (cut == null && n.Contains("cutscene")) cut = g; if (vo == null && n.Contains("dialog")) vo = g; }
             _film.outputAudioMixerGroup = cut; _talk.outputAudioMixerGroup = vo ?? cut; Entry.Note($"mixer groups: {string.Join(", ", names)}; films on {(cut == null ? "-" : cut.name)}, talk on {(vo == null ? "-" : vo.name)}");

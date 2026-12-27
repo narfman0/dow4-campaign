@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Install the film engine and what a mission's films need:  tools/film_assets.py <film.json> [...] <plugins/DoW4Campaign/film>"""
 import json
+import os
 import shutil
 import sys
 from pathlib import Path
@@ -14,6 +15,10 @@ from build_mission import model_file  # noqa: E402
 put = lambda a, b: None if b.exists() and b.stat().st_mtime >= a.stat().st_mtime and b.stat().st_size == a.stat().st_size else shutil.copy2(a, b)
 put(ROOT / "build" / "film" / "NVorbis.dll", dest / "NVorbis.dll")
 put(ROOT / "build" / "film" / "DoW4Film.dll", dest / "DoW4Film.dll")
+if os.environ.get("LISTEN"):  # tools/hear.sh: this run is recorded, see film/Sound.cs
+    (dest / "listen").touch()
+else:
+    (dest / "listen").unlink(missing_ok=True)
 for f in films:  # the mixes of tools/film_sound.py, one folder per mission
     src = ROOT / "build" / "sound" / f.resolve().parent.name
     if src.is_dir():

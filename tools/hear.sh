@@ -3,7 +3,7 @@
 # What the sandbox's game really plays, without a sound in the room:  tools/hear.sh <out.wav> <command ...>
 # Puts the game (DoW4Test.exe only) on a silent output of its own while the command runs, and records that output.
 set -uo pipefail; : "${RUN:?name of the run to listen to}"
-OUT=$(realpath -m "$1"); shift; S=film_ears_$$
+export LISTEN=1; OUT=$(realpath -m "$1"); shift; S=film_ears_$$
 M=$(pactl load-module module-null-sink sink_name=$S rate=48000 channels=2) || exit 1
 ( P=; trap 'kill $P 2>/dev/null; wait $P' EXIT; trap 'exit 0' TERM
   while sleep .4; do pgrep -f "^bash [^ ]*tools/boxrun\.sh $RUN " > /dev/null || continue
