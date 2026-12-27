@@ -729,7 +729,9 @@ def main():
     elif a.test in ("win", "lose"):
         done = next((o["done"] for o in spec["objectives"] if o.get("win")), {"hqLost": 2})
         end = {"set": done["flag"]} if a.test == "win" and "flag" in done else {"killAll": "structures", "slot": 2 if a.test == "win" else 1}
-        spec["events"].append({"id": "test_end", "when": {"at": spec.get("testAt", 100)}, "do": [{"message": f"TEST: {a.test}"},
+        # everything the mission can leave for the next ones, so that a campaign run shows whether it arrives there
+        left = [x for f in dict.fromkeys(x["campaignFlag"] for e in spec["events"] for x in e["do"] if "campaignFlag" in x) for x in [{"campaignFlag": f}]]
+        spec["events"].append({"id": "test_end", "when": {"at": spec.get("testAt", 100)}, "do": [{"message": f"TEST: {a.test}"}, *(left if a.test == "win" else []),
                                *({"objective": o["id"]} for o in spec["objectives"] if o.get("win") and a.test == "win"), end]})
     if a.flags is not None:
         spec["flagsSet"] = [f for f in a.flags.split(",") if f]

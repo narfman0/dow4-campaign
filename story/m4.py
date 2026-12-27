@@ -87,7 +87,7 @@ def fold():
     f.shot(j, [[0, 1.6, 8.6], [0, 1.9, 7.4]], [[0, 1.6, 0], [0, 1.5, 0]], [40, 34], focus=[7, 6])
     f.shot(k - 4, [[-4.0, 1.3, -2.6], [-3.6, 1.35, -2.2]], [[1, 1.7, 1.4], [1, 1.7, 1.4]], [36, 33], focus=-1)
     f.face(l - 1, OSSF, dist=(2.2, 1.4), side=(.2, 0), fov=(27, 22), ease=.3)
-    f.hold(look_ev=6.6, look_fog=80, look_fogcolor=[.9, .92, 1], look_sky=-2.6, look_ambient=.22, look_vig=.4, look_con=16, look_sat=-2, sun_power=1.4, sun_yaw=140, sun_high=32)
+    f.hold(look_ev=6.4, look_fog=80, look_fogcolor=[.9, .92, 1], look_sky=-2.6, look_ambient=.22, look_vig=.4, look_con=16, look_sat=-2, sun_power=1.4, sun_yaw=140, sun_high=32)
     f.key("fold.moon.power", (0, 26000)); f.key("fold.orim.power", (0, 1700)); f.key("fold.fire.power", (0, 1), (j, 1), (l, .7)); f.key("fold.fire_l.power", (0, 5200), (j, 5200), (l, 3000)); f.key("fold.damp.power", (0, 1))
     return f.done()
 
@@ -139,7 +139,7 @@ def fell(n):
     f.shot(f.t - 6, [[5, 2.6, -21], [3, 7, -27], [0, 15, -40]], [[0, 10, 14], [0, 10, 14], [0, 10, 12]], [54, 52], ease=.6, shake=.1)
     T = f.t
     f.hold(look_bloom=.42, look_reflect=.12, look_con=20, look_vig=.36, sun_power=1.2, sun_yaw=140, sun_high=30, look_sky=-3)
-    f.key("look.ev", (0, 7.0), (i, 6.8), (open_, 8.6), (open_ + 3, 8.0), (m, 7.6), (T, 7.2)); f.key("basin.mist.power", (0, 1), (open_, 1), (open_ + 2, .3)); f.key("look.fog", (0, 150), (open_, 150), (open_ + 2, 260)); f.key("basin.lkey.power", (0, 0), (m + 1, 0), (o + 3, 60000)); f.key("basin.lrim.power", (0, 0), (m, 0), (o, 160000)); f.key("look.fogcolor", (0, [.86, .9, 1]), (open_, [.86, .9, 1]), (open_ + 1, [1, .52, .4]))
+    f.key("look.ev", (0, 5.6), (h + 7.99, 5.8), (h + 8, 7.6), (i, 8.2), (open_, 8.6), (open_ + 3, 8.0), (l + .99, 8.0), (l + 1, 7.0), (T, 6.8)); f.key("basin.mist.power", (0, 1), (open_, 1), (open_ + 2, .3)); f.key("look.fog", (0, 150), (open_, 150), (open_ + 2, 260)); f.key("basin.lkey.power", (0, 0), (m + 1, 0), (o + 3, 60000)); f.key("basin.lrim.power", (0, 0), (m, 0), (o, 160000)); f.key("look.fogcolor", (0, [.86, .9, 1]), (open_, [.86, .9, 1]), (open_ + 1, [1, .52, .4]))
     f.key("look.sat", (0, -14), (i, -18), (open_ + .5, 12)); f.key("look.ambient", (0, .22), (open_, .22), (open_ + 1, .4)); f.key("look.chroma", (0, 0), (open_, 0), (open_ + .1, .8), (open_ + 4, .15))
     f.key("basin.moon.power", (0, 26000), (i, 24000), (open_, 4000)); f.key("basin.moon2.power", (0, 14000), (open_, 9000), (open_ + 1, 3000))
     f.key("basin.okey.power", (0, 1500), (h, 1300), (i, 500), (open_, 0)); f.key("basin.lostkey.power", (0, 0), (open_, 0), (open_ + 3, 15000)); f.key("basin.vkey.power", (0, 2600), (open_, 2200), (open_ + 1, 5200)); f.key("basin.vkey.color", (0, GOLD), (open_, GOLD), (open_ + .5, [1, .36, .14])); f.key("basin.vrim.power", (0, 3000), (T, 6000))
@@ -202,7 +202,7 @@ def order(gift):
     f.shot(k - 4, [[2.2, 1.7, -1.6], [2.5, 1.82, -2.55]], [[2.6, 1.8, -4.4], [2.6, 1.84, -4.4]], [28, 20], focus=-1, ease=.2)
     T = f.end
     f.hold(look_reflect=.1, look_fog=60, look_fogcolor=[1, .7, .62], look_sky=-3, look_ambient=.2, look_vig=.42, look_con=18, look_sat=-18, sun_power=1.2, sun_yaw=140)
-    f.key("look.ev", (0, 6.9), (k - 4, 6.6), (T, 7.0)); f.key("black", (0, 1), (4, 0), (k + 3, 0), (k + 3.1, 1)) if not gift else None
+    f.key("look.ev", (0, 5.5), (T, 5.5)); f.key("black", (0, 1), (4, 0), (k + 3, 0), (k + 3.1, 1)) if not gift else None
     f.key("basin.moon.power", (0, 20000), (k, 12000)); f.key("basin.moon2.power", (0, 9000)); f.key("basin.vrim.power", (0, 0)); f.key("basin.seal.glass", (0, .35), (d, .06), (k - 1, .06), (k, 2.6 if gift else .3)); f.key("basin.core.power", (0, 700), (d, 200), (k - 1, 200), (k, 5200 if gift else 300))
     f.key("basin.gatelight.power", (0, 26000), (e, 9000)); f.key("basin.okey.power", (0, 900), (d, 300), (T, 300)); f.key("basin.okey.az", (0, -5)); f.key("basin.okey.ax", (0, 1.4)); f.key("basin.ash.power", (0, .8)); f.key("basin.smoke.power", (0, .5)); f.key("basin.sparks.power", (0, .12))
     for w in ("ossian", "lost0", "lost1", "lost2", "turned0", "turned1", "turned2", "choir", "host", "letters", "thirster"):

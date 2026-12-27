@@ -95,14 +95,14 @@ def quiet():
     f.shot(0, [[0, 7.5, -20], [0, 3.4, -11]], [[0, 3, 12], [0, 2.4, 14]], [40, 36], ease=.8)
     f.shot(a + 2, [[-1.6, 1.0, 20], [-1.0, 1.1, 17]], [[-4.6, 3.0, 12], [-4.4, 3.2, 12]], [48, 44])
     f.face(b, ([0, 0, 7], 180), dist=(3.0, 2.4), side=(.9, .6))
-    f.shot(c, [[-1.5, 1.3, 4.2], [-1.1, 1.4, 4.7]], [[-.3, 1.35, 6.6], [-.1, 1.6, 7]], [30, 27], focus=-1)
+    f.shot(c, [[1.4, 1.35, 4.3], [1.0, 1.45, 4.8]], [[-.3, 1.35, 6.6], [-.1, 1.6, 7]], [30, 27], focus=-1)
     f.face(d, ([1.2, 0, 2.6], 0), dist=(2.6, 2.2), side=(-.7, -.5))
     f.face(e, ([0, 0, 7], 180), dist=(2.4, 1.6), side=(-.5, -.1), fov=(29, 25), ease=.3)
     f.shot(g, [[0, 2.0, 27], [0, 2.4, 22]], [[0, 2.2, 7], [0, 2.2, 7]], [46, 40])
     f.over(h, ([1.2, 0, 2.6], 0), ([0, 0, 7], 180), back=1.8, side=.8)
-    f.hold(look_reflect=.15, look_ev=5.6, look_fog=90, look_fogcolor=[.9, .92, 1], look_sky=-3, look_ambient=.25, look_vig=.36, sun_power=0)
+    f.hold(look_reflect=.15, look_ev=6.0, look_fog=90, look_fogcolor=[.9, .92, 1], look_sky=-3, look_ambient=.25, look_vig=.36, sun_power=0)
     for z in (0, 12, 24):
-        f.key(f"sleepers.roof{z}.power", (0, 5000), (g, 5000), (g + .5, 700), (h, 2600))
+        f.key(f"sleepers.roof{z}.power", (0, 3000), (g, 3000), (g + .5, 500), (h, 1600))
     f.key("sleepers.door.power", (0, 9000), (g, 9000), (g + .5, 1500), (h, 6000))
     for z in (-6, 6, 18, 30):
         for q in (-1, 1):
@@ -138,7 +138,7 @@ def under(gift):
     f.face(h - 1, OSSD, dist=(2.2, 1.7), side=(-.7, -.4), fov=(27, 24))
     f.shot(i - 2, [[0, 2.4, -16], [0, 2.2, -13], [0, 8, -6]], [[0, 4, 0], [0, 2, 0], [0, 0, 1]], [40, 54], ease=.9)
     f.hold(look_fog=95, look_fogcolor=[1, .72, .45], look_sky=-.6, look_ambient=.45, look_bloom=.36, look_con=18, sun_yaw=180, sun_vol=1.8)
-    f.key("look.ev", (0, 7.7), (e, 7.2), (i, 6.8)); f.key("look.sat", (0, 8), (i, 14))
+    f.key("look.ev", (0, 7.0), (c - .01, 7.0), (c, 8.0), (e - 1.01, 7.8), (e - 1, 6.6), (i, 6.5)); f.key("look.sat", (0, 8), (i, 14))
     f.key("sun.high", (0, 9), (f.t, 1.5), lin=True); f.key("sun.power", (0, 7600), (e, 4600), (i, 700)); f.key("sun.temp", (0, 2900), (i, 1900))
     for n in range(6):
         f.key(f"dig.mast{n}.power", (0, 0), (b + n * .7, 0), (b + n * .7 + .3, 130000), (i - .2, 130000), (i + n * .12, 0))
