@@ -162,10 +162,17 @@ namespace DoW4Film
 
         public void Drop()
         {
-            if (_in == null) return;
-            // the game hands this body to a unit later: it must not still be a statue
-            foreach (var (r, m) in _own) if (r != null) r.sharedMaterials = m; _own.Clear(); if (_down >= 0) Lie(false); _in.transform.localScale = Vector3.one;
-            try { Factory?.ReturnInstance(_in); } catch (Exception e) { Entry.Note("figure back: " + e.Message); } _in = null;
+            var body = _in; _in = null; if (body == null) return;
+            try
+            {
+                if (Go == null || body.transform == null) return; // the game took the map down first and the body with it
+                // the game hands this body to a unit later: it must not still be a statue
+                foreach (var (r, m) in _own) if (r != null) r.sharedMaterials = m;
+                var a = Go.GetComponentInChildren<Animator>(true); if (a != null) a.enabled = true;
+                body.transform.localRotation = Quaternion.identity; body.transform.localScale = Vector3.one; Factory?.ReturnInstance(body);
+            }
+            catch (Exception e) { Entry.Note("figure back: " + e.Message.Split('\n')[0]); }
+            finally { _own.Clear(); }
         }
 
         internal static void Clear() { Kinds.Clear(); _made = 0; _table?.Dispose(); _table = null; }
