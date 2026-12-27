@@ -1,6 +1,7 @@
 # The Last Dawn
 
-Five missions, Space Marines (Blood Ravens). Draft of 2026-12-26: names, lines and numbers are first guesses.
+Five missions, Space Marines (Blood Ravens). A campaign of its own, not a sequel to Ashes of the Machine. Written in
+`story/` (Python), compiled to `missions/ld_m1..5.json` by `story/last_dawn.py`.
 
 ## Premise
 
@@ -50,22 +51,33 @@ Ossian is the Chaplain unit; the Chaos pack's Icon Bearer is that unit's twin. H
 | 2-3 | Vael sends the ship and holds the landing zone. The last order is his own coordinates |
 | 4 | The bells speak with Vael's voice. The Captain's twin in the pack is the Chaos Lord: the player ends the campaign as the target |
 
-## What has to be built
+## The films
 
-| Piece | State |
+Every mission opens and closes with a cutscene and has one or two in the middle; about 25 minutes on one way through. They are not made with
+the game's own camera moves: `film/` is a small film engine that the campaign plugin loads (`plugin/FilmHost.cs`).
+
+| Part | File |
 |---|---|
-| Chaos factions on mission slots (`slotPacks`) | written, not run |
-| Cues: preset, sun angle, open to other plugins (`cues`) | written, not run. The summoning's fog, glow and colour come from the separate summoning demo, which can listen for a cue |
-| A squad that falls (`turn`), units that change sides (`possess`) | written, not run |
-| Bombardment, camera shake, fade, shrinking map | written, not run |
-| Counting gifts across missions (campaign flags) | the game has it; not in our compiler, not tried in an own campaign |
-| Chaos Marines in mission 5's city | that map has no fourth player; needs a slot added, as the 8-player maps do |
-| Guard in missions 1 and 5 | the canvas has a Guard slot with no units of its own; scripted spawns |
+| Sets: buildings made from numbers (cathedral, rotunda, hive city, basin with gate, causeway, warships, gantries ...) | `film/Shapes.cs`, `story/stage.py` |
+| Figures: models of the faction packs, repainted (`tint`), with their own animations | `film/Kit.cs` |
+| Lamps, sunshafts, haze, fire, embers, lightning, the rift, the lance from orbit | `film/Items.cs` |
+| Shots (camera curve, lens, focus), tracks (any value over time), sun and sky presets, colour grade | `film/Director.cs` |
+| Words for writing films: `say`, `shot`, `face`, `over`, `key`, `hit` | `story/stage.py` |
 
-Test mission for the first four rows: `missions/t1.json`.
+The game's own timeline still carries the lines, the subtitles and the skipping; the film follows its clock.
 
-## Open questions
+    story/last_dawn.py [1-5]                                         write the mission files
+    tools/filmdraft.sh missions/ld_m4.json fell2 4 10 30 60 90       pictures without the game (Blender): shots and blocking
+    tools/boxlive.sh missions/ld_m4.json NAME                        the game with a mission's sets, kept open
+    tools/filmlook.sh missions/ld_m4.json fell2 4 10 30 60 90        pictures from it; rebuilds and reloads first (15 s)
+    tools/filmlook.sh quit
 
-1. Ossian as the traitor, or somebody less obvious?
-2. Is the "Captain falls" ending welcome, or should the player's hero stay clean?
-3. Relation to Ashes of the Machine: separate campaign (as written), or its sequel?
+Rules learned on the way:
+
+- Lamps are worth 4 times their number in the game and the camera is 2.2 stops more open than the story says (`Gain`, `Calibration`);
+  the story's numbers are the ones that look right in the Blender drafts.
+- The map's scenery is not made of ordinary scene objects, so it cannot be hidden. A set needs open ground (`MapGeo.clearance`), or
+  goes 60 m below it (crypt, engine hall, vigil).
+- Underground sets need `look.reflect` low, or black stone mirrors a sky that is not there.
+- Tight close-ups: power armour is 1.7 m wide. `over()` already stands further out than the numbers given to it.
+

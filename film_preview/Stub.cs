@@ -40,7 +40,7 @@ namespace UnityEngine
     public static class Mathf
     {
         public const float PI = MathF.PI, Deg2Rad = PI / 180; public static float Sin(float a) => MathF.Sin(a); public static float Cos(float a) => MathF.Cos(a); public static float Sqrt(float a) => MathF.Sqrt(a); public static float Abs(float a) => MathF.Abs(a); public static float Floor(float a) => MathF.Floor(a);
-        public static float Min(params float[] v) { var m = v[0]; foreach (var x in v) m = MathF.Min(m, x); return m; } public static float Max(float a, float b) => MathF.Max(a, b); public static int Max(int a, int b) => Math.Max(a, b); public static float Clamp01(float a) => MathF.Min(1, MathF.Max(0, a)); public static float Lerp(float a, float b, float t) => a + (b - a) * Clamp01(t);
+        public static float Min(params float[] v) { var m = v[0]; foreach (var x in v) m = MathF.Min(m, x); return m; } public static float DeltaAngle(float a, float b) { var d = (b - a) % 360; return d > 180 ? d - 360 : d < -180 ? d + 360 : d; } public static float Max(float a, float b) => MathF.Max(a, b); public static int Max(int a, int b) => Math.Max(a, b); public static float Clamp01(float a) => MathF.Min(1, MathF.Max(0, a)); public static float Lerp(float a, float b, float t) => a + (b - a) * Clamp01(t);
     }
 
     public enum HideFlags { DontUnloadUnusedAsset }
