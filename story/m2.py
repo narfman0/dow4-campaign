@@ -29,7 +29,7 @@ SETS = {
         figure("squad", "inq/grey_knight", (0, 0, -19), 0, "idle_2", count=6, cols=3, gap=2.6, tint=RED, loose=.4),
         *lights("mast", 20, 6, 15), spot("key", [-3, 6, -4], [1, 2.4, -10], 0, GOLD, angle=40, range=30, shadow=1024, vol=.2), spot("rim", [6, 8, -18], [0, 2.4, -10.4], 0, [1, .6, .3], angle=40, range=40, vol=.2),
         spot("up", [0, .8, 0], [0, 14, 0], 0, HELL, angle=110, range=60, vol=3), lamp("under", [0, 2.2, 0], 0, HELL, range=40),
-        fog("dustbank", [0, 5, 0], [90, 14, 90], 26, (1, .82, .6), tile=[4, .8, 4], drift=[.02, 0, -.03]),
+        fog("dustbank", [0, 5, 0], [90, 14, 90], 55, (1, .82, .6), tile=[4, .8, 4], drift=[.02, 0, -.03]),
         fx("grit", "dust", [0, 0, 0], size=[50, 14, 50], count=900, grain=.05, color=[1, .75, .45], power=1, speed=1.4), fx("sparks", "embers", [0, .5, 0], size=[16, 12, 16], count=380, grain=.06, color=HELL, power=0),
         fx("bolts", "bolts", [0, .6, 0], size=[24, 12, 24], count=5, color=[1, .45, .3], power=0),
         fx("eye", "disc", [0, .85, 0], size=[14, 0, 14], tex="vortex1", color=HELL, power=0, spin=14)]},
@@ -68,14 +68,14 @@ def dig():
     f.shot(d, [[12, 2.6, -13], [7.5, 2.8, -15]], [[0, 2.4, -9], [-.4, 2.3, -10]], [42, 36], focus=-1)
     f.shot(d + 8, [[-7, .9, -5], [-5, 1.0, -4]], [[0, 1, 2], [0, 1.5, 3]], [40, 36])
     f.face(e - 1, OSSD, dist=(2.6, 1.9), side=(-.6, -.3), fov=(29, 25))
-    f.shot(g, [[-5, 2.2, 9], [-3.5, 2.4, 11]], [[3, 11, 33], [3, 15, 33]], [46, 40], shake=.02)
+    f.shot(g, [[-7, 1.4, -3], [-5.4, 1.5, -.5]], [[0, 11, 3.5], [0, 9.5, 3.5]], [56, 48], shake=.03)
     f.over(h, VAELD, OSSD, back=1.6, side=-.8)
     f.shot(i, [[-1, 3.0, -7], [-1.2, 2.8, -8.2]], [[-1.6, 2.65, -11.2], [-1.6, 2.7, -11.2]], [32, 22], focus=-1, ease=.3)
     f.shot(j, [[-3.8, 2.0, -31], [-3.8, 6.5, -26]], [[0, 5, 0], [0, 3, 0]], [42, 46], ease=.7)
-    f.hold(look_ev=8.7, look_fog=170, look_fogcolor=[1, .86, .66], look_sky=-.4, look_ambient=.6, look_bloom=.3, look_sat=2, look_con=16, sun_power=8200, sun_temp=4200, sun_vol=1.5)
+    f.hold(look_ev=9.0, look_fog=300, look_fogcolor=[1, .86, .66], look_sky=-.4, look_ambient=.6, look_bloom=.3, look_sat=2, look_con=16, sun_power=8200, sun_temp=4200, sun_vol=1.5)
     f.key("sun.yaw", (0, 205), (f.t, 236), lin=True); f.key("sun.high", (0, 22), (f.t, 36), lin=True)
     f.key("dig.key.power", (0, 14000)); f.key("dig.rim.power", (0, 26000)); f.key("dig.dustbank.power", (0, 1))
-    f.key("dig.seal.glass", (0, 0), (e, 0), (e + 2, 1.4), (g, .3), (i, .4), (i + 1, 3), (j, .6))
+    f.key("dig.seal.glass", (0, 0), (e, 0), (e + 2, 9), (g, 2), (i, 3), (i + 1, 16), (j, 3))
     f.key("dig.crane.y", (0, 0)); f.key("dig.sparks.power", (0, 0), (e, 0), (e + 2, .8), (g, .2), (i + 1, 1))
     return f.done()
 
@@ -100,13 +100,13 @@ def quiet():
     f.face(e, ([0, 0, 7], 180), dist=(2.4, 1.6), side=(-.5, -.1), fov=(29, 25), ease=.3)
     f.shot(g, [[0, 2.0, 27], [0, 2.4, 22]], [[0, 2.2, 7], [0, 2.2, 7]], [46, 40])
     f.over(h, ([1.2, 0, 2.6], 0), ([0, 0, 7], 180), back=1.8, side=.8)
-    f.hold(look_reflect=.2, look_ev=5.2, look_fog=90, look_fogcolor=[.9, .92, 1], look_sky=-3, look_ambient=.25, look_vig=.36, sun_power=0)
+    f.hold(look_reflect=.15, look_ev=5.6, look_fog=90, look_fogcolor=[.9, .92, 1], look_sky=-3, look_ambient=.25, look_vig=.36, sun_power=0)
     for z in (0, 12, 24):
-        f.key(f"sleepers.roof{z}.power", (0, 26000), (g, 26000), (g + .5, 5000), (h, 14000))
-    f.key("sleepers.door.power", (0, 60000), (g, 60000), (g + .5, 9000), (h, 40000))
+        f.key(f"sleepers.roof{z}.power", (0, 5000), (g, 5000), (g + .5, 700), (h, 2600))
+    f.key("sleepers.door.power", (0, 9000), (g, 9000), (g + .5, 1500), (h, 6000))
     for z in (-6, 6, 18, 30):
         for q in (-1, 1):
-            f.key(f"sleepers.wall{z}{q}.power", (0, 260), (g, 260), (g + .3, 20), (h, 160))
+            f.key(f"sleepers.wall{z}{q}.power", (0, 420), (g, 420), (g + .3, 20), (h, 260))
     for n in range(6):
         f.key(f"sleepers.eye{n}.power", (0, 0), (g + .2 + n * .25, 0), (g + .5 + n * .25, 2600), (h + 6, 900))
     f.key("sleepers.key.power", (0, 1700)); f.key("sleepers.hand.power", (0, 0), (c, 0), (c + 2, 420), (g, 700), (g + .3, 2400), (h, 600)); f.key("sleepers.motes.power", (0, 0), (c, .2), (g, 1))
@@ -138,12 +138,12 @@ def under(gift):
     f.face(h - 1, OSSD, dist=(2.2, 1.7), side=(-.7, -.4), fov=(27, 24))
     f.shot(i - 2, [[0, 2.4, -16], [0, 2.2, -13], [0, 8, -6]], [[0, 4, 0], [0, 2, 0], [0, 0, 1]], [40, 54], ease=.9)
     f.hold(look_fog=95, look_fogcolor=[1, .72, .45], look_sky=-.6, look_ambient=.45, look_bloom=.36, look_con=18, sun_yaw=180, sun_vol=1.8)
-    f.key("look.ev", (0, 8.6), (e, 7.6), (i, 6.4)); f.key("look.sat", (0, 8), (i, 14))
+    f.key("look.ev", (0, 7.7), (e, 7.2), (i, 6.8)); f.key("look.sat", (0, 8), (i, 14))
     f.key("sun.high", (0, 9), (f.t, 1.5), lin=True); f.key("sun.power", (0, 7600), (e, 4600), (i, 700)); f.key("sun.temp", (0, 2900), (i, 1900))
     for n in range(6):
         f.key(f"dig.mast{n}.power", (0, 0), (b + n * .7, 0), (b + n * .7 + .3, 130000), (i - .2, 130000), (i + n * .12, 0))
     f.key("dig.key.power", (0, 9000), (i, 3000)); f.key("dig.rim.power", (0, 22000), (i, 7000))
-    f.key("dig.seal.glass", (0, .1), (c, .5), (d, 1.6), (e, 1), (i, 1.4), (i + 1, 7), (i + 5, 4)); f.key("dig.eye.power", (0, 0), (i, 0), (i + 3, 3))
+    f.key("dig.seal.glass", (0, .6), (c, 3), (d, 9), (e, 5), (i, 6), (i + 1, 26), (i + 5, 14)); f.key("dig.eye.power", (0, 0), (i, 0), (i + 3, 3))
     f.key("dig.up.power", (0, 0), (i, 0), (i + 1, 42000)); f.key("dig.under.power", (0, 0), (d, 700), (i, 1200), (i + 1, 9000)); f.key("dig.sparks.power", (0, 0), (d, .5), (i + 1, 1.4)); f.key("dig.bolts.power", (0, 0), (i, 0), (i + 1, 1))
     for n, a2 in enumerate(range(15, 360, 60)):
         f.key(f"dig.ob{a2}.glass", (0, 0), (i + .5 + n * .4, 0), (i + .9 + n * .4, 6))
