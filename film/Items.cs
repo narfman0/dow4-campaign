@@ -48,7 +48,7 @@ namespace DoW4Film
             Place();
             var g = F("glass"); var c = C("color", Tint);
             foreach (var m in Glass) Kit.Power(m, c, g);
-            if (Swing != null) Swing.localRotation = Quaternion.Euler(F("swing") * Mathf.Sin(t * 2.1f), 0, 0);
+            if (Swing != null) Swing.localRotation = Quaternion.Euler(F("swing") * Mathf.Sin((k >= 0 ? k : t) * 2.1f), 0, 0);
         }
     }
 

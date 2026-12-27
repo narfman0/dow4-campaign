@@ -138,6 +138,7 @@ namespace DoW4Film
             if (doc.TryGetProperty("cues", out var cues)) foreach (var c in cues.EnumerateObject()) Cues[c.Name] = c.Value;
             if (doc.TryGetProperty("films", out var films)) foreach (var f in films.EnumerateObject()) { var d = Read(f.Name, f.Value); Films[d.Suid] = d; }
             if (doc.TryGetProperty("start", out var st)) Cue(st, true);
+            try { Sound.Load(mission, _root); } catch (Exception e) { Entry.Note("sound: " + e); }
             Entry.Note($"mission {mission}: {Waiting.Count} sets, {Films.Count} films, {Cues.Count} cues");
         }
 
@@ -158,7 +159,7 @@ namespace DoW4Film
         internal static void Unload()
         {
             if (_now != null) { _now = null; Back(); }
-            FreeSun(); foreach (var s in Sets.Values) if (s.Root != null) UnityEngine.Object.Destroy(s.Root.gameObject);
+            Sound.Drop(); FreeSun(); foreach (var s in Sets.Values) if (s.Root != null) UnityEngine.Object.Destroy(s.Root.gameObject);
             Sets.Clear(); Waiting.Clear(); Films.Clear(); Cues.Clear(); Held.Clear(); Standing.Clear(); _values.Clear(); if (_root != null) UnityEngine.Object.Destroy(_root.gameObject); _root = null; _base = _film = null; _battle = IntPtr.Zero; _preset = null; _mission = null; Kit.Drop();
         }
 
@@ -198,13 +199,21 @@ namespace DoW4Film
             if (_root == null) return;
             // build one waiting set per second so that nothing has to load inside a film
             if (_look % 60 == 30 && Waiting.Count > 0) Get(Waiting.Keys.First());
-            Follow();
+            Follow(); Hear();
+        }
+
+        /// <summary>The sound goes with the picture's clock; talk during play has its own clip.</summary>
+        static void Hear()
+        {
+            var seq = KingArt.BattleLib.Battle.BattlePlanSystem?.TryCast<BattlePlanSystem>()?._currentTimelineSequence; bool on = seq != null && seq.IsPlaying && !seq._wasSkipped;
+            Sound.Tick(_now?.Name, _t, _now != null && Freeze < 0 && (Solo || on && !seq.IsPaused), on && _now == null ? seq.SUID : 0, on ? seq._seconds : 0);
         }
 
         /// <summary>Which timeline runs, and where it is.</summary>
         static void Follow()
         {
             if (Freeze >= 0) { if (_now != null) _t = Freeze; return; }
+            if (Solo) { if (_now != null) { _t += Time.deltaTime; if (_t >= _now.Length) Let(); } return; }
             var plan = KingArt.BattleLib.Battle.BattlePlanSystem?.TryCast<BattlePlanSystem>(); var seq = plan?._currentTimelineSequence; FilmData f = null;
             if (seq != null && seq.IsPlaying && !seq._wasSkipped) Films.TryGetValue(seq.SUID, out f);
             if (f == null) _done = 0; else if (f.Suid == _done || !f.Stay && f == _now && _t >= f.Length) { _done = f.Suid; f = null; } // the timeline runs on while the camera goes home
@@ -232,7 +241,11 @@ namespace DoW4Film
             if (_now != f) { if (_now != null) Finish(); Begin(f); } Freeze = _t = t;
         }
 
-        internal static void Let() { Freeze = -1; Free = false; if (_now != null) Finish(); }
+        /// <summary>A workshop runs a film by itself, without the mission's timeline.</summary>
+        internal static void Play(string film, float t) { Free = false; Force(film, t); Freeze = -1; Solo = _now != null; }
+        internal static bool Solo; internal static float Clock => _now != null ? _t : -1f;
+
+        internal static void Let() { Solo = false; Freeze = -1; Free = false; if (_now != null) Finish(); }
 
         /// <summary>Runs before the game moves its camera: gives it back the camera it left.</summary>
         internal static void Before() { if (_moved && _cam != null) { var c = _cam.transform; c.localPosition = _savePos; c.localRotation = _saveRot; _cam.fieldOfView = _saveFov; _cam.nearClipPlane = _saveNear; } _moved = false; }

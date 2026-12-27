@@ -5,6 +5,9 @@
     <CheckEolTargetFramework>false</CheckEolTargetFramework><CopyLocalLockFileAssemblies>false</CopyLocalLockFileAssemblies>
     <NoWarn>$(NoWarn);CS0436;MSB3277;MSB3243;CS0649;CS0169</NoWarn>
   </PropertyGroup>
+  <!-- managed Ogg Vorbis decoder (MIT): Unity's own loader crashes the game under Proton; NVorbis.dll goes beside the DLL -->
+  <ItemGroup><PackageReference Include="NVorbis" Version="0.10.5" GeneratePathProperty="true" /></ItemGroup>
+  <Target Name="CopyNVorbis" AfterTargets="Build"><Copy SourceFiles="$(PkgNVorbis)/lib/netstandard2.0/NVorbis.dll" DestinationFolder="$(OutDir)" /></Target>
   <ItemGroup>
     <Reference Include="$(RefDir)/core/BepInEx.Core.dll" Private="false" />
     <Reference Include="$(RefDir)/core/BepInEx.Unity.IL2CPP.dll" Private="false" />

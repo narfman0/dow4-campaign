@@ -30,7 +30,7 @@ namespace DoW4Film
             if (_wait > 0) { _wait--; return; } if (Todo.Count == 0) return; var line = Todo.Dequeue(); try { Command(line.Split(' ', StringSplitOptions.RemoveEmptyEntries)); } catch (Exception e) { Note(line + ": " + e); }
         }
 
-        /// <summary>film name second | let | cam x height y pitch yaw fov | wait frames | shot name | cue id | ground x y | mark</summary>
+        /// <summary>film name second (a still) | play name [second] | let | cam x height y pitch yaw fov | wait frames | shot name | cue id | ground x y | mark</summary>
         static void Command(string[] w)
         {
             float F(int i) => float.Parse(w[i], CultureInfo.InvariantCulture);
@@ -38,6 +38,7 @@ namespace DoW4Film
             {
                 case "film": Director.Free = false; Director.Force(w[1], F(2)); break;
                 case "let": Director.Let(); break;
+                case "play": Director.Play(w[1], w.Length > 2 ? F(2) : 0f); break;
                 case "cam": Director.Free = true; Director.FreePos = new Vector3(F(1), F(2), F(3)); Director.FreeRot = new Vector3(F(4), F(5), 0); Director.FreeFov = F(6); break;
                 case "wait": _wait = int.Parse(w[1]); break;
                 case "shot": ScreenCapture.CaptureScreenshot(Path.Combine(Dir, "shots", w[1] + ".png")); Note("shot " + w[1]); _wait = 4; break;

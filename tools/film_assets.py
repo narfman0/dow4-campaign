@@ -12,7 +12,14 @@ from build_mission import model_file  # noqa: E402
 *films, dest = map(Path, sys.argv[1:])
 (dest / "assets" / "tex").mkdir(parents=True, exist_ok=True)
 put = lambda a, b: None if b.exists() and b.stat().st_mtime >= a.stat().st_mtime and b.stat().st_size == a.stat().st_size else shutil.copy2(a, b)
+put(ROOT / "build" / "film" / "NVorbis.dll", dest / "NVorbis.dll")
 put(ROOT / "build" / "film" / "DoW4Film.dll", dest / "DoW4Film.dll")
+for f in films:  # the mixes of tools/film_sound.py, one folder per mission
+    src = ROOT / "build" / "sound" / f.resolve().parent.name
+    if src.is_dir():
+        (dest / "sound" / src.name).mkdir(parents=True, exist_ok=True)
+        for p in src.iterdir():
+            put(p, dest / "sound" / src.name / p.name)
 for p in (ROOT / "film" / "assets" / "tex").iterdir():
     put(p, dest / "assets" / "tex" / p.name)
 models = {i["model"] for f in films for s in json.loads(f.read_text())["sets"].values() for i in s["items"] if "model" in i}
