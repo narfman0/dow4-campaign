@@ -5,6 +5,9 @@ game's own campaign screen. With them: a mission compiler, a small film engine f
 
 ![Ashes of the Machine: cutscenes](docs/img/campaign.jpg)
 
+**Watch a cutscene:** [Ossian's fall](https://narfman0.github.io/dow4-campaign/) (2 minutes, with sound). **Spoilers:** it is the turning point of
+The Last Dawn, from mission 4.
+
 | Campaign | Missions | |
 |---|---|---|
 | **The Last Dawn** | 5, Space Marines | One day and one night on the hive world Orison. 25 cutscenes with sets, lights, voices and score; bargains that decide the ending. [docs/last-dawn.md](docs/last-dawn.md) (spoilers) |
