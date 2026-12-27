@@ -102,3 +102,10 @@ game's music, atmosphere and battle down while a film runs, and uses the player'
 
 The mixes hold the game's own recordings: for the owner's machines only, like the compiled missions. Python: `~/.cache/clap-venv`, for the
 voices `~/.cache/qwen-tts-venv`. Tested in the game with mission 1 (2026-12-27): films identical to the mixes, talks heard.
+
+## Test state (2026-12-27)
+
+- Whole campaign (`tools/boxcampaign.sh campaigns/lastdawn.json cl1 win`): five missions, credits, main menu. Gift flags carry over: mission 4
+  counted 3, mission 5 counted 4.
+- Every mission also played to a win on its own by the test army; mission 5 to the ending `falls`.
+- Not judged by a person yet: difficulty and pacing of the battles; the sound of missions 2-5 inside the game.
