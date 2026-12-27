@@ -20,6 +20,7 @@ from scipy.signal import butter, fftconvolve, resample_poly, sosfilt, sosfiltfil
 ROOT = Path(__file__).resolve().parent.parent
 sys.path[:0] = [str(ROOT / "story"), str(ROOT / "tools")]
 from casting import spoken  # noqa: E402
+from own_sounds import stand_in  # noqa: E402
 from score import SCORE  # noqa: E402
 from sound_key import sound_key  # noqa: E402
 
@@ -27,6 +28,7 @@ SFX = Path(os.environ.get("DOW4_SFX", ROOT / "../dow4-summoning/assets/sfx"))
 MUSIC = Path(os.environ.get("DOW4_MUSIC", ROOT / "../dow4-summoning/assets/music"))
 OWN = Path(os.environ.get("OWN_SFX", ROOT / "../glitchbound/assets/audio/gen"))
 SR = 48000
+ONLY_OWN = "--own" in sys.argv  # nothing of the game in it: the sound that may be passed on
 db = lambda d: 10 ** (d / 20)
 
 
@@ -49,6 +51,12 @@ def _load(p, semi):
 
 def snd(name, semi=0.0):
     """an effect at 48 kHz stereo, peak 1; semi < 0 plays it slower and deeper"""
+    if ONLY_OWN and not name.startswith("own:"):
+        made = stand_in(name)
+        if not isinstance(made, tuple):
+            made = resample_poly(made, max(1, int(round(1000 * 2 ** (-semi / 12)))), 1000, axis=0)
+            return made / (np.abs(made).max() + 1e-9)
+        name, semi = made[0], semi + made[1]
     p = OWN / f"{name[4:]}.ogg" if name.startswith("own:") else SFX / f"{name}.wav"
     return _load(str(p), round(semi, 2))
 
@@ -386,7 +394,8 @@ def effects(m, f, where):
         if beast:
             packs = ROOT / "../dow4-daemons/out/audio/speech"
             for name, semi, v, p in (("khorne_herald/ability/blood_frenzy", -5, 0, 0), ("juggernaut/unit_complete/unit_complete1", -4, -3, -.35), ("soul_grinder/selection/selection2", -3, -4, .35)):
-                p_ = packs / f"{name}.ogg"
+                p_ = OWN / f"zombie_groan_{1 - semi - 3}.ogg" if ONLY_OWN else packs / f"{name}.ogg"
+                semi -= 9 if ONLY_OWN else 0
                 if p_.exists():
                     m.put("fx", fade(np.tanh(_load(str(p_), semi) * 1.7)[:int(2.6 * SR)], .02, 1), at - .5, g - 3 + v, p, where=where(at))
     for at, item, clip, *_ in f.get("clips") or []:
@@ -484,7 +493,8 @@ def mix_film(spec, short, d, stems=None):
         for name, skip, lev, semi in BEDS.get(w, []):
             m.put("bed", fade(level(loop(snd(name, semi), z - a + 1, skip), lev), 1.2 if i == 0 else .25, .8), a, 0, wet=0, where=w)
     effects(m, f, where)
-    score(m, SCORE.get(short, []), f)
+    if not ONLY_OWN:
+        score(m, SCORE.get(short, []), f)
     voices(m, d["lines"], short, where, f.get("hits", []))
     if stems:
         for k, v in m.bus.items():
@@ -504,6 +514,7 @@ def mix_talk(spec, short, d):
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--films", nargs="*", help="only these: m1/seal")
+    ap.add_argument("--own", action="store_true", help="only our own voices and effects, into build/sound-own; the game's music plays on under it")
     ap.add_argument("--wav", action="store_true", help="also stems and the mix as wav, in build/sound/wav")
     a = ap.parse_args()
     for sp in sorted((ROOT / "missions").glob("ld_m?.json")):
@@ -511,12 +522,13 @@ if __name__ == "__main__":
         built = next((p for p in (ROOT / "build/missions").glob("*/film.json") if p.parent.name == spec["id"]), None)
         if not built:
             sys.exit(f"compile {sp.name} first: tools/build_mission.py {sp} --out build/missions")
-        out = ROOT / "build/sound" / spec["id"]
+        home = ROOT / ("build/sound-own" if a.own else "build/sound")
+        out = home / spec["id"]
         out.mkdir(parents=True, exist_ok=True)
-        wav = ROOT / "build/sound/wav"
+        wav = home / "wav"
         wav.mkdir(exist_ok=True)
         old = json.loads((out / "index.json").read_text()) if (out / "index.json").exists() else {}
-        index = {"films": {}, "talks": {}, "made": old.get("made", {})}
+        index = {**({"keepMusic": True} if a.own else {}), "films": {}, "talks": {}, "made": old.get("made", {})}
         for short, d in spec["dialogs"].items():
             film = "film" in d
             pre = "ig_" if film or d.get("cutscene") else "bs_"

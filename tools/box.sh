@@ -23,6 +23,7 @@ take_stage() {  # <stage.json>
     repo=$(dirname "$(dirname "$(grep -lE "\"id\": *\"$id\"" "$ROOT"/../dow4-*/pack/pack.json | head -1)")")
     [ -f "$repo/pack/pack.json" ] || { echo "no pack repo for '$id'"; return 1; }
     rsync -aL --delete --exclude /models --exclude /cards --exclude /audio "$repo/pack/" "$P/packs/$id/"
+    [ -z "${CLEAN:-}" ] || { rm -rf "$P/packs/$id"/{models,cards,audio}; echo "pack $id from $repo, tables only"; continue; }  # as tools/release.sh ships it
     for k in models cards audio; do [ ! -d "$repo/out/$k" ] || rsync -aL --delete "$repo/out/$k/" "$P/packs/$id/$k/"; done
     echo "pack $id from $repo"
   done

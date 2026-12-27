@@ -64,9 +64,10 @@ namespace DoW4Film
     }
 
     /// <summary>A figure from a .tyrm file with its own joints.</summary>
-    internal sealed class Actor
+    internal sealed class Actor : IBody
     {
-        public readonly GameObject Go;
+        public GameObject Go { get; }
+        public void Drop() { }
         public readonly TyrModel M;
         readonly Transform[] _j;
 

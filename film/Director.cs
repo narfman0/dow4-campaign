@@ -159,6 +159,8 @@ namespace DoW4Film
         internal static void Unload()
         {
             if (_now != null) { _now = null; Back(); }
+            // the game's own bodies go back to the game before their place is destroyed
+            foreach (var s in Sets.Values) foreach (var i in s.Items.Values) if (i is Cast c) foreach (var w in c.Who) w.Drop(); Stand.Clear();
             Sound.Drop(); FreeSun(); foreach (var s in Sets.Values) if (s.Root != null) UnityEngine.Object.Destroy(s.Root.gameObject);
             Sets.Clear(); Waiting.Clear(); Films.Clear(); Cues.Clear(); Held.Clear(); Standing.Clear(); _values.Clear(); if (_root != null) UnityEngine.Object.Destroy(_root.gameObject); _root = null; _base = _film = null; _battle = IntPtr.Zero; _preset = null; _mission = null; Kit.Drop(); Overlays(true);
         }
@@ -199,7 +201,7 @@ namespace DoW4Film
             if (_root == null) return;
             // build one waiting set per second so that nothing has to load inside a film
             if (_look % 60 == 30 && Waiting.Count > 0) Get(Waiting.Keys.First());
-            Follow(); Hear();
+            Stand.Tick(); Follow(); Hear();
         }
 
         /// <summary>The sound goes with the picture's clock; talk during play has its own clip.</summary>

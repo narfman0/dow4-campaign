@@ -55,7 +55,7 @@ namespace DoW4Film
     /// <summary>One figure or a crowd of them, each with its own place and rhythm.</summary>
     internal sealed class Cast : Item
     {
-        internal readonly List<Actor> Who = new List<Actor>();
+        internal readonly List<IBody> Who = new List<IBody>();
         internal readonly List<(Vector3 at, float yaw, float phase)> Where = new List<(Vector3, float, float)>();
         internal string Rest; internal float Sway;
 
@@ -287,7 +287,8 @@ namespace DoW4Film
             else if (e.TryGetProperty("model", out var model))
             {
                 Color? dye = null; if (e.TryGetProperty("tint", out var ti)) dye = new Color(ti[0].GetSingle(), ti[1].GetSingle(), ti[2].GetSingle(), ti[3].GetSingle());
-                var m = Kit.Model(model.GetString(), dye); var c = new Cast { Rest = Entry.Str(e, "clip", null), Sway = Entry.Num(e, "sway", 0) };
+                var who = model.GetString(); bool ours = File.Exists(Path.Combine(Entry.Dir, "assets", "models", who + ".tyrm")); if (!ours && !Stand.Knows(who)) throw new Exception("no model " + who);
+                var m = ours ? Kit.Model(who, dye) : null; var c = new Cast { Rest = Entry.Str(e, "clip", null), Sway = Entry.Num(e, "sway", 0) };
                 int count = (int)Entry.Num(e, "count", 1); float ring = Entry.Num(e, "ring", 0), arc = Entry.Num(e, "arc", 360), from = Entry.Num(e, "from", 0), gap = Entry.Num(e, "gap", 1.8f), loose = Entry.Num(e, "loose", 0); int cols = (int)Entry.Num(e, "cols", 6);
                 for (int i = 0; i < count; i++)
                 {
@@ -295,7 +296,7 @@ namespace DoW4Film
                     if (ring > 0) { float a = from + arc * i / Mathf.Max(1, arc >= 360 ? count : count - 1); at = Kit.Ring(ring + (Kit.Rnd(i + seed) - .5f) * loose * 2, a); yaw = a + (Entry.Num(e, "out", 0) > 0 ? 0 : 180); }
                     else if (count > 1) at = new Vector3((i % cols - (Math.Min(cols, count) - 1) / 2f) * gap, 0, -(i / cols) * gap);
                     if (loose > 0) { at += new Vector3(Kit.Rnd(i * 3 + seed) - .5f, 0, Kit.Rnd(i * 5 + seed) - .5f) * loose; yaw += (Kit.Rnd(i * 7 + seed) - .5f) * 40 * Mathf.Min(1, loose); }
-                    c.Who.Add(new Actor(m, g)); c.Where.Add((at, yaw, count > 1 ? Kit.Rnd(i + seed + 200) * 6 : 0));
+                    c.Who.Add(ours ? new Actor(m, g) : new Stand(who, g, Kit.Rnd(i + seed + 200) * 6)); c.Where.Add((at, yaw, count > 1 ? Kit.Rnd(i + seed + 200) * 6 : 0));
                 }
 
                 it = c;

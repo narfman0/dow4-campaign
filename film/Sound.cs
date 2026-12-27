@@ -30,12 +30,13 @@ namespace DoW4Film
         static readonly List<Track> All = new List<Track>();
         static readonly string[] Hushed = { "Music_Settings_Volume", "InGameSFX_Settings_Volume", "Atmo_Settings_Volume", "VO_Gameplay_Settings_Volume", "VO_Dialog_Settings_Volume" };
         static readonly Dictionary<string, float> _was = new Dictionary<string, float>(StringComparer.Ordinal);
-        static AudioSource _film, _talk; static Track _now, _said; static int _talkDone; static float _hush; static bool _groups, _listen; static int _jumps; static float _worst; static int _even; static float _last, _lost;
+        static AudioSource _film, _talk; static Track _now, _said; static int _talkDone; static float _hush; static bool _groups, _listen, _keepMusic; static int _jumps; static float _worst; static int _even; static float _last, _lost;
 
         internal static void Load(string mission, Transform root, JsonElement film)
         {
             var dir = Path.Combine(Entry.Dir, "sound", mission); var index = Path.Combine(dir, "index.json"); if (!File.Exists(index)) { Entry.Note("no sound for " + mission); return; }
             using var doc = JsonDocument.Parse(File.ReadAllText(index));
+            _keepMusic = doc.RootElement.TryGetProperty("keepMusic", out var km) && km.GetBoolean(); // a mix without a score: the game's own music plays on
             Track Add(string f) { var t = new Track { File = Path.Combine(dir, f) }; All.Add(t); return t; }
             if (doc.RootElement.TryGetProperty("films", out var fs)) foreach (var f in fs.EnumerateObject()) Films[f.Name] = Add(f.Value.GetString());
             if (doc.RootElement.TryGetProperty("talks", out var ts)) foreach (var t in ts.EnumerateObject())
@@ -105,6 +106,7 @@ namespace DoW4Film
             var m = AudioManager.Mixer; if (m == null || to == _hush && !atOnce) return;
             foreach (var n in Hushed)
             {
+                if (_keepMusic && n == "Music_Settings_Volume") continue;
                 if (_hush <= 0f && to > 0f && m.GetFloat(n, out var v)) _was[n] = v;
                 if (_was.TryGetValue(n, out var w)) m.SetFloat(n, to <= 0f ? w : Mathf.Max(-80f, w - 80f * Mathf.Pow(to, 1.5f)));
             }

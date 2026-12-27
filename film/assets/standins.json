@@ -1,0 +1,19 @@
+{
+ "inq/justicar": {"find": ["spm_bladeguardsgt", "spm_termcptuniq"], "slot": 1},
+ "inq/grey_knight": {"find": ["spm_intercessor_boltrifle"], "slot": 1},
+ "inq/chaplain": {"find": ["spm_chaplainuniq", "md_spm_chaplainuniq"], "slot": 1},
+ "inq/grandmaster": {"find": ["spm_termcptuniq", "md_spm_termcptuniq"], "slot": 1},
+ "inq/inquisitor": {"find": ["imp_commander", "md_imp_commander", "imp_governor"], "slot": 1},
+ "inq/storm_trooper": {"find": ["imp_guardsman", "md_imp_guardsman"], "slot": 1},
+ "inq/dreadnought": {"find": ["spm_dreadnoughtrdm", "md_spm_dreadnoughtrdm"], "slot": 1},
+ "sob/confessor": {"find": ["imp_governor", "md_imp_governor", "imp_commander"], "slot": 1},
+ "csm/cultist": {"find": ["imp_guardsman", "md_imp_guardsman"], "slot": 1, "dark": 0.35},
+ "csm/chaos_marine": {"find": ["spm_asintercessor_chainswd"], "slot": 1, "dark": 0.25},
+ "csm/possessed": {"find": ["ork_choppaboy"], "slot": 2, "dark": 0.3},
+ "csm/apostle": {"find": ["spm_chaplainuniq", "md_spm_chaplainuniq"], "slot": 1, "dark": 0.4},
+ "csm/lord": {"find": ["spm_termcptuniq", "md_spm_termcptuniq"], "slot": 1, "dark": 0.25},
+ "dae/bloodletter": {"find": ["ork_choppaboy"], "slot": 2, "dark": 0.2},
+ "dae/bloodthirster": {"find": ["ork_warbossuniq", "md_ork_warbossuniq"], "slot": 2, "dark": 0.2, "scale": 1.3},
+ "sob/bld_shrine": {"find": ["spm_bladeguard_boltpistol", "spm_bladeguard"], "slot": 1, "stone": true, "scale": 2.6},
+ "inq/bld_machine_shrine": {"find": ["spm_dreadnoughtrdm", "md_spm_dreadnoughtrdm"], "slot": 1, "stone": true, "scale": 1.8}
+}

@@ -8,7 +8,8 @@ ARGS=(); [ "$END" = none ] || ARGS=(--test "$END")
 P=$B/plugins/DoW4Campaign; mkdir -p "$P/campaigns"
 for id in $(python3 -c "import json,sys;print(*[m['scenario'] for m in json.load(open(sys.argv[1]))['missions']])" "$C"); do
   python3 "$ROOT/tools/build_mission.py" "$(grep -l "\"id\": \"$id\"" "$ROOT"/missions/*.json)" "${ARGS[@]}"
-  rsync -a --delete "$ROOT/out/$id/" "$B/plugins/DoW4CustomMaps/maps/$id/"
+  if [ -n "${CLEAN:-}" ]; then "$ROOT/tools/clean_mission.sh" "$ROOT/out/$id" "$B/plugins/DoW4CustomMaps/maps/$id"  # as tools/release.sh ships it
+  else rsync -a --delete "$ROOT/out/$id/" "$B/plugins/DoW4CustomMaps/maps/$id/"; fi
   [ ! -f "$ROOT/out/$id/stage.json" ] || take_stage "$ROOT/out/$id/stage.json"
 done
 cp "$ROOT/build/DoW4Campaign.dll" "$P/"; cp "$C" "$P/campaigns/"; cp "$MODS/build/CustomMaps/DoW4CustomMaps.dll" "$B/plugins/DoW4CustomMaps/"
