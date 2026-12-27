@@ -40,7 +40,8 @@ SETS = {
         *[figure(f"engine{i}", "inq/dreadnought", (x, 0, z), yaw=y) for i, (x, z, y) in enumerate(((-5, 0, 90), (5, 0, -90), (-5, 12, 90), (5, 12, -90), (-5, 24, 90), (5, 24, -90)))],
         figure("ossian", "inq/chaplain", (0, 0, 7), 180, "idle_1_sword"), figure("vael", "inq/justicar", (1.2, 0, 2.6), 0, "idle_justicar_1", tint=RED),
         *[lamp(f"eye{i}", [x * .62, 2.5, z], 0, HELL, range=12) for i, (x, z) in enumerate(((-5, 0), (5, 0), (-5, 12), (5, 12), (-5, 24), (5, 24)))],
-        *[spot(f"roof{z}", [0, 13, z], [0, 0, z + 1], 0, PALE, angle=26, range=30, shadow=1024, vol=4) for z in (0, 12, 24)],
+        *[spot(f"roof{z}", [1.5, 11, z], [-.4, 0, z + 1], 0, PALE, angle=44, range=34, shadow=1024, vol=3) for z in (0, 12, 24)],
+        spot("door", [0, 7, 44], [0, 0, 10], 0, ICE, angle=40, range=70, shadow=1024, vol=3), *[lamp(f"wall{z}{s}", [s * 7.6, 3.2, z], 0, [1, .5, .2], range=11, flicker=.3) for z in (-6, 6, 18, 30) for s in (-1, 1)],
         spot("key", [-2.4, 3.4, 3.6], [0, 1.8, 7], 0, GOLD, angle=36, range=16, shadow=1024, vol=.2), lamp("hand", [-.35, 1.5, 6.3], 0, HELL, range=9, shadow=512),
         fog("steam", [0, 3, 12], [26, 8, 60], 18, (.9, .92, 1)), fx("motes", "embers", [0, 0, 8], size=[8, 6, 26], count=200, grain=.04, color=HELL, power=0)]},
 }
@@ -102,6 +103,10 @@ def quiet():
     f.hold(look_reflect=.2, look_ev=5.2, look_fog=90, look_fogcolor=[.9, .92, 1], look_sky=-3, look_ambient=.25, look_vig=.36, sun_power=0)
     for z in (0, 12, 24):
         f.key(f"sleepers.roof{z}.power", (0, 26000), (g, 26000), (g + .5, 5000), (h, 14000))
+    f.key("sleepers.door.power", (0, 60000), (g, 60000), (g + .5, 9000), (h, 40000))
+    for z in (-6, 6, 18, 30):
+        for q in (-1, 1):
+            f.key(f"sleepers.wall{z}{q}.power", (0, 260), (g, 260), (g + .3, 20), (h, 160))
     for n in range(6):
         f.key(f"sleepers.eye{n}.power", (0, 0), (g + .2 + n * .25, 0), (g + .5 + n * .25, 2600), (h + 6, 900))
     f.key("sleepers.key.power", (0, 1700)); f.key("sleepers.hand.power", (0, 0), (c, 0), (c + 2, 420), (g, 700), (g + .3, 2400), (h, 600)); f.key("sleepers.motes.power", (0, 0), (c, .2), (g, 1))

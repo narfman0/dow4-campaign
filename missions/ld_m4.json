@@ -45,6 +45,397 @@
   "Power": 400.0
  },
  "sets": {
+  "field": {
+   "at": [
+    -390,
+    -321
+   ],
+   "yaw": 180,
+   "items": [
+    {
+     "shape": "obelisk",
+     "at": [
+      11.39,
+      0.0,
+      14.578
+     ],
+     "yaw": 38,
+     "id": "ob0",
+     "height": 12,
+     "glass": 0,
+     "color": [
+      1.0,
+      0.235,
+      0.055
+     ],
+     "stone": "obsidian",
+     "snap": 1
+    },
+    {
+     "shape": "obelisk",
+     "at": [
+      17.95,
+      0.0,
+      4.476
+     ],
+     "yaw": 76,
+     "id": "ob1",
+     "height": 15,
+     "glass": 0,
+     "color": [
+      1.0,
+      0.235,
+      0.055
+     ],
+     "stone": "obsidian",
+     "snap": 1
+    },
+    {
+     "shape": "obelisk",
+     "at": [
+      16.901,
+      0.0,
+      -7.525
+     ],
+     "yaw": 114,
+     "id": "ob2",
+     "height": 18,
+     "glass": 0,
+     "color": [
+      1.0,
+      0.235,
+      0.055
+     ],
+     "stone": "obsidian",
+     "snap": 1
+    },
+    {
+     "shape": "obelisk",
+     "at": [
+      10.345,
+      0.0,
+      -15.337
+     ],
+     "yaw": 146,
+     "id": "ob3",
+     "height": 12,
+     "glass": 0,
+     "color": [
+      1.0,
+      0.235,
+      0.055
+     ],
+     "stone": "obsidian",
+     "snap": 1
+    },
+    {
+     "shape": "obelisk",
+     "at": [
+      -10.345,
+      0.0,
+      -15.337
+     ],
+     "yaw": 214,
+     "id": "ob4",
+     "height": 15,
+     "glass": 0,
+     "color": [
+      1.0,
+      0.235,
+      0.055
+     ],
+     "stone": "obsidian",
+     "snap": 1
+    },
+    {
+     "shape": "obelisk",
+     "at": [
+      -16.901,
+      0.0,
+      -7.525
+     ],
+     "yaw": 246,
+     "id": "ob5",
+     "height": 18,
+     "glass": 0,
+     "color": [
+      1.0,
+      0.235,
+      0.055
+     ],
+     "stone": "obsidian",
+     "snap": 1
+    },
+    {
+     "shape": "obelisk",
+     "at": [
+      -17.95,
+      0.0,
+      4.476
+     ],
+     "yaw": 284,
+     "id": "ob6",
+     "height": 12,
+     "glass": 0,
+     "color": [
+      1.0,
+      0.235,
+      0.055
+     ],
+     "stone": "obsidian",
+     "snap": 1
+    },
+    {
+     "shape": "obelisk",
+     "at": [
+      -11.39,
+      0.0,
+      14.578
+     ],
+     "yaw": 322,
+     "id": "ob7",
+     "height": 15,
+     "glass": 0,
+     "color": [
+      1.0,
+      0.235,
+      0.055
+     ],
+     "stone": "obsidian",
+     "snap": 1
+    },
+    {
+     "shape": "arch",
+     "at": [
+      0,
+      0,
+      24
+     ],
+     "yaw": 0,
+     "id": "gate",
+     "width": 22,
+     "height": 30,
+     "depth": 4,
+     "stone": "basalt",
+     "snap": 1
+    },
+    {
+     "shape": "arch",
+     "at": [
+      0,
+      0,
+      27.5
+     ],
+     "yaw": 0,
+     "id": "gate2",
+     "width": 17,
+     "height": 24,
+     "depth": 3,
+     "stone": "obsidian",
+     "snap": 1
+    },
+    {
+     "shape": "tower",
+     "at": [
+      -19,
+      0,
+      27
+     ],
+     "yaw": 0,
+     "id": "horn1",
+     "size": 9,
+     "height": 40,
+     "ruin": 0.35,
+     "snap": 1
+    },
+    {
+     "shape": "tower",
+     "at": [
+      19,
+      0,
+      27
+     ],
+     "yaw": 0,
+     "id": "horn2",
+     "size": 9,
+     "height": 46,
+     "ruin": 0.5,
+     "snap": 1
+    },
+    {
+     "id": "rift",
+     "fx": "rift",
+     "at": [
+      0,
+      13,
+      25.6
+     ],
+     "size": [
+      13,
+      13,
+      1
+     ],
+     "color": [
+      1,
+      0.16,
+      0.06
+     ],
+     "power": 0
+    },
+    {
+     "id": "bolts",
+     "fx": "bolts",
+     "at": [
+      0,
+      -0.19999999999999996,
+      0
+     ],
+     "size": [
+      34,
+      26,
+      34
+     ],
+     "count": 7,
+     "color": [
+      1,
+      0.35,
+      0.2
+     ],
+     "power": 0,
+     "grain": 0.4
+    },
+    {
+     "id": "sparks",
+     "fx": "embers",
+     "at": [
+      0,
+      -0.5,
+      0
+     ],
+     "size": [
+      30,
+      24,
+      30
+     ],
+     "count": 900,
+     "grain": 0.08,
+     "color": [
+      1.0,
+      0.235,
+      0.055
+     ],
+     "power": 0
+    },
+    {
+     "id": "ash",
+     "fx": "ash",
+     "at": [
+      0,
+      -1,
+      0
+     ],
+     "size": [
+      60,
+      26,
+      60
+     ],
+     "count": 700,
+     "grain": 0.07,
+     "color": [
+      1,
+      0.4,
+      0.2
+     ],
+     "power": 0,
+     "speed": 2
+    },
+    {
+     "id": "smoke",
+     "fx": "smoke",
+     "at": [
+      0,
+      -1,
+      22
+     ],
+     "size": [
+      22,
+      26,
+      6
+     ],
+     "count": 60,
+     "grain": 10,
+     "color": [
+      0.5,
+      0.12,
+      0.05
+     ],
+     "power": 0
+    },
+    {
+     "id": "gatelight",
+     "light": "spot",
+     "at": [
+      0,
+      12,
+      31
+     ],
+     "aim": [
+      0,
+      1,
+      -8
+     ],
+     "power": 0,
+     "color": [
+      1,
+      0.2,
+      0.07
+     ],
+     "angle": 62,
+     "range": 110,
+     "shadow": 2048,
+     "vol": 2.2,
+     "radius": 0.4
+    },
+    {
+     "id": "ring",
+     "fx": "disc",
+     "at": [
+      0,
+      1.2,
+      0
+     ],
+     "size": [
+      26,
+      0,
+      26
+     ],
+     "tex": "runecircle_rgb",
+     "color": [
+      1.0,
+      0.235,
+      0.055
+     ],
+     "power": 0,
+     "spin": 3
+    },
+    {
+     "id": "core",
+     "light": "point",
+     "at": [
+      0,
+      5,
+      0
+     ],
+     "power": 0,
+     "color": [
+      1.0,
+      0.235,
+      0.055
+     ],
+     "range": 60
+    }
+   ]
+  },
   "fold": {
    "at": [
     -492,
@@ -351,11 +742,26 @@
   },
   "basin": {
    "at": [
-    -478,
-    -236
+    -390,
+    -321,
+    1.7
    ],
    "yaw": 180,
    "items": [
+    {
+     "shape": "dais",
+     "at": [
+      0,
+      -0.02,
+      0
+     ],
+     "yaw": 0,
+     "id": "floor",
+     "radius": 36,
+     "steps": 1,
+     "rise": 0.02,
+     "stone": "basalt"
+    },
     {
      "shape": "pit",
      "at": [
@@ -1416,6 +1822,30 @@
      "vol": 0.2
     },
     {
+     "id": "lostkey",
+     "light": "spot",
+     "at": [
+      -1.5,
+      5,
+      -10
+     ],
+     "aim": [
+      -5.8,
+      1.5,
+      -15.4
+     ],
+     "power": 0,
+     "color": [
+      1,
+      0.34,
+      0.13
+     ],
+     "angle": 50,
+     "range": 24,
+     "shadow": 1024,
+     "vol": 0.2
+    },
+    {
      "id": "mist",
      "fog": [
       80,
@@ -1429,9 +1859,9 @@
      ],
      "mfp": 20,
      "color": [
-      0.9,
-      0.92,
-      1
+      0.5,
+      0.56,
+      0.7
      ],
      "power": 1,
      "tile": [
@@ -1458,7 +1888,7 @@
  "cues": {
   "opened": {
    "show": [
-    "basin"
+    "field"
    ],
    "hold": {
     "look.fog": 190,
@@ -1468,39 +1898,22 @@
      0.42
     ],
     "look.sat": 6,
-    "basin.rift.power": 1,
-    "basin.gatelight.power": 420000,
-    "basin.up.power": 60000,
-    "basin.core.power": 14000,
-    "basin.seal.glass": 5,
-    "basin.eye.power": 3,
-    "basin.bolts.power": 0.8,
-    "basin.sparks.power": 1,
-    "basin.ash.power": 0.8,
-    "basin.smoke.power": 0.8,
-    "basin.ob0.glass": 7,
-    "basin.ob1.glass": 7,
-    "basin.ob2.glass": 7,
-    "basin.ob3.glass": 7,
-    "basin.ob4.glass": 7,
-    "basin.ob5.glass": 7,
-    "basin.ob6.glass": 7,
-    "basin.ob7.glass": 7,
-    "basin.ossian.scale": 0.001,
-    "basin.fallen.scale": 0.001,
-    "basin.vael.scale": 0.001,
-    "basin.loyal.scale": 0.001,
-    "basin.lost0.scale": 0.001,
-    "basin.lost1.scale": 0.001,
-    "basin.lost2.scale": 0.001,
-    "basin.turned0.scale": 0.001,
-    "basin.turned1.scale": 0.001,
-    "basin.turned2.scale": 0.001,
-    "basin.choir.scale": 0.001,
-    "basin.host.scale": 0.001,
-    "basin.letters.scale": 0.001,
-    "basin.thirster.scale": 0.001,
-    "basin.pit.scale": 0.001
+    "field.rift.power": 0.45,
+    "field.gatelight.power": 300000,
+    "field.core.power": 9000,
+    "field.ring.power": 3,
+    "field.bolts.power": 0.8,
+    "field.sparks.power": 1,
+    "field.ash.power": 0.8,
+    "field.smoke.power": 0.8,
+    "field.ob0.glass": 7,
+    "field.ob1.glass": 7,
+    "field.ob2.glass": 7,
+    "field.ob3.glass": 7,
+    "field.ob4.glass": 7,
+    "field.ob5.glass": 7,
+    "field.ob6.glass": 7,
+    "field.ob7.glass": 7
    },
    "seconds": 0
   },
@@ -1512,20 +1925,18 @@
      0.9,
      1
     ],
-    "basin.bolts.power": 0,
-    "basin.sparks.power": 0.1
+    "field.bolts.power": 0,
+    "field.sparks.power": 0.1
    },
    "seconds": 3
   },
   "shut": {
    "hold": {
-    "basin.rift.power": 0,
-    "basin.gatelight.power": 0,
-    "basin.bolts.power": 0,
-    "basin.up.power": 0,
-    "basin.eye.power": 0,
-    "basin.seal.glass": 0.3,
-    "basin.core.power": 600
+    "field.rift.power": 0,
+    "field.gatelight.power": 0,
+    "field.bolts.power": 0,
+    "field.ring.power": 0.3,
+    "field.core.power": 500
    },
    "seconds": 4
   }
@@ -1536,8 +1947,8 @@
    "text": "Bring Ossian to the last seal",
    "start": true,
    "at": [
-    -478,
-    -236
+    -390,
+    -321
    ],
    "done": {
     "flag": "arrived"
@@ -1548,8 +1959,8 @@
    "text": "Kill what came through the gate. Its master cannot stay without them",
    "start": false,
    "at": [
-    -478,
-    -236
+    -390,
+    -321
    ],
    "done": {
     "flag": "gate_done"
@@ -1561,8 +1972,8 @@
    "level": "secondary",
    "start": false,
    "at": [
-    -478,
-    -236
+    -390,
+    -321
    ],
    "done": {
     "flag": "taken"
@@ -1893,8 +2304,8 @@
    "id": "arrive",
    "when": {
     "near": [
-     -478,
-     -236
+     -390,
+     -321
     ],
     "radius": 26,
     "by": "ossian"
@@ -2066,55 +2477,55 @@
      "spawn": [
       [
        "unit_ork_warbossuniq_default",
-       -478,
-       -262
+       -390,
+       -334
       ]
      ],
      "slot": 2,
      "group": "lord",
      "attack": [
-      -478,
-      -190
+      -390,
+      -298
      ]
     },
     {
      "spawn": [
       [
        "unit_ork_choppaboy_choppa_default",
-       -470,
-       -258
+       -382,
+       -332
       ],
       [
        "unit_ork_choppaboy_choppa_default",
-       -486,
-       -258
+       -398,
+       -332
       ],
       [
        "unit_ork_shootaboy_shoota_default",
-       -462,
-       -250
+       -374,
+       -328
       ],
       [
        "unit_ork_deffdread_bigshoota_default",
-       -494,
-       -250
+       -406,
+       -328
       ],
       [
        "unit_ork_meganob_kustomshoota_default",
-       -478,
-       -248
+       -390,
+       -327
       ],
       [
        "unit_ork_meganob_kustomshoota_default",
-       -466,
-       -262
+       -378,
+       -334
       ]
      ],
      "slot": 2,
      "group": "through",
      "attack": [
-      -478,
-      -180
+      -390,
+      -293
      ]
     },
     {
@@ -2124,23 +2535,23 @@
      "spawn": [
       [
        "unit_spm_dreadnoughtrdm_onsgatling_default",
-       -500,
-       -150
+       -412,
+       -278
       ],
       [
        "unit_spm_eradic_meltarifle_default",
-       -492,
-       -142
+       -404,
+       -274
       ],
       [
        "unit_spm_intercessor_boltrifle_default",
-       -484,
-       -146
+       -396,
+       -276
       ],
       [
        "unit_spm_bladeguard_default",
-       -476,
-       -140
+       -388,
+       -273
       ]
      ],
      "slot": 1,
@@ -2180,20 +2591,20 @@
      "spawn": [
       [
        "unit_ork_choppaboy_choppa_default",
-       -470,
-       -262
+       -382,
+       -334
       ],
       [
        "unit_ork_shootaboy_shoota_default",
-       -486,
-       -262
+       -398,
+       -334
       ]
      ],
      "slot": 2,
      "group": "pour",
      "attack": [
-      -478,
-      -170
+      -390,
+      -288
      ]
     }
    ]
@@ -2202,8 +2613,8 @@
    "id": "hand",
    "when": {
     "near": [
-     -478,
-     -236
+     -390,
+     -321
     ],
     "radius": 11,
     "by": "vael"
@@ -2359,8 +2770,8 @@
      "slot": 4,
      "group": "lost_alpha",
      "attack": [
-      -470,
-      -150
+      -382,
+      -278
      ]
     }
    ]
@@ -2386,8 +2797,8 @@
      "slot": 4,
      "group": "lost_beta",
      "attack": [
-      -470,
-      -150
+      -382,
+      -278
      ]
     }
    ]
@@ -2413,8 +2824,8 @@
      "slot": 4,
      "group": "lost_gamma",
      "attack": [
-      -470,
-      -150
+      -382,
+      -278
      ]
     }
    ]
@@ -2486,14 +2897,14 @@
       "t": 13,
       "p": [
        [
-        -3.556,
+        -3.859,
         2.0,
-        3.814
+        1.514
        ],
        [
-        -3.209,
+        -3.512,
         2.0,
-        3.769
+        1.468
        ]
       ],
       "l": [
@@ -2757,14 +3168,14 @@
       "t": 88,
       "p": [
        [
-        -6.4,
-        1.0,
-        -4
+        -4.0,
+        1.3,
+        -2.6
        ],
        [
-        -5.8,
-        1.1,
-        -3.4
+        -3.6,
+        1.35,
+        -2.2
        ]
       ],
       "l": [
@@ -2835,7 +3246,7 @@
      "look.ev": [
       [
        0,
-       5.8
+       6.6
       ]
      ],
      "look.fog": [
@@ -3681,6 +4092,12 @@
        0.42
       ]
      ],
+     "look.reflect": [
+      [
+       0,
+       0.12
+      ]
+     ],
      "look.con": [
       [
        0,
@@ -3720,27 +4137,27 @@
      "look.ev": [
       [
        0,
-       4.6
+       7.0
       ],
       [
        66,
-       4.4
+       6.8
       ],
       [
        67.6,
-       8.4
+       8.6
       ],
       [
        70.6,
-       7.5
+       8.0
       ],
       [
        96,
-       7.4
+       7.6
       ],
       [
        117,
-       7.0
+       7.2
       ]
      ],
      "basin.mist.power": [
@@ -3868,43 +4285,61 @@
      "basin.moon.power": [
       [
        0,
-       210000
+       26000
       ],
       [
        66,
-       210000
+       24000
       ],
       [
        67.6,
-       30000
+       4000
       ]
      ],
      "basin.moon2.power": [
       [
        0,
-       90000
+       14000
       ],
       [
        67.6,
-       60000
+       9000
       ],
       [
        68.6,
-       18000
+       3000
       ]
      ],
      "basin.okey.power": [
       [
        0,
-       2600
+       1500
+      ],
+      [
+       52,
+       1300
       ],
       [
        66,
-       2600
+       500
       ],
       [
        67.6,
        0
+      ]
+     ],
+     "basin.lostkey.power": [
+      [
+       0,
+       0
+      ],
+      [
+       67.6,
+       0
+      ],
+      [
+       70.6,
+       15000
       ]
      ],
      "basin.vkey.power": [
@@ -3988,11 +4423,11 @@
       ],
       [
        52,
-       2600
+       500
       ],
       [
        67.5,
-       5000
+       1500
       ],
       [
        67.6,
@@ -4010,7 +4445,7 @@
       ],
       [
        52,
-       900
+       160
       ],
       [
        67.6,
@@ -4090,11 +4525,11 @@
       ],
       [
        69.0,
-       1.6
+       0.9
       ],
       [
        71.6,
-       1
+       0.6
       ]
      ],
      "basin.bolts.power": [
@@ -5402,6 +5837,12 @@
        0.42
       ]
      ],
+     "look.reflect": [
+      [
+       0,
+       0.12
+      ]
+     ],
      "look.con": [
       [
        0,
@@ -5441,27 +5882,27 @@
      "look.ev": [
       [
        0,
-       4.6
+       7.0
       ],
       [
        66,
-       4.4
+       6.8
       ],
       [
        67.6,
-       8.4
+       8.6
       ],
       [
        70.6,
-       7.5
+       8.0
       ],
       [
        93,
-       7.4
+       7.6
       ],
       [
        114,
-       7.0
+       7.2
       ]
      ],
      "basin.mist.power": [
@@ -5589,43 +6030,61 @@
      "basin.moon.power": [
       [
        0,
-       210000
+       26000
       ],
       [
        66,
-       210000
+       24000
       ],
       [
        67.6,
-       30000
+       4000
       ]
      ],
      "basin.moon2.power": [
       [
        0,
-       90000
+       14000
       ],
       [
        67.6,
-       60000
+       9000
       ],
       [
        68.6,
-       18000
+       3000
       ]
      ],
      "basin.okey.power": [
       [
        0,
-       2600
+       1500
+      ],
+      [
+       52,
+       1300
       ],
       [
        66,
-       2600
+       500
       ],
       [
        67.6,
        0
+      ]
+     ],
+     "basin.lostkey.power": [
+      [
+       0,
+       0
+      ],
+      [
+       67.6,
+       0
+      ],
+      [
+       70.6,
+       15000
       ]
      ],
      "basin.vkey.power": [
@@ -5709,11 +6168,11 @@
       ],
       [
        52,
-       2600
+       500
       ],
       [
        67.5,
-       5000
+       1500
       ],
       [
        67.6,
@@ -5731,7 +6190,7 @@
       ],
       [
        52,
-       900
+       160
       ],
       [
        67.6,
@@ -5811,11 +6270,11 @@
       ],
       [
        69.0,
-       1.6
+       0.9
       ],
       [
        71.6,
-       1
+       0.6
       ]
      ],
      "basin.bolts.power": [
@@ -7150,6 +7609,12 @@
        0.42
       ]
      ],
+     "look.reflect": [
+      [
+       0,
+       0.12
+      ]
+     ],
      "look.con": [
       [
        0,
@@ -7189,27 +7654,27 @@
      "look.ev": [
       [
        0,
-       4.6
+       7.0
       ],
       [
        66,
-       4.4
+       6.8
       ],
       [
        67.6,
-       8.4
+       8.6
       ],
       [
        70.6,
-       7.5
+       8.0
       ],
       [
        98,
-       7.4
+       7.6
       ],
       [
        119,
-       7.0
+       7.2
       ]
      ],
      "basin.mist.power": [
@@ -7337,43 +7802,61 @@
      "basin.moon.power": [
       [
        0,
-       210000
+       26000
       ],
       [
        66,
-       210000
+       24000
       ],
       [
        67.6,
-       30000
+       4000
       ]
      ],
      "basin.moon2.power": [
       [
        0,
-       90000
+       14000
       ],
       [
        67.6,
-       60000
+       9000
       ],
       [
        68.6,
-       18000
+       3000
       ]
      ],
      "basin.okey.power": [
       [
        0,
-       2600
+       1500
+      ],
+      [
+       52,
+       1300
       ],
       [
        66,
-       2600
+       500
       ],
       [
        67.6,
        0
+      ]
+     ],
+     "basin.lostkey.power": [
+      [
+       0,
+       0
+      ],
+      [
+       67.6,
+       0
+      ],
+      [
+       70.6,
+       15000
       ]
      ],
      "basin.vkey.power": [
@@ -7457,11 +7940,11 @@
       ],
       [
        52,
-       2600
+       500
       ],
       [
        67.5,
-       5000
+       1500
       ],
       [
        67.6,
@@ -7479,7 +7962,7 @@
       ],
       [
        52,
-       900
+       160
       ],
       [
        67.6,
@@ -7559,11 +8042,11 @@
       ],
       [
        69.0,
-       1.6
+       0.9
       ],
       [
        71.6,
-       1
+       0.6
       ]
      ],
      "basin.bolts.power": [
@@ -8925,6 +9408,12 @@
        0.42
       ]
      ],
+     "look.reflect": [
+      [
+       0,
+       0.12
+      ]
+     ],
      "look.con": [
       [
        0,
@@ -8964,27 +9453,27 @@
      "look.ev": [
       [
        0,
-       4.6
+       7.0
       ],
       [
        66,
-       4.4
+       6.8
       ],
       [
        67.6,
-       8.4
+       8.6
       ],
       [
        70.6,
-       7.5
+       8.0
       ],
       [
        98,
-       7.4
+       7.6
       ],
       [
        119,
-       7.0
+       7.2
       ]
      ],
      "basin.mist.power": [
@@ -9112,43 +9601,61 @@
      "basin.moon.power": [
       [
        0,
-       210000
+       26000
       ],
       [
        66,
-       210000
+       24000
       ],
       [
        67.6,
-       30000
+       4000
       ]
      ],
      "basin.moon2.power": [
       [
        0,
-       90000
+       14000
       ],
       [
        67.6,
-       60000
+       9000
       ],
       [
        68.6,
-       18000
+       3000
       ]
      ],
      "basin.okey.power": [
       [
        0,
-       2600
+       1500
+      ],
+      [
+       52,
+       1300
       ],
       [
        66,
-       2600
+       500
       ],
       [
        67.6,
        0
+      ]
+     ],
+     "basin.lostkey.power": [
+      [
+       0,
+       0
+      ],
+      [
+       67.6,
+       0
+      ],
+      [
+       70.6,
+       15000
       ]
      ],
      "basin.vkey.power": [
@@ -9232,11 +9739,11 @@
       ],
       [
        52,
-       2600
+       500
       ],
       [
        67.5,
-       5000
+       1500
       ],
       [
        67.6,
@@ -9254,7 +9761,7 @@
       ],
       [
        52,
-       900
+       160
       ],
       [
        67.6,
@@ -9334,11 +9841,11 @@
       ],
       [
        69.0,
-       1.6
+       0.9
       ],
       [
        71.6,
-       1
+       0.6
       ]
      ],
      "basin.bolts.power": [
@@ -10494,18 +11001,24 @@
        1
       ]
      ],
+     "look.reflect": [
+      [
+       0,
+       0.1
+      ]
+     ],
      "look.fog": [
       [
        0,
-       85
+       60
       ]
      ],
      "look.fogcolor": [
       [
        0,
        1,
-       0.86,
-       0.82
+       0.7,
+       0.62
       ]
      ],
      "look.sky": [
@@ -10553,31 +11066,31 @@
      "look.ev": [
       [
        0,
-       4.5
+       6.9
       ],
       [
        86,
-       4.2
+       6.6
       ],
       [
        101,
-       4.6
+       7.0
       ]
      ],
      "basin.moon.power": [
       [
        0,
-       150000
+       20000
       ],
       [
        90,
-       90000
+       12000
       ]
      ],
      "basin.moon2.power": [
       [
        0,
-       60000
+       9000
       ]
      ],
      "basin.vrim.power": [
@@ -11329,18 +11842,24 @@
        1
       ]
      ],
+     "look.reflect": [
+      [
+       0,
+       0.1
+      ]
+     ],
      "look.fog": [
       [
        0,
-       85
+       60
       ]
      ],
      "look.fogcolor": [
       [
        0,
        1,
-       0.86,
-       0.82
+       0.7,
+       0.62
       ]
      ],
      "look.sky": [
@@ -11388,31 +11907,31 @@
      "look.ev": [
       [
        0,
-       4.5
+       6.9
       ],
       [
        90,
-       4.2
+       6.6
       ],
       [
        109,
-       4.6
+       7.0
       ]
      ],
      "basin.moon.power": [
       [
        0,
-       150000
+       20000
       ],
       [
        94,
-       90000
+       12000
       ]
      ],
      "basin.moon2.power": [
       [
        0,
-       60000
+       9000
       ]
      ],
      "basin.vrim.power": [
@@ -11973,8 +12492,8 @@
      "spawn": [
       [
        "unit_spm_chaplainuniq_default",
-       -486,
-       -190
+       -398,
+       -298
       ]
      ],
      "slot": 1,
@@ -11983,8 +12502,8 @@
     {
      "march": "ossian",
      "to": [
-      -478,
-      -236
+      -390,
+      -321
      ]
     }
    ]
@@ -11999,25 +12518,25 @@
      "spawn": [
       [
        "unit_spm_dreadnoughtrdm_onsgatling_default",
-       -470,
-       -170
+       -382,
+       -288
       ],
       [
        "unit_spm_dreadnoughtrdm_onsgatling_default",
-       -486,
-       -168
+       -398,
+       -287
       ],
       [
        "unit_spm_eradic_meltarifle_default",
-       -478,
-       -164
+       -390,
+       -285
       ]
      ],
      "slot": 1,
      "group": "tr",
      "attack": [
-      -478,
-      -236
+      -390,
+      -321
      ]
     }
    ],

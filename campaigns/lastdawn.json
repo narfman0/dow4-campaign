@@ -1,0 +1,32 @@
+{
+ "id": "campaign_lastdawn",
+ "order": 6,
+ "missions": [
+  {
+   "scenario": "HiveCity_Slums_LastDawn_m1",
+   "region": 13
+  },
+  {
+   "scenario": "DesertWasteland_DesertIndustries_LastDawn_m2",
+   "region": 41
+  },
+  {
+   "scenario": "DesertWasteland_NoMansLand_LastDawn_m3",
+   "region": 12
+  },
+  {
+   "scenario": "DesertWasteland_DesertIndustries_LastDawn_m4",
+   "region": 14
+  },
+  {
+   "scenario": "HiveCity_Slums_LastDawn_m5",
+   "region": 13
+  }
+ ],
+ "texts": {
+  "": "The Last Dawn",
+  "_title": "The Last Dawn",
+  "_faction_title": "Blood Ravens",
+  "_description": "Orison has asked for nothing in six hundred years. Three days ago it asked for you by name. Five missions, one day and one night."
+ }
+}

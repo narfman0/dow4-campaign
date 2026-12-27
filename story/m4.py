@@ -1,7 +1,7 @@
 """The Last Dawn, mission 4: The Shepherd. Night. A flock is counted, and there is one too many."""
 from m3 import *
 
-SEAL4, CAMP4, CHAOS_HQ, PIT = [-478, -236], [-492, 432], [-99, -383], [-191, 111]
+SEAL4, CAMP4, CHAOS_HQ, PIT = [-390, -321], [-492, 432], [-99, -383], [-191, 111]
 OF, VF = [-1.7, 0, 2.4], [2.1, 0, 1.9]              # at the fire
 OSSF, VAELF = (OF, facing(OF, [0, 0, -1])), (VF, facing(VF, OF))
 OB, VB = [0, .75, 1.6], [2.0, 0, -15.2]              # on the seal; Vael at its edge
@@ -9,6 +9,7 @@ OSSB, VAELB = (OB, 180), (VB, facing(VB, OB))
 
 # the basin of the last seal
 BASIN = [
+    shape("dais", (0, -.02, 0), id="floor", radius=36, steps=1, rise=.02, stone="basalt"),
     shape("pit", (0, 0, 0), id="pit", radius=31, height=7.5, steps=4, stone="basalt"),
     shape("seal", (0, .2, 0), id="seal", radius=13, glass=0, color=HELL, stone="obsidian"),
     *[shape("obelisk", ring_at(18.5, a), yaw=a, id=f"ob{n}", height=12 + 3 * (n % 3), glass=0, color=HELL, stone="obsidian") for n, a in enumerate((38, 76, 114, 146, 214, 246, 284, 322))],
@@ -32,10 +33,17 @@ BASIN = [
     spot("up", [0, .9, 0], [0, 20, 0], 0, HELL, angle=120, range=80, vol=1.2), lamp("core", [0, 3.4, 0], 0, HELL, range=60, shadow=1024, radius=.4),
     spot("gatelight", [0, 13, 31], [0, 1, -8], 0, [1, .2, .07], angle=62, range=110, shadow=2048, vol=2.2, radius=.4),
     spot("okey", [-3.2, 3.4, -3.4], [0, 2.4, 1.6], 0, GOLD, angle=38, range=18, shadow=1024, vol=.2), spot("vkey", [-1.6, 3.6, -11.4], [2.0, 1.7, -15.2], 0, GOLD, angle=38, range=18, shadow=1024, vol=.2), spot("vrim", [5, 6, -20], [1.6, 1.8, -15], 0, ICE, angle=46, range=26, vol=.2),
-    fog("mist", [0, 3, 0], [80, 9, 80], 20, (.9, .92, 1), tile=[5, .8, 5]),
+    spot("lostkey", [-1.5, 5, -10], [-5.8, 1.5, -15.4], 0, [1, .34, .13], angle=50, range=24, shadow=1024, vol=.2),
+    fog("mist", [0, 3, 0], [80, 9, 80], 20, (.5, .56, .7), tile=[5, .8, 5]),
 ]
 
+# what stays standing while the battle goes on: the same gate, down on the real ground
+FIELD = [{**x, "snap": 1} for x in BASIN if x["id"] in ("gate", "gate2", "horn1", "horn2", *(f"ob{n}" for n in range(8)))] + [
+    {**x, "at": [x["at"][0], x["at"][1] - 1, x["at"][2]]} for x in BASIN if x["id"] in ("rift", "bolts", "sparks", "ash", "smoke", "gatelight")] + [
+    fx("ring", "disc", [0, 1.2, 0], size=[26, 0, 26], tex="runecircle_rgb", color=HELL, power=0, spin=3), lamp("core", [0, 5, 0], 0, HELL, range=60)]
+
 SETS = {
+    "field": {"at": SEAL4, "yaw": 180, "items": FIELD},
     # a sheepfold, or a chapel for shepherds: the last fire before the seal
     "fold": {"at": CAMP4, "yaw": 0, "items": [
         *[shape("arch", ring_at(9, a), yaw=a, id=f"a{a}", width=6.5, height=7.5, depth=1.5, stone="lime") for a in (-70, -24, 24, 70)], shape("tower", (-13, 0, 9), id="keep", size=6, height=19, ruin=.8),
@@ -45,7 +53,7 @@ SETS = {
         figure("brothers", "inq/grey_knight", (0, 0, 0), 0, "idle_1", count=7, ring=5.4, arc=150, **{"from": 115}, loose=.4, tint=RED),
         spot("moon", [-15, 26, 14], [0, 0, 0], 0, ICE, angle=40, range=70, shadow=2048, vol=1.8, radius=.05), spot("orim", [-5, 5, 6.5], [-1.7, 1.8, 2.4], 0, ICE, angle=40, range=18, vol=.2),
         fog("damp", [0, 2, 0], [44, 6, 44], 22, (.9, .92, 1)), fx("sparks", "embers", [0, .6, 0], size=[3, 9, 3], count=90, grain=.05, color=FIRE, power=1)]},
-    "basin": {"at": SEAL4, "yaw": 180, "items": BASIN},
+    "basin": {"at": [*SEAL4, 1.7], "yaw": 180, "items": BASIN},
 }
 
 
@@ -67,7 +75,7 @@ def fold():
     f.fades(3, 3)
     f.shot(0, [[-9, 9, -15], [-4, 5, -11]], [[0, 1.5, 2], [0, 1.6, 1]], [42, 36], ease=.8)
     f.face(a + 1, OSSF, dist=(2.9, 2.5), side=(1.1, .8))
-    f.over(b, OSSF, VAELF, back=1.5, side=-.8)
+    f.over(b, OSSF, VAELF, back=1.5, side=.8)
     f.shot(c, [[5.6, 1.4, -5.8], [4.0, 1.5, -6.6]], [[-1.4, 1.7, 2], [-1.4, 1.7, 2]], [34, 30], focus=-1)
     f.shot(c + 8, [[0, .5, -3.6], [0, .6, -2.8]], [[0, 1.3, 0], [0, 1.6, 0]], [38, 34], focus=[3.4, 2.8])
     f.face(d - 1, OSSF, dist=(2.3, 1.7), side=(.5, .2), fov=(28, 24))
@@ -77,9 +85,9 @@ def fold():
     f.over(h, VAELF, OSSF, back=1.6, side=.8)
     f.face(i, OSSF, dist=(2.5, 1.9), side=(-.9, -.5), fov=(29, 26))
     f.shot(j, [[0, 1.6, 8.6], [0, 1.9, 7.4]], [[0, 1.6, 0], [0, 1.5, 0]], [40, 34], focus=[7, 6])
-    f.shot(k - 4, [[-6.4, 1.0, -4], [-5.8, 1.1, -3.4]], [[1, 1.7, 1.4], [1, 1.7, 1.4]], [36, 33], focus=-1)
+    f.shot(k - 4, [[-4.0, 1.3, -2.6], [-3.6, 1.35, -2.2]], [[1, 1.7, 1.4], [1, 1.7, 1.4]], [36, 33], focus=-1)
     f.face(l - 1, OSSF, dist=(2.2, 1.4), side=(.2, 0), fov=(27, 22), ease=.3)
-    f.hold(look_ev=5.8, look_fog=80, look_fogcolor=[.9, .92, 1], look_sky=-2.6, look_ambient=.22, look_vig=.4, look_con=16, look_sat=-2, sun_power=1.4, sun_yaw=140, sun_high=32)
+    f.hold(look_ev=6.6, look_fog=80, look_fogcolor=[.9, .92, 1], look_sky=-2.6, look_ambient=.22, look_vig=.4, look_con=16, look_sat=-2, sun_power=1.4, sun_yaw=140, sun_high=32)
     f.key("fold.moon.power", (0, 26000)); f.key("fold.orim.power", (0, 1700)); f.key("fold.fire.power", (0, 1), (j, 1), (l, .7)); f.key("fold.fire_l.power", (0, 5200), (j, 5200), (l, 3000)); f.key("fold.damp.power", (0, 1))
     return f.done()
 
@@ -130,14 +138,14 @@ def fell(n):
     f.shot(o, [[4.6, 1.6, -9], [3.6, 1.4, -4]], [[0, 7.5, 22], [0, 11, 20]], [56, 52], ease=.4, shake=.1)
     f.shot(f.t - 6, [[5, 2.6, -21], [3, 7, -27], [0, 15, -40]], [[0, 10, 14], [0, 10, 14], [0, 10, 12]], [54, 52], ease=.6, shake=.1)
     T = f.t
-    f.hold(look_bloom=.42, look_con=20, look_vig=.36, sun_power=1.2, sun_yaw=140, sun_high=30, look_sky=-3)
-    f.key("look.ev", (0, 4.6), (i, 4.4), (open_, 8.4), (open_ + 3, 7.5), (m, 7.4), (T, 7.0)); f.key("basin.mist.power", (0, 1), (open_, 1), (open_ + 2, .3)); f.key("look.fog", (0, 150), (open_, 150), (open_ + 2, 260)); f.key("basin.lkey.power", (0, 0), (m + 1, 0), (o + 3, 60000)); f.key("basin.lrim.power", (0, 0), (m, 0), (o, 160000)); f.key("look.fogcolor", (0, [.86, .9, 1]), (open_, [.86, .9, 1]), (open_ + 1, [1, .52, .4]))
+    f.hold(look_bloom=.42, look_reflect=.12, look_con=20, look_vig=.36, sun_power=1.2, sun_yaw=140, sun_high=30, look_sky=-3)
+    f.key("look.ev", (0, 7.0), (i, 6.8), (open_, 8.6), (open_ + 3, 8.0), (m, 7.6), (T, 7.2)); f.key("basin.mist.power", (0, 1), (open_, 1), (open_ + 2, .3)); f.key("look.fog", (0, 150), (open_, 150), (open_ + 2, 260)); f.key("basin.lkey.power", (0, 0), (m + 1, 0), (o + 3, 60000)); f.key("basin.lrim.power", (0, 0), (m, 0), (o, 160000)); f.key("look.fogcolor", (0, [.86, .9, 1]), (open_, [.86, .9, 1]), (open_ + 1, [1, .52, .4]))
     f.key("look.sat", (0, -14), (i, -18), (open_ + .5, 12)); f.key("look.ambient", (0, .22), (open_, .22), (open_ + 1, .4)); f.key("look.chroma", (0, 0), (open_, 0), (open_ + .1, .8), (open_ + 4, .15))
-    f.key("basin.moon.power", (0, 210000), (i, 210000), (open_, 30000)); f.key("basin.moon2.power", (0, 90000), (open_, 60000), (open_ + 1, 18000))
-    f.key("basin.okey.power", (0, 2600), (i, 2600), (open_, 0)); f.key("basin.vkey.power", (0, 2600), (open_, 2200), (open_ + 1, 5200)); f.key("basin.vkey.color", (0, GOLD), (open_, GOLD), (open_ + .5, [1, .36, .14])); f.key("basin.vrim.power", (0, 3000), (T, 6000))
-    f.key("basin.seal.glass", (0, .08), (d, .4), (h, 1.4), (i, 2.4), (open_, 9), (open_ + 4, 5)); f.key("basin.up.power", (0, 0), (d, 300), (h, 2600), (open_ - .1, 5000), (open_, 60000), (open_ + 3, 24000)); f.key("basin.core.power", (0, 0), (h, 900), (open_, 22000), (open_ + 3, 6000))
+    f.key("basin.moon.power", (0, 26000), (i, 24000), (open_, 4000)); f.key("basin.moon2.power", (0, 14000), (open_, 9000), (open_ + 1, 3000))
+    f.key("basin.okey.power", (0, 1500), (h, 1300), (i, 500), (open_, 0)); f.key("basin.lostkey.power", (0, 0), (open_, 0), (open_ + 3, 15000)); f.key("basin.vkey.power", (0, 2600), (open_, 2200), (open_ + 1, 5200)); f.key("basin.vkey.color", (0, GOLD), (open_, GOLD), (open_ + .5, [1, .36, .14])); f.key("basin.vrim.power", (0, 3000), (T, 6000))
+    f.key("basin.seal.glass", (0, .08), (d, .4), (h, 1.4), (i, 2.4), (open_, 9), (open_ + 4, 5)); f.key("basin.up.power", (0, 0), (d, 300), (h, 500), (open_ - .1, 1500), (open_, 60000), (open_ + 3, 24000)); f.key("basin.core.power", (0, 0), (h, 160), (open_, 22000), (open_ + 3, 6000))
     f.key("basin.eye.power", (0, 0), (open_, 0), (open_ + 1, 4)); f.key("basin.beam.power", (0, 0), (open_ - .1, 0), (open_, 7), (open_ + 5, 5), (open_ + 9, 0))
-    f.key("basin.gatelight.power", (0, 0), (open_ + .8, 0), (open_ + 1.4, 500000), (open_ + 4, 240000), (o, 300000)); f.key("basin.rift.power", (0, 0), (open_ + .8, 0), (open_ + 1.4, 1.6), (open_ + 4, 1))
+    f.key("basin.gatelight.power", (0, 0), (open_ + .8, 0), (open_ + 1.4, 500000), (open_ + 4, 240000), (o, 300000)); f.key("basin.rift.power", (0, 0), (open_ + .8, 0), (open_ + 1.4, .9), (open_ + 4, .6))
     f.key("basin.bolts.power", (0, 0), (open_, 0), (open_ + .1, 1)); f.key("basin.sparks.power", (0, 0), (h, .15), (open_, .3), (open_ + 1, 1)); f.key("basin.ash.power", (0, 0), (open_ + 2, 0), (open_ + 6, 1)); f.key("basin.smoke.power", (0, 0), (open_ + 2, 0), (open_ + 5, 1))
     for q in range(8):
         f.key(f"basin.ob{q}.glass", (0, 0), (h + q, 0), (h + q + .5, 2), (open_, 3), (open_ + .5, 8))
@@ -193,9 +201,9 @@ def order(gift):
     f.shot(j, [[2.6, 24, -5], [2.6, 17, -4.6]], [[2.6, 0, -4.3], [2.6, 0, -4.3]], [46, 40], roll=[0, 10])
     f.shot(k - 4, [[2.2, 1.7, -1.6], [2.5, 1.82, -2.55]], [[2.6, 1.8, -4.4], [2.6, 1.84, -4.4]], [28, 20], focus=-1, ease=.2)
     T = f.end
-    f.hold(look_fog=85, look_fogcolor=[1, .86, .82], look_sky=-3, look_ambient=.2, look_vig=.42, look_con=18, look_sat=-18, sun_power=1.2, sun_yaw=140)
-    f.key("look.ev", (0, 4.5), (k - 4, 4.2), (T, 4.6)); f.key("black", (0, 1), (4, 0), (k + 3, 0), (k + 3.1, 1)) if not gift else None
-    f.key("basin.moon.power", (0, 150000), (k, 90000)); f.key("basin.moon2.power", (0, 60000)); f.key("basin.vrim.power", (0, 0)); f.key("basin.seal.glass", (0, .35), (d, .06), (k - 1, .06), (k, 2.6 if gift else .3)); f.key("basin.core.power", (0, 700), (d, 200), (k - 1, 200), (k, 5200 if gift else 300))
+    f.hold(look_reflect=.1, look_fog=60, look_fogcolor=[1, .7, .62], look_sky=-3, look_ambient=.2, look_vig=.42, look_con=18, look_sat=-18, sun_power=1.2, sun_yaw=140)
+    f.key("look.ev", (0, 6.9), (k - 4, 6.6), (T, 7.0)); f.key("black", (0, 1), (4, 0), (k + 3, 0), (k + 3.1, 1)) if not gift else None
+    f.key("basin.moon.power", (0, 20000), (k, 12000)); f.key("basin.moon2.power", (0, 9000)); f.key("basin.vrim.power", (0, 0)); f.key("basin.seal.glass", (0, .35), (d, .06), (k - 1, .06), (k, 2.6 if gift else .3)); f.key("basin.core.power", (0, 700), (d, 200), (k - 1, 200), (k, 5200 if gift else 300))
     f.key("basin.gatelight.power", (0, 26000), (e, 9000)); f.key("basin.okey.power", (0, 900), (d, 300), (T, 300)); f.key("basin.okey.az", (0, -5)); f.key("basin.okey.ax", (0, 1.4)); f.key("basin.ash.power", (0, .8)); f.key("basin.smoke.power", (0, .5)); f.key("basin.sparks.power", (0, .12))
     for w in ("ossian", "lost0", "lost1", "lost2", "turned0", "turned1", "turned2", "choir", "host", "letters", "thirster"):
         f.key(f"basin.{w}.scale", (0, .001))
@@ -208,9 +216,8 @@ def order(gift):
 
 # ---------------------------------------------------------------- the mission
 def mission():
-    gone = ["ossian", "fallen", "vael", "loyal", "lost0", "lost1", "lost2", "turned0", "turned1", "turned2", "choir", "host", "letters", "thirster", "pit"]
-    squads = [("alpha", INT, [-486, -176], [INT, BLADE]), ("beta", ASS, [-474, -170], [ASS, ASS]), ("gamma", INT, [-462, -178], [INT, ERAD])]
-    fallen = [{"id": f"gift_{n + 1}", "when": {"called": True}, "if": [{"count": "gifts", "atLeast": n + 1}], "do": [{"turn": g, "into": into, "slot": 4, "group": f"lost_{g}", "attack": [-470, -150]}]} for n, (g, _, _, into) in enumerate(squads)]
+    squads = [("alpha", INT, [-398, -291], [INT, BLADE]), ("beta", ASS, [-386, -288], [ASS, ASS]), ("gamma", INT, [-374, -292], [INT, ERAD])]
+    fallen = [{"id": f"gift_{n + 1}", "when": {"called": True}, "if": [{"count": "gifts", "atLeast": n + 1}], "do": [{"turn": g, "into": into, "slot": 4, "group": f"lost_{g}", "attack": [-382, -278]}]} for n, (g, _, _, into) in enumerate(squads)]
     return {
         "id": "DesertWasteland_DesertIndustries_LastDawn_m4", "canvas": "DesertWasteland_DesertIndustries_c04m12_WaaaghNoMore",
         "title": "The Last Dawn IV: The Shepherd", "description": "One seal is left. Walk Ossian down to it, and count your men on the way.",
@@ -219,10 +226,10 @@ def mission():
         "light": "Night", "sun": 140, "startsWithCutscene": True, "nudge": 40, "testAt": 200, "resources": {"Requisition": 1200.0, "Power": 400.0}, "sets": SETS,
         "start": {"hold": {"look.fog": 230, "look.fogcolor": [.86, .9, 1], "look.sat": -10, "look.ambient": .9}},
         "cues": {
-            "opened": {"show": ["basin"], "hold": {"look.fog": 190, "look.fogcolor": [1, .55, .42], "look.sat": 6, "basin.rift.power": 1, "basin.gatelight.power": 420000, "basin.up.power": 60000, "basin.core.power": 14000, "basin.seal.glass": 5, "basin.eye.power": 3, "basin.bolts.power": .8,
-                                                  "basin.sparks.power": 1, "basin.ash.power": .8, "basin.smoke.power": .8, **{f"basin.ob{q}.glass": 7 for q in range(8)}, **{f"basin.{w}.scale": .001 for w in gone}}, "seconds": 0},
-            "hush": {"hold": {"look.sat": -70, "look.tint": [.86, .9, 1], "basin.bolts.power": 0, "basin.sparks.power": .1}, "seconds": 3},
-            "shut": {"hold": {"basin.rift.power": 0, "basin.gatelight.power": 0, "basin.bolts.power": 0, "basin.up.power": 0, "basin.eye.power": 0, "basin.seal.glass": .3, "basin.core.power": 600}, "seconds": 4}},
+            "opened": {"show": ["field"], "hold": {"look.fog": 190, "look.fogcolor": [1, .55, .42], "look.sat": 6, "field.rift.power": .45, "field.gatelight.power": 300000, "field.core.power": 9000, "field.ring.power": 3, "field.bolts.power": .8,
+                                                  "field.sparks.power": 1, "field.ash.power": .8, "field.smoke.power": .8, **{f"field.ob{q}.glass": 7 for q in range(8)}}, "seconds": 0},
+            "hush": {"hold": {"look.sat": -70, "look.tint": [.86, .9, 1], "field.bolts.power": 0, "field.sparks.power": .1}, "seconds": 3},
+            "shut": {"hold": {"field.rift.power": 0, "field.gatelight.power": 0, "field.bolts.power": 0, "field.ring.power": .3, "field.core.power": 500}, "seconds": 4}},
         "objectives": [
             {"id": "escort", "text": "Bring Ossian to the last seal", "start": True, "at": SEAL4, "done": {"flag": "arrived"}},
             {"id": "gate", "text": "Kill what came through the gate. Its master cannot stay without them", "start": False, "at": SEAL4, "done": {"flag": "gate_done"}},
@@ -242,9 +249,9 @@ def mission():
             *[{"id": f"fall{n}", "when": {"called": True}, "if": [{"count": "gifts", "is": n}], "do": [{"say": f"fell{n}"}]} for n in range(4)],
             *[{"id": f"after{n}", "when": {"said": f"fell{n}"}, "do": [{"call": "opened"}]} for n in range(4)],
             {"id": "opened", "when": {"called": True}, "do": [{"cue": "opened"}, {"shake": .8, "seconds": 3}, {"turn": "ossian", "into": [CHAPLAIN], "slot": 4, "group": "traitor"},
-                {"call": "gift_1"}, {"call": "gift_2"}, {"call": "gift_3"}, {"spawn": [[THIRSTER, -478, -262]], "slot": 2, "group": "lord", "attack": [-478, -190]}, {"spawn": [[BL, -470, -258], [BL, -486, -258], [HORR, -462, -250], [GRINDER, -494, -250], [NOBZ, -478, -248], [NOBZ, -466, -262]], "slot": 2, "group": "through", "attack": [-478, -180]},
-                {"objective": "gate"}, {"spawn": [[DREAD, -500, -150], [ERAD, -492, -142], [INT, -484, -146], [BLADE, -476, -140]], "slot": 1, "group": "relief"}, {"wait": 6}, {"on": "pour"}, {"on": "gate_dead"}, {"wait": 30}, {"say": "hand"}, {"objective": "hand"}, {"on": "hand"}]},
-            {"id": "pour", "when": {"every": 28}, "on": False, "do": [{"spawn": [[BL, -470, -262], [HORR, -486, -262]], "slot": 2, "group": "pour", "attack": [-478, -170]}]},
+                {"call": "gift_1"}, {"call": "gift_2"}, {"call": "gift_3"}, {"spawn": [[THIRSTER, -390, -334]], "slot": 2, "group": "lord", "attack": [-390, -298]}, {"spawn": [[BL, -382, -332], [BL, -398, -332], [HORR, -374, -328], [GRINDER, -406, -328], [NOBZ, -390, -327], [NOBZ, -378, -334]], "slot": 2, "group": "through", "attack": [-390, -293]},
+                {"objective": "gate"}, {"spawn": [[DREAD, -412, -278], [ERAD, -404, -274], [INT, -396, -276], [BLADE, -388, -273]], "slot": 1, "group": "relief"}, {"wait": 6}, {"on": "pour"}, {"on": "gate_dead"}, {"wait": 30}, {"say": "hand"}, {"objective": "hand"}, {"on": "hand"}]},
+            {"id": "pour", "when": {"every": 28}, "on": False, "do": [{"spawn": [[BL, -382, -334], [HORR, -398, -334]], "slot": 2, "group": "pour", "attack": [-390, -288]}]},
             {"id": "hand", "when": {"near": SEAL4, "radius": 11, "by": "vael"}, "on": False, "do": [{"set": "taken"}, {"campaignFlag": "gift4"}, {"off": "gate_dead"}, {"off": "pour"}, {"cue": "hush"}, {"shake": .3, "seconds": 4}, {"say": "taken"}, {"wait": 4}, {"killAll": "units", "slot": 2}, {"killAll": "units", "slot": 4}, {"set": "gate_done"}, {"wait": 5}, {"say": "order_gift"}]},
             {"id": "gate_dead", "when": {"groupDead": "through"}, "on": False, "do": [{"kill": "lord"}, {"off": "pour"}, {"off": "hand"}, {"cue": "shut"}, {"set": "gate_done"}, {"objective": "camp"}, {"say": "after"}, {"ai": True, "slot": 4}, {"give": "Requisition", "amount": 800}, {"give": "Power", "amount": 400}]},
             {"id": "camp_dead", "when": {"hqLost": 4}, "do": [{"off": "hand"}, {"wait": 3}, {"say": "order"}]},
@@ -258,8 +265,8 @@ def mission():
             "taken": {"lines": [[BELLS, "...four. And one.", 4], [OSSIAN, "There. There. That is all it ever was.", 5]]},
             "after": {"lines": [[VAEL, "The gate is shut. The ones who served it are in the east. No prisoners. No speeches.", 6]]}},
         "testPlay": [
-            {"id": "t1", "when": {"said": "fold"}, "do": [{"spawn": [[DREAD, -478, 330], [DREAD, -470, 326], [ERAD, -486, 326], [DREAD, -474, 316], [DREAD, -482, 316]], "slot": 1, "group": "tp", "attack": [-440, 110]}, {"wait": 60}, {"spawn": [[DREAD, -470, -40], [DREAD, -480, -44], [ERAD, -490, -40]], "slot": 1, "group": "tq", "attack": [-496, -80]}, {"wait": 30}, {"march": "ossian", "to": [-478, 210]}, {"wait": 20}, {"spawn": [[CHAPLAIN, -486, -190]], "slot": 1, "group": "ossian"}, {"march": "ossian", "to": SEAL4}]},
-            {"id": "t5", "when": {"every": 25}, "do": [{"spawn": [[DREAD, -470, -170], [DREAD, -486, -168], [ERAD, -478, -164]], "slot": 1, "group": "tr", "attack": SEAL4}], "on": False},
+            {"id": "t1", "when": {"said": "fold"}, "do": [{"spawn": [[DREAD, -478, 330], [DREAD, -470, 326], [ERAD, -486, 326], [DREAD, -474, 316], [DREAD, -482, 316]], "slot": 1, "group": "tp", "attack": [-440, 110]}, {"wait": 60}, {"spawn": [[DREAD, -470, -40], [DREAD, -480, -44], [ERAD, -490, -40]], "slot": 1, "group": "tq", "attack": [-496, -80]}, {"wait": 30}, {"march": "ossian", "to": [-478, 210]}, {"wait": 20}, {"spawn": [[CHAPLAIN, -398, -298]], "slot": 1, "group": "ossian"}, {"march": "ossian", "to": SEAL4}]},
+            {"id": "t5", "when": {"every": 25}, "do": [{"spawn": [[DREAD, -382, -288], [DREAD, -398, -287], [ERAD, -390, -285]], "slot": 1, "group": "tr", "attack": SEAL4}], "on": False},
             {"id": "t6", "when": {"said": "hand"}, "do": [{"on": "t5"}, {"wait": 60}, {"on": "t4"}]},
             {"id": "t4", "when": {"every": 30}, "on": False, "do": [{"spawn": [[DREAD, -150, -390], [DREAD, -140, -396], [ERAD, -146, -380]], "slot": 1, "group": "ts", "attack": CHAOS_HQ}]}],
     }
