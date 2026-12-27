@@ -85,3 +85,20 @@ Rules learned on the way:
 - Underground sets need `look.reflect` low, or black stone mirrors a sky that is not there.
 - Tight close-ups: power armour is 1.7 m wide. `over()` already stands further out than the numbers given to it.
 
+## Sound
+
+Every film has one finished stereo mix and every talk during play one clip; `film/Sound.cs` plays them on the picture's clock, turns the
+game's music, atmosphere and battle down while a film runs, and uses the player's cutscene and dialogue sliders.
+
+1. `story/casting.py` says who speaks how. `tools/voice.py cast` makes a clip per voice and mood (kept in `voices/`), `tools/voice.py lines`
+   speaks the lines that are new or changed (about 5 s of computing per second of speech), `tools/linecheck.py` lists the ones a speech
+   recogniser does not understand. `voices/raw/` holds clips before they were pitched down by hand (vael_order, ossian_calm, ossian_fallen).
+2. `story/score.py` says which passage of the game's music plays where. Effects need no list: `tools/film_sound.py` reads bells, lamps,
+   lances, the lander, the gate and the blows from the film's own tracks.
+3. After changing lines or timing: `for n in 1 2 3 4 5; do tools/build_mission.py missions/ld_m$n.json --out build/missions; done`, then
+   `tools/film_sound.py --wav --films m4/fell2 ...` and `tools/mixcheck.py m4/fell2` (are the words understood in the mix). Installing a
+   mission says so when a film was changed after its mix.
+4. `RUN=<run> SPEED=1 tools/hear.sh out.wav tools/boxtest.sh ... <run> scenes` records what the game plays, silently.
+
+The mixes hold the game's own recordings: for the owner's machines only, like the compiled missions. Python: `~/.cache/clap-venv`, for the
+voices `~/.cache/qwen-tts-venv`. Tested in the game with mission 1 (2026-12-27): films identical to the mixes, talks heard.

@@ -21,6 +21,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path[:0] = [str(ROOT / "story"), str(ROOT / "tools")]
 from casting import spoken  # noqa: E402
 from score import SCORE  # noqa: E402
+from sound_key import sound_key  # noqa: E402
 
 SFX = Path(os.environ.get("DOW4_SFX", ROOT / "../dow4-summoning/assets/sfx"))
 MUSIC = Path(os.environ.get("DOW4_MUSIC", ROOT / "../dow4-summoning/assets/music"))
@@ -514,7 +515,8 @@ if __name__ == "__main__":
         out.mkdir(parents=True, exist_ok=True)
         wav = ROOT / "build/sound/wav"
         wav.mkdir(exist_ok=True)
-        index = {"films": {}, "talks": {}}
+        old = json.loads((out / "index.json").read_text()) if (out / "index.json").exists() else {}
+        index = {"films": {}, "talks": {}, "made": old.get("made", {})}
         for short, d in spec["dialogs"].items():
             film = "film" in d
             pre = "ig_" if film or d.get("cutscene") else "bs_"
@@ -531,6 +533,8 @@ if __name__ == "__main__":
                 continue
             x, notes = mix_film(spec, short, d, wav if a.wav else None) if film else mix_talk(spec, short, d)
             write(x, out / f"{short}.ogg")
+            if film:
+                index["made"][pre + short] = sound_key(json.loads(built.read_text())["films"][pre + short])
             if a.wav:
                 sf.write(wav / f"{short}.wav", x, SR)
             q = loudness(x)

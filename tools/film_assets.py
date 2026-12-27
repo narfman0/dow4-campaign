@@ -9,6 +9,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
 from build_mission import model_file  # noqa: E402
+from sound_key import sound_key  # noqa: E402
 
 *films, dest = map(Path, sys.argv[1:])
 (dest / "assets" / "tex").mkdir(parents=True, exist_ok=True)
@@ -21,6 +22,13 @@ else:
     (dest / "listen").unlink(missing_ok=True)
 for f in films:  # the mixes of tools/film_sound.py, one folder per mission
     src = ROOT / "build" / "sound" / f.resolve().parent.name
+    if (src / "index.json").exists():
+        made = json.loads((src / "index.json").read_text())["made"]
+        for name, film in json.loads(f.read_text())["films"].items():
+            if made.get(name) != sound_key(film):
+                print(f"SOUND IS OUT OF STEP: {name} of {src.name} was changed after its mix; run tools/film_sound.py")
+    else:
+        print(f"no sound for {src.name}: tools/film_sound.py makes it (build/sound)")
     if src.is_dir():
         (dest / "sound" / src.name).mkdir(parents=True, exist_ok=True)
         for p in src.iterdir():
