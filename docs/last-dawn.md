@@ -100,7 +100,8 @@ game's music, atmosphere and battle down while a film runs, and uses the player'
    mission says so when a film was changed after its mix.
 4. `RUN=<run> SPEED=1 tools/hear.sh out.wav tools/boxtest.sh ... <run> scenes` records what the game plays, silently.
 
-The mixes hold the game's own recordings: for the owner's machines only, like the compiled missions. Python: `~/.cache/clap-venv`, for the
+The full mixes hold the game's own recordings: for the owner's machines only, like the compiled missions. `--own` makes the mixes of the
+release in `build/sound-own/`: our voices and generated effects only (`tools/own_sounds.py`), no score, the game's music plays on. Python: `~/.cache/clap-venv`, for the
 voices `~/.cache/qwen-tts-venv`. Tested in the game with mission 1 (2026-12-27): films identical to the mixes, talks heard.
 
 ## Test state (2026-12-27)

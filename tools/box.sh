@@ -10,7 +10,7 @@ take_box() {
 }
 # A mission with a stage.json (faction packs, cues): our campaign plugin, the factions plugin and the packs it names. What
 # another session left in plugins/DoW4Factions is set aside and put back by leave_box.
-FACTIONS=${DOW4_FACTIONS:-$ROOT/../dow4-factions-mission}; [ -d "$FACTIONS" ] || FACTIONS=$ROOT/../dow4-factions
+FACTIONS=${DOW4_FACTIONS:-$ROOT/../dow4-factions}  # the same build tools/release.sh packs
 ASIDE=$(dirname "$(dirname "$B")")/../aside-campaign
 take_stage() {  # <stage.json>
   local P=$B/plugins/DoW4Factions C=$B/config/narfman0.dow4.factions.cfg id repo k

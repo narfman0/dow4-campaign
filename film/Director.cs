@@ -201,6 +201,7 @@ namespace DoW4Film
             if (_root == null) return;
             // build one waiting set per second so that nothing has to load inside a film
             if (_look % 60 == 30 && Waiting.Count > 0) Get(Waiting.Keys.First());
+            if (KingArt.BattleLib.Battle.Instance == null) return; // the mission is being unloaded
             Stand.Tick(); Follow(); Hear();
         }
 

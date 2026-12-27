@@ -1,9 +1,11 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
+using System.Linq;
 using System.Text.Json;
 using KingArt.BattleLib.Factions;
 using KingArt.Data;
+using Assets.Code.Gameplay.Puppet;
 using KingArt.Dow.Pool;
 using UnityEngine;
 
@@ -21,18 +23,19 @@ namespace DoW4Film
     /// The game's own figures for films, where a mission names a model whose file is not installed: a download holds no models. The table
     /// assets/standins.json says who stands in: {"inq/chaplain": {"find": ["spm_chaplainuniq"], "slot": 1, "scale": 1, "dark": .3, "stone": false}};
     /// "find" are beginnings of the game's model ids, first match wins; "slot" the player whose colours it wears; "dark" dims its paint;
-    /// "stone" makes a statue. The model comes from the game's own factory, as its strike force screen does it: preload, take, play a clip.
+    /// "stone" makes a statue. The model comes from the game's own factory, as its strike force screen does it: take one, switch its animator on, play a clip.
+    /// (Its Preload takes a generic struct of structs, which crashes the game when called from here.)
     /// </summary>
     internal sealed class Stand : IBody
     {
         sealed class Kind
         {
-            internal string Id; internal ModelDescriptor What; internal FactionSchemeID Scheme; internal Il2CppSystem.Threading.Tasks.Task Load; internal AnimationClip Idle, Fight; internal bool Asked, Failed, Stone; internal float Scale = 1, Dark = 1; internal ModelData Data; internal readonly List<Stand> Wait = new List<Stand>();
+            internal string Id; internal ModelDescriptor What; internal AnimationClip Idle, Fight; internal bool Asked, Failed; internal bool Told; internal int Bodies; internal string StoneOf, IdlePath; internal int Slot = 1; internal float Scale = 1, Dark = 1; internal ModelData Data; internal readonly List<Stand> Wait = new List<Stand>();
         }
 
         static readonly Dictionary<string, Kind> Kinds = new Dictionary<string, Kind>(StringComparer.Ordinal); static JsonDocument _table;
         static IModelFactory Factory => KingArt.GameCore.ServiceLocator.GetService<IModelFactory>();
-        readonly Kind _k; readonly float _phase; ModelInstance _in; AnimationClip _now; static int _made;
+        readonly Kind _k; readonly float _phase; readonly int _turn = _made % 12; bool _seen; int _tries; ModelInstance _in; AnimationClip _now; static int _made;
         public GameObject Go { get; }
 
         internal static bool Knows(string model)
@@ -49,7 +52,7 @@ namespace DoW4Film
 
         static Kind Find(string model)
         {
-            var e = _table.RootElement.GetProperty(model); var k = new Kind { Scale = Entry.Num(e, "scale", 1), Dark = Entry.Num(e, "dark", 1), Stone = Entry.Num(e, "stone", 0) > 0, Scheme = new FactionSchemeID((int)Entry.Num(e, "slot", 1), false) };
+            var e = _table.RootElement.GetProperty(model); var k = new Kind { Scale = Entry.Num(e, "scale", 1), Dark = Entry.Num(e, "dark", 1), StoneOf = Entry.Str(e, "stone", null), IdlePath = Entry.Str(e, "idle", null), Slot = (int)Entry.Num(e, "slot", 1) };
             foreach (var want in e.GetProperty("find").EnumerateArray())
             {
                 var w = want.GetString();
@@ -59,7 +62,12 @@ namespace DoW4Film
                 if (k.Id != null) { k.What = new ModelDescriptor(v); break; }
             }
 
-            k.Failed = k.Id == null; Entry.Note($"figure {model}: {(k.Failed ? "the game has nobody for it" : "the game's " + k.Id)}"); return k;
+            k.Failed = k.Id == null; if (k.Failed) { var like = e.GetProperty("find")[0].GetString().Split('_').Last(); Entry.Note($"ids like {like}: " + string.Join(" ", Ids().Where(x => x.Contains(like)).Take(20))); } Entry.Note($"figure {model}: {(k.Failed ? "the game has nobody for it" : "the game's " + k.Id)}"); return k;
+        }
+
+        static IEnumerable<string> Ids()
+        {
+            var all = new List<string>(); foreach (var d in AbstractScriptableData<ModelData>.AllEntries()) if (d.Identifier != null) all.Add("M:" + d.Identifier); foreach (var d in AbstractScriptableData<VehicleData>.AllEntries()) if (d.Identifier != null) all.Add("V:" + d.Identifier); return all;
         }
 
         static bool Better(string id, string than) => than == null || id.Length < than.Length || id.Length == than.Length && string.CompareOrdinal(id, than) < 0;
@@ -75,17 +83,46 @@ namespace DoW4Film
                 {
                     if (!k.Asked)
                     {
-                        k.Asked = true; k.Load = Factory.Preload(new InstancePreloadRequest<FactionSchemeID, ModelDescriptor>(k.Scheme, k.What, k.Wait.Count, "film"), VisibilityLOD.Highest);
-                        if (k.Data != null) { var s = k.Data.Animations?.Standing?.Idles; k.Idle = Clip(s?.DefaultIdle) ?? Clip(s?.CombatIdle); k.Fight = Clip(s?.CombatIdle) ?? k.Idle; }
-                        Entry.Note($"figure {k.Id}: {k.Wait.Count} asked for, idle {(k.Idle == null ? "-" : k.Idle.name)}"); return;
+                        // one step a frame, each announced: a mistake here ends the game without a word
+                        k.Asked = true; Entry.Note($"figure {k.Id}: {k.Wait.Count} wanted, looking for its idle clip"); if (k.Data != null) { var s = Idles(k.Data); k.Idle = Clip(s?.DefaultIdle) ?? Clip(s?.CombatIdle); k.Fight = Clip(s?.CombatIdle) ?? k.Idle; }
+                        if (k.Idle == null && k.IdlePath != null) { Entry.Note($"figure {k.Id}: no idle set (animations {(k.Data?.Animations == null ? "-" : "there")}), loading {k.IdlePath}"); k.Idle = k.Fight = ByPath(k.IdlePath); } // heroes keep their clips elsewhere
+                        Entry.Note($"figure {k.Id}: idle {(k.Idle == null ? "-" : k.Idle.name)}"); return;
                     }
 
-                    if (!k.Load.IsCompleted) continue; if (k.Load.IsFaulted) { k.Failed = true; Entry.Note($"figure {k.Id}: {k.Load.Exception?.Message}"); continue; }
                     for (; left > 0 && k.Wait.Count > 0; left--) { var s = k.Wait[k.Wait.Count - 1]; k.Wait.RemoveAt(k.Wait.Count - 1); if (s.Go != null) s.Take(); }
                     if (k.Wait.Count == 0) Entry.Note($"figure {k.Id}: all here ({_made} bodies)");
                 }
                 catch (Exception e) { k.Failed = true; Entry.Note($"figure {k.Id}: {e}"); }
             }
+        }
+
+        /// <summary>A model shows nothing until its detail level is loaded; for units on the map the game sees to that every frame.</summary>
+        void Detail()
+        {
+            if (_seen || _in == null || Time.frameCount % 12 != _turn) return; _tries++; _seen = _in.UpdateLOD(_k.Wait.Count + _k.Bodies > 12 ? VisibilityLOD.High : VisibilityLOD.Highest);
+            if (_seen && !_k.Told || _tries == 40) { _k.Told = true; string what = ""; foreach (var r in Go.GetComponentsInChildren<Renderer>(true)) { var sk = r.TryCast<SkinnedMeshRenderer>(); what += $" [{r.name} on {r.enabled && r.gameObject.activeInHierarchy} layer {r.gameObject.layer} mesh {(sk != null ? sk.sharedMesh == null ? "-" : sk.sharedMesh.name : "?")} {(r.sharedMaterial == null ? "-" : r.sharedMaterial.shader.name)}]"; if (what.Length > 700) break; } Entry.Note($"figure {_k.Id}: detail {(_seen ? "there" : "MISSING")} after {_tries} looks, {_in.LODLevel}:{what}"); }
+            if (_seen) Paint();
+        }
+
+        static readonly Dictionary<IntPtr, Material> Dyed = new Dictionary<IntPtr, Material>();
+
+        Material Darker(Material from)
+        {
+            if (from == null || !from.HasProperty("_ColorTint")) return from; if (Dyed.TryGetValue(from.Pointer, out var m) && m != null) return m;
+            m = new Material(from) { name = "film_dark" }; m.hideFlags = HideFlags.DontUnloadUnusedAsset; m.SetColor("_ColorTint", new Color(.05f, .02f, .02f, 1 - _k.Dark)); Dyed[from.Pointer] = m; Dyed[m.Pointer] = m; return m;
+        }
+
+        /// <summary>Heroes have no plain animation set, only one per combat style.</summary>
+        static IdleSet Idles(ModelData d)
+        {
+            foreach (var type in new[] { KingArt.BattleLib.Data.AnimationSetType.Default, KingArt.BattleLib.Data.AnimationSetType.CombatStyle })
+                try { var a = d.HasAnimationSet(type) ? d.GetAnimationSet(type) : null; if (a?.Standing?.Idles != null) return a.Standing.Idles; } catch (Exception e) { Entry.Note($"animations of {d.Identifier} ({type}): {e.Message.Split('\n')[0]}"); }
+            return d.Animations?.Standing?.Idles;
+        }
+
+        static AnimationClip ByPath(string path)
+        {
+            try { var h = UnityEngine.AddressableAssets.Addressables.LoadAssetAsync<AnimationClip>((Il2CppSystem.Object)path); var c = h.WaitForCompletion(); if (c == null) Entry.Note("no clip at " + path); return c; } catch (Exception e) { Entry.Note($"clip {path}: {e.Message}"); return null; }
         }
 
         static AnimationClip Clip(Assets.Code.Animation.AssetReferenceAnimationClip r)
@@ -95,26 +132,38 @@ namespace DoW4Film
 
         void Take()
         {
-            _in = Factory.GetInstance(_k.What, _k.Scheme, -1); _made++; var t = _in.transform; t.SetParent(Go.transform, false); t.localPosition = Vector3.zero; t.localRotation = Quaternion.identity; t.localScale = Vector3.one * _k.Scale; t.gameObject.SetActive(true);
-            _in.WithAnimator(true, true, false, false, false);
+            bool first = _made++ == 0; if (first) Entry.Note("the first body: asking"); _in = KingArt.Entities.PuppetFactory.Instance.GetPuppet(_k.What, -1, (BattleSlotId)_k.Slot); if (first) Entry.Note("the first body: here"); var t = _in.transform; t.SetParent(Go.transform, false); t.localPosition = Vector3.zero; t.localRotation = Quaternion.identity; t.localScale = Vector3.one * _k.Scale; t.gameObject.SetActive(true);
+            _in.WithAnimator(true, true, false, false, false); if (first) Entry.Note("the first body: animator on");
+            _k.Bodies++;
+        }
+
+        readonly List<(Renderer, Il2CppInterop.Runtime.InteropTypes.Arrays.Il2CppReferenceArray<Material>)> _own = new List<(Renderer, Il2CppInterop.Runtime.InteropTypes.Arrays.Il2CppReferenceArray<Material>)>();
+
+        void Paint()
+        {
+            if (_k.StoneOf == null && _k.Dark >= 1) return;
             foreach (var r in Go.GetComponentsInChildren<Renderer>(true))
             {
-                if (_k.Stone) { var n = r.sharedMaterials.Length; var m = new Material[n]; for (int i = 0; i < n; i++) m[i] = Kit.Stone("stone"); r.sharedMaterials = m; }
-                else if (_k.Dark < 1) { var b = new MaterialPropertyBlock(); b.SetColor("_BaseColor", new Color(_k.Dark, _k.Dark * .8f, _k.Dark * .75f, 1)); r.SetPropertyBlock(b); }
+                _own.Add((r, r.sharedMaterials));
+                if (_k.StoneOf != null) { var n = r.sharedMaterials.Length; var m = new Material[n]; for (int i = 0; i < n; i++) m[i] = Kit.Stone(_k.StoneOf); r.sharedMaterials = m; }
+                else if (_k.Dark < 1) { var n = r.sharedMaterials.Length; var m = new Material[n]; for (int i = 0; i < n; i++) m[i] = Darker(r.sharedMaterials[i]); r.sharedMaterials = m; } // the game rewrites the property block, so the tint has to be in the material
             }
         }
 
         public void Pose(string clip, float t, bool loop = true)
         {
-            if (_in == null) return; var want = clip != null && (clip.StartsWith("melee", StringComparison.Ordinal) || clip.StartsWith("die", StringComparison.Ordinal)) ? _k.Fight : _k.Idle;
+            if (_in == null) return; Detail(); var want = clip != null && (clip.StartsWith("melee", StringComparison.Ordinal) || clip.StartsWith("die", StringComparison.Ordinal)) ? _k.Fight : _k.Idle;
             if (want == null || want == _now) return; _now = want; _in.Animator?.PlayLooping(want, _phase % Mathf.Max(.1f, want.length), -1, .9f, -1);
         }
 
         public void Drop()
         {
-            if (_in == null) return; try { Factory?.ReturnInstance(_in); } catch (Exception e) { Entry.Note("figure back: " + e.Message); } _in = null;
+            if (_in == null) return;
+            // the game hands this body to a unit later: it must not still be a statue
+            foreach (var (r, m) in _own) if (r != null) r.sharedMaterials = m; _own.Clear(); _in.transform.localScale = Vector3.one;
+            try { Factory?.ReturnInstance(_in); } catch (Exception e) { Entry.Note("figure back: " + e.Message); } _in = null;
         }
 
-        internal static void Clear() { Kinds.Clear(); _made = 0; _table?.Dispose(); _table = null; }
+        internal static void Clear() { foreach (var m in Dyed.Values.Distinct()) if (m != null) UnityEngine.Object.Destroy(m); Dyed.Clear(); Kinds.Clear(); _made = 0; _table?.Dispose(); _table = null; }
     }
 }

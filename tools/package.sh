@@ -7,7 +7,7 @@ set -euo pipefail
 ROOT=$(cd "$(dirname "$0")/.." && pwd); MODS=${DOW4_MODS:-$ROOT/../dow4-mods-campaign}
 T=$(mktemp -d); trap 'rm -rf "$T"' EXIT; P=$T/BepInEx/plugins; mkdir -p "$P/DoW4CustomMaps/maps" "$P/DoW4Campaign/campaigns"
 CS=("${@:-}"); [ -n "${CS[0]}" ] || CS=("$ROOT"/campaigns/*.json); NAME=campaigns; [ $# -ne 1 ] || NAME=$(basename "$1" .json)
-FACTIONS=${DOW4_FACTIONS:-$ROOT/../dow4-factions-mission}
+FACTIONS=${DOW4_FACTIONS:-$ROOT/../dow4-factions}
 for c in "${CS[@]}"; do
   cp "$c" "$P/DoW4Campaign/campaigns/"
   for id in $(python3 -c "import json,sys;print(*[m['scenario'] for m in json.load(open(sys.argv[1]))['missions']])" "$c"); do
