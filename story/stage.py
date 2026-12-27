@@ -109,6 +109,8 @@ def spot(id, at, aim, power=0, color=GOLD, angle=30, range=140, **more):
 
 
 def shape(kind, at=(0, 0, 0), yaw=0, **more):
+    if kind == "candles":
+        more = {"glass": 9, "color": [1, .55, .18], **more}
     return {"shape": kind, "at": list(at), "yaw": yaw, **more}
 
 
@@ -196,12 +198,13 @@ def strike(id, at, size=9, color=(1.0, .62, .34), lamp_range=260):
 
 
 def fall(f, s, id, t, power=3000000, shake=1.0):
+    power *= .08
     f.key(f"{s}.{id}.age", (0, -1), (max(.01, t - .01), -1), (t, 0), (t + 14, 14), lin=True)
     f.key(f"{s}.{id}_l.power", (0, 0), (max(.01, t - .02), 0), (t + .06, power), (t + 1.2, power * .7), (t + 2.2, power * .12), (t + 9, power * .03), (t + 14, 0))
     f.hit(t + .1, shake, .9)
 
 
-def skyline(glass=3.0):
+def skyline(glass=5.0):
     """three quarters of a hive city around an open middle, to look down on from the south; "north" is the one that burns"""
     lit = [1, .72, .4]
     return [shape("hive", id="north", radius=170, inner=30, arc=136, count=64, height=84, seed=3, glass=glass, color=lit, stone="basalt"),

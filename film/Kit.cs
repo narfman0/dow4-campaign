@@ -209,6 +209,20 @@ namespace DoW4Film
         }
 
         /// <summary>"csm/cultist" = packs' out/models/cultist, copied to assets/models/csm by the packaging script.</summary>
+        /// <summary>The picture with its bare metal painted: grey takes the colour, gold, parchment and cloth keep theirs.</summary>
+        static Texture2D Dyed(Texture src, Color c)
+        {
+            int w = Math.Min(1024, src.width), h = Math.Min(1024, src.height); var rt = RenderTexture.GetTemporary(w, h, 0, RenderTextureFormat.ARGB32, RenderTextureReadWrite.sRGB); var old = RenderTexture.active; Graphics.Blit(src, rt); RenderTexture.active = rt;
+            var t = new Texture2D(w, h, TextureFormat.RGBA32, true, false) { name = src.name + "_dyed", wrapMode = src.wrapMode, hideFlags = HideFlags.DontUnloadUnusedAsset }; t.ReadPixels(new Rect(0, 0, w, h), 0, 0, false); RenderTexture.active = old; RenderTexture.ReleaseTemporary(rt);
+            Color32[] px = t.GetPixels32(0); for (int i = 0; i < px.Length; i++)
+            {
+                float r = px[i].r / 255f, g = px[i].g / 255f, b = px[i].b / 255f, hi = Mathf.Max(r, Mathf.Max(g, b)), lo = Mathf.Min(r, Mathf.Min(g, b)), sat = hi < .02f ? 0 : (hi - lo) / hi, k = c.a > 1 ? 1 : c.a * Mathf.Clamp01(1.35f - sat * 2.6f), v = c.a > 1 ? Mathf.Min(.42f, (r + g + b) / 3f) * 1.5f : (r + g + b) / 3f * 2.1f; // alpha 2 = all of it, badges too
+                px[i] = new Color32((byte)(255 * Mathf.Clamp01(Mathf.Lerp(r, v * Mathf.Sqrt(c.r), k))), (byte)(255 * Mathf.Clamp01(Mathf.Lerp(g, v * Mathf.Sqrt(c.g), k))), (byte)(255 * Mathf.Clamp01(Mathf.Lerp(b, v * Mathf.Sqrt(c.b), k))), px[i].a);
+            }
+
+            t.SetPixels32(px, 0); t.Apply(true, false); Made.Add(t); return t;
+        }
+
         internal static TyrModel Model(string id, Color? tint = null)
         {
             var key = tint.HasValue ? id + tint : id;
@@ -219,7 +233,7 @@ namespace DoW4Film
             m.UseUnitShader(tmp);
             UnityEngine.Object.Destroy(tmp);
             if (tint.HasValue)
-                foreach (var x in m.Materials) if (x != null && x.HasProperty("_ColorTint")) x.SetColor("_ColorTint", tint.Value);
+                foreach (var x in m.Materials) if (x != null && x.HasProperty("_BaseColorMap")) { var t = x.GetTexture("_BaseColorMap"); if (t != null) x.SetTexture("_BaseColorMap", Dyed(t, tint.Value)); }
             return Models[key] = m;
         }
 

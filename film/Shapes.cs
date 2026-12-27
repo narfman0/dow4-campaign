@@ -22,6 +22,7 @@ namespace DoW4Film
                 case "arch": Arch(at, stone, num("width", 8), num("height", 12), num("depth", 1.6f)); break;
                 case "dais": Dais(at, stone, num("radius", 12), (int)num("steps", 3), num("rise", .3f)); break;
                 case "hive": Hive(at, stone, num("radius", 60), num("inner", 0), num("arc", 360), (int)num("count", 40), num("height", 60), num("ruin", 0), (int)num("seed", 1)); break;
+                case "rotunda": Rotunda(at, stone, num("radius", 18), num("height", 20), (int)num("ribs", 12), num("eye", 3), num("door", 1)); break;
                 case "obelisk": Obelisk(at, stone, num("height", 11)); break;
                 case "brazier": Brazier(at, stone); break;
                 case "bell": Bell(at, num("size", 2.4f)); break;
@@ -230,6 +231,37 @@ namespace DoW4Film
             Put(at, "tower", m, stone); Put(at, "trim", r, stone);
         }
 
+        /// <summary>A round hall under a ribbed dome with an open eye; niches between the pilasters, a doorway at the back (-z) if "door".</summary>
+        static void Rotunda(Transform at, string stone, float R, float H, int ribs, float eye, float door)
+        {
+            var w = new MB { Uvs = .16f }; var t = new MB { Uvs = .25f }; var f = new MB { Uvs = .18f }; int n = ribs * 4; float sp = H * .5f; Vector3 V(float r, float i, float y) => Kit.Ring(r, i * 360f / n, y);
+            for (int i = 0; i < n; i++)
+            {
+                int k = i % 4; bool niche = k == 1 || k == 2; float r = niche ? R + 1.5f : R; bool gap = door > 0 && Mathf.Abs(i + .5f - n / 2f) < 2f;
+                f.Quad(V(0, i, 0), V(R + 2.5f, i, 0), V(R + 2.5f, i + 1, 0), V(0, i + 1, 0)); if (gap) { w.Quad2(V(R, i, sp * .62f), V(R, i + 1, sp * .62f), V(R, i + 1, sp), V(R, i, sp)); w.Quad2(V(R + 9, i, -1), V(R + 9, i + 1, -1), V(R + 9, i + 1, sp), V(R + 9, i, sp)); continue; }
+                float top = niche ? sp * .74f : sp; w.Quad2(V(r, i, -1), V(r, i + 1, -1), V(r, i + 1, top), V(r, i, top));
+                if (niche) { w.Quad2(V(R, i, top), V(R, i + 1, top), V(R, i + 1, sp), V(R, i, sp)); w.Quad2(V(R, i, top), V(R, i + 1, top), V(r, i + 1, top), V(r, i, top)); if (k == 1) w.Quad2(V(R, i, -1), V(r, i, -1), V(r, i, top), V(R, i, top)); else w.Quad2(V(R, i + 1, -1), V(r, i + 1, -1), V(r, i + 1, top), V(R, i + 1, top)); }
+            }
+
+            // the dome in eight rows, every other field sunk in
+            const int rows = 8; float Rr(int q) { float a = q / (float)rows * Mathf.PI / 2; return Mathf.Max(eye, R * Mathf.Cos(a)); } float Ry(int q) => sp + (H - sp) * Mathf.Sin(Mathf.Min(1, q / (float)rows) * Mathf.PI / 2);
+            for (int q = 0; q < rows; q++) for (int i = 0; i < n; i++)
+            {
+                float a = Rr(q), b = Rr(q + 1); if (a <= eye + .01f) continue; w.Quad2(V(a, i, Ry(q)), V(a, i + 1, Ry(q)), V(b, i + 1, Ry(q + 1)), V(b, i, Ry(q + 1)));
+                if (q % 2 == 1) t.Beam(V(a - .1f, i, Ry(q)), V(a - .1f, i + 1, Ry(q)), .5f);
+            }
+
+            for (int s = 0; s < ribs; s++)
+            {
+                float deg = s * 360f / ribs - 360f / ribs * .125f * 0 - .5f * 360f / n; if (door > 0 && Mathf.Abs(Mathf.DeltaAngle(deg, 180)) < 1.6f * 360f / n) { }
+                t.M = Matrix4x4.TRS(Kit.Ring(R - .5f, deg), Quaternion.Euler(0, deg, 0), Vector3.one); t.Box(new Vector3(-.75f, -1, -.6f), new Vector3(.75f, sp - .6f, .6f)); t.Box(new Vector3(-1.05f, -1, -.9f), new Vector3(1.05f, 1.1f, .6f)); t.Box(new Vector3(-1.1f, sp - 1.5f, -1f), new Vector3(1.1f, sp - .5f, .6f)); t.M = Matrix4x4.identity;
+                for (int q = 0; q < rows; q++) { float a = Rr(q), b = Rr(q + 1); if (a <= eye + .01f) break; t.Beam(Kit.Ring(a - .3f, deg, Ry(q)), Kit.Ring(b - .3f, deg, Ry(q + 1) + .1f), 1f); }
+            }
+
+            for (int i = 0; i < n; i++) { t.Beam(V(R - .5f, i, sp - .2f), V(R - .5f, i + 1, sp - .2f), 1.1f); t.Beam(V(R - .9f, i, sp + .5f), V(R - .9f, i + 1, sp + .5f), .5f); t.Beam(V(eye, i, H - .1f), V(eye, i + 1, H - .1f), 1.1f); }
+            Put(at, "rotunda", w, stone); Put(at, "rotundatrim", t, stone); Put(at, "rotundafloor", f, stone);
+        }
+
         /// <summary>A quarter of a hive city: stepped towers with buttresses and spires, bridges between them, lit windows ("glass").
         /// They stand in a ring sector (inner..radius, arc degrees around +z), the highest at its far edge.</summary>
         static void Hive(Transform at, string stone, float radius, float inner, float arc, int count, float height, float ruin, int seed)
@@ -335,7 +367,7 @@ namespace DoW4Film
         static void Seal(Transform at, string stone, float r)
         {
             var m = new MB { Uvs = .2f }; var a = MB.Poly(48, r, -4); var b = MB.Poly(48, r, .35f); var c = MB.Poly(48, r - .5f, .5f); m.Loft(a, b); m.Loft(b, c); m.Cap(c); Put(at, "slab", m, "obsidian");
-            m = new MB { Uvs = .3f }; int n = 24; for (int i = 0; i < n; i++) { if (Rnd(i + 500) < .2f) continue; float h = .9f + 1.2f * Rnd(i + 510); m.M = Matrix4x4.TRS(Kit.Ring(r + 1.1f, i * 360f / n), Quaternion.Euler(Rnd(i + 520) * 8 - 4, i * 360f / n, Rnd(i + 530) * 8 - 4), Vector3.one); m.Box(new Vector3(-r * .11f, -3, -.7f), new Vector3(r * .11f, h, .7f)); }
+            m = new MB { Uvs = .3f }; int n = 24; for (int i = 0; i < n; i++) { if (Rnd(i + 500) < .2f) continue; float h = .55f + .55f * Rnd(i + 510); m.M = Matrix4x4.TRS(Kit.Ring(r + 1.1f, i * 360f / n), Quaternion.Euler(Rnd(i + 520) * 8 - 4, i * 360f / n, Rnd(i + 530) * 8 - 4), Vector3.one); m.Box(new Vector3(-r * .11f, -3, -.7f), new Vector3(r * .11f, h, .7f)); }
             m.M = Matrix4x4.identity; Put(at, "kerb", m, stone); var g = new MB(); float R = r - .8f; g.Quad(new Vector3(-R, .56f, -R), new Vector3(-R, .56f, R), new Vector3(R, .56f, R), new Vector3(R, .56f, -R), new[] { new Vector2(0, 0), new Vector2(0, 1), new Vector2(1, 1), new Vector2(1, 0) }); Kit.Obj("glass", g.Build("sealrunes"), Kit.Glow("runecircle_rgb", Color.white, 0, .02f), at, false).name = "film_glass";
         }
 
@@ -375,8 +407,9 @@ namespace DoW4Film
 
         static void Candles(Transform at, int count, float radius, int seed)
         {
-            var m = new MB(); for (int i = 0; i < count; i++) { int k = seed * 100 + i * 5; float h = .15f + .5f * Rnd(k + 2), r = .05f + .04f * Rnd(k + 3); m.M = Matrix4x4.Translate(Kit.Ring(radius * Mathf.Sqrt(Rnd(k)), Rnd(k + 1) * 360)); m.Lathe(7, r * 1.5f, 0, r, .05f, r, h, r * .5f, h + .02f); }
+            var g = new MB(); var all = new[] { new Vector2(0, 0), new Vector2(1, 0), new Vector2(1, 1), new Vector2(0, 1) }; var m = new MB(); for (int i = 0; i < count; i++) { int k = seed * 100 + i * 5; float h = .15f + .5f * Rnd(k + 2), r = .05f + .04f * Rnd(k + 3); m.M = Matrix4x4.Translate(Kit.Ring(radius * Mathf.Sqrt(Rnd(k)), Rnd(k + 1) * 360)); m.Lathe(7, r * 1.5f, 0, r, .05f, r, h, r * .5f, h + .02f); g.M = m.M; float f = .07f + .03f * Rnd(k + 4); g.Quad2(new Vector3(-f, h - .03f, 0), new Vector3(f, h - .03f, 0), new Vector3(f, h + f * 3.4f, 0), new Vector3(-f, h + f * 3.4f, 0), all); g.Quad2(new Vector3(0, h - .03f, -f), new Vector3(0, h - .03f, f), new Vector3(0, h + f * 3.4f, f), new Vector3(0, h + f * 3.4f, -f), all); }
             m.M = Matrix4x4.identity; Kit.Obj("candles", m.Build("candles"), Kit.Lit(new Color(.85f, .76f, .58f), .55f, 0), at);
+            Kit.Obj("glass", g.Build("flames"), Kit.Glow("glow", Color.white, 0, .02f), at, false).name = "film_glass";
         }
 
         /// <summary>The rim of an excavation: terraces that climb outwards, with gaps to look and walk through.</summary>

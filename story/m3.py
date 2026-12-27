@@ -9,7 +9,7 @@ OC, VC = [0, .1, 3.2], [1.9, .1, 1.0]   # by the last candle
 
 def procession(rows=9, **more):
     """people with candles, walking towards the camera's end of the road; their lights walk with them"""
-    return [figure("pilgrims", "csm/cultist", (0, 0, 30), 180, "idle_1", count=rows * 4, cols=4, gap=2.1, loose=.9, tint=[.30, .24, .18, .85], sway=.05, **more)]
+    return [figure("pilgrims", "csm/cultist", (0, 0, 30), 180, "idle_1", count=rows * 4, cols=4, gap=2.1, loose=.9, tint=[.30, .24, .18, 2], sway=.05, **more)]
 
 
 ROAD = [

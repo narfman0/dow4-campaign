@@ -43,6 +43,16 @@ namespace DoW4Film
                 case "shot": ScreenCapture.CaptureScreenshot(Path.Combine(Dir, "shots", w[1] + ".png")); Note("shot " + w[1]); _wait = 4; break;
                 case "cue": Director.Cue(w[1], false); break;
                 case "ground": Note($"ground {w[1]} {w[2]}: {Kit.GroundAt(F(1), F(2), -999):0.00}"); break;
+                case "set": Director.Override[w[1]] = w.Skip(2).Select(x => float.Parse(x, CultureInfo.InvariantCulture)).ToArray(); break;
+                case "unset": if (w.Length > 1) Director.Override.Remove(w[1]); else Director.Override.Clear(); break;
+                case "hud": foreach (var c in Kit.All<Canvas>()) if (c.isRootCanvas) c.enabled = w[1] == "on"; foreach (var d in Kit.All<UnityEngine.UIElements.UIDocument>()) if (d.rootVisualElement != null) d.rootVisualElement.visible = w[1] == "on"; break;
+                case "lights":
+                    foreach (var l in Kit.All<Light>()) if (l.isActiveAndEnabled && l.name.StartsWith("film_", StringComparison.Ordinal)) { var h = l.GetComponent<UnityEngine.Rendering.HighDefinition.HDAdditionalLightData>(); Note($"light {l.name} {l.type} {l.intensity:0} {l.lightUnit} range {l.range:0} at {l.transform.position} layers {l.renderingLayerMask} {(h == null ? "no HD data" : $"hd {h.lightDimmer:0.00} fade {h.fadeDistance:0} vol {h.volumetricDimmer:0.0}")} shadows {l.shadows} cull {l.cullingMask}"); }
+                    break;
+                case "shader": { var m = Kit.Model(w[1]).Materials[0]; var s = m.shader; for (int i = 0; i < s.GetPropertyCount(); i++) { var t = s.GetPropertyType(i); var n = s.GetPropertyName(i); if (t == UnityEngine.Rendering.ShaderPropertyType.Texture) { var x = m.GetTexture(n); if (x != null) Note($"tex {n} = {x.name} {x.width}"); } else if (t == UnityEngine.Rendering.ShaderPropertyType.Color) Note($"color {n} = {m.GetColor(n)}"); else Note($"num {n} = {m.GetFloat(n)}"); } } break;
+                case "near": // near x y radius: what the map has there
+                    foreach (var r in Kit.All<Renderer>().Where(r => r.enabled && !r.transform.root.name.StartsWith("film_", StringComparison.Ordinal) && Mathf.Abs(r.bounds.center.x - F(1)) < F(3) + r.bounds.extents.x && Mathf.Abs(r.bounds.center.z - F(2)) < F(3) + r.bounds.extents.z && r.bounds.max.y > .5f).OrderByDescending(r => r.bounds.size.magnitude).Take(40)) Note($"near {r.GetIl2CppType().Name} {r.name} < {r.transform.parent?.name} size {r.bounds.size} at {r.bounds.center} off {r.forceRenderingOff}");
+                    break;
                 case "mark": Note("mark"); break;
                 default: Note("? " + w[0]); break;
             }

@@ -104,14 +104,14 @@ namespace DoW4Film
     internal static class Director
     {
         internal const int Layer = 29;
-        internal static Transform Eye; static Camera _cam;
+        internal static Transform Eye; internal static Transform Root => _root; static Camera _cam;
         static Transform _root; static Grade _base, _film; static IntPtr _battle;
         static readonly Dictionary<string, Set> Sets = new Dictionary<string, Set>(StringComparer.Ordinal); static readonly Dictionary<int, FilmData> Films = new Dictionary<int, FilmData>();
         static readonly Dictionary<string, JsonElement> Cues = new Dictionary<string, JsonElement>(StringComparer.Ordinal), Waiting = new Dictionary<string, JsonElement>(StringComparer.Ordinal);
         static readonly Dictionary<string, (float[] from, float[] to, float t0, float len)> Held = new Dictionary<string, (float[], float[], float, float)>(StringComparer.Ordinal);
         static readonly HashSet<string> Standing = new HashSet<string>(StringComparer.Ordinal);
         static FilmData _now; static float _t, _clock, _out; static int _done; static string _preset, _mission; static int _look;
-        internal static float Freeze = -1; internal static bool Free; internal static Vector3 FreePos, FreeRot; internal static float FreeFov = 45;
+        const float Calibration = 2.2f; internal static float Freeze = -1; internal static readonly Dictionary<string, float[]> Override = new Dictionary<string, float[]>(StringComparer.Ordinal); internal static bool Free; internal static Vector3 FreePos, FreeRot; internal static float FreeFov = 45;
         static Vector3 _savePos; static Quaternion _saveRot; static float _saveFov, _saveNear; static bool _moved;
         static Light _sun; static HDAdditionalLightData _sunH; static (float power, float temp, Color color, Quaternion rot, float vol) _sunWas; static bool _sunHeld;
 
@@ -250,10 +250,11 @@ namespace DoW4Film
             _base.V.weight = 1f; _base.Apply(Looks()); float shock = 0;
             if (f != null)
             {
-                foreach (var kv in f.Tracks) _values[kv.Key] = kv.Value.At(t);
+                foreach (var kv in f.Tracks) _values[kv.Key] = kv.Value.At(t); foreach (var kv in Override) _values[kv.Key] = kv.Value;
                 foreach (var h in f.Hits) shock += h.power * Kit.Hit(h.t, h.decay, t);
                 var look = Looks(); void Def(string k, params float[] v) { if (!look.ContainsKey(k)) look[k] = v; }
-                Def("ev", 9f); Def("bloom", .25f); Def("vig", .3f); Def("grain", .12f); Def("con", 12f); Def("sat", 4f); Def("chroma", .05f); Def("lens", -.08f); Def("fogtop", _root.position.y + 60f); Def("fogbase", Ground());
+                Def("ev", 9f); Def("bloom", .25f); Def("vig", .3f); Def("grain", .12f); Def("con", 16f); Def("sat", 8f); Def("chroma", .05f); Def("lens", -.08f); Def("fogtop", _root.position.y + 60f); Def("fogbase", Ground());
+                if (look.TryGetValue("ambient", out var amb)) look["ambient"] = new[] { amb[0] * .6f }; look["ev"] = new[] { look["ev"][0] - (_values.TryGetValue("cal", out var cal) ? cal[0] : Calibration) }; // the numbers in the story are made with tools/filmdraft.sh, which shows them brighter than the game does
                 if (shock > .001f) { look["ev"] = new[] { look["ev"][0] - .3f * shock }; look["chroma"] = new[] { Mathf.Min(1, look["chroma"][0] + .5f * shock) }; look["lens"] = new[] { look["lens"][0] - .14f * Mathf.Min(1.5f, shock) }; }
                 float black = _values.TryGetValue("black", out var bl) ? bl[0] : 0f, white = _values.TryGetValue("white", out var wh) ? wh[0] : 0f; if (black > 0 || white > 0) look["post"] = new[] { Mathf.Log(Mathf.Max(1 - black, .0004f), 2f) + white };
                 string p = null; foreach (var x in f.Presets) if (x.t <= t) p = x.light; if (p != null) Preset(p);

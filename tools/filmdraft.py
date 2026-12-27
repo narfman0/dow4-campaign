@@ -181,7 +181,7 @@ def dyed(m, tint):
     out = []
     for x in m.mats:
         x = x.copy(); n = x.node_tree; b = n.nodes["Principled BSDF"].inputs["Base Color"]; src = b.links[0].from_socket
-        k = n.nodes.new("ShaderNodeMixRGB"); k.blend_type = "MULTIPLY"; k.inputs[0].default_value = tint[3]; k.inputs[2].default_value = (*[min(1, c * 2.2) for c in tint[:3]], 1)
+        k = n.nodes.new("ShaderNodeMixRGB"); k.blend_type = "MULTIPLY"; k.inputs[0].default_value = min(1, tint[3]); k.inputs[2].default_value = (*[min(1, c * 2.2) for c in tint[:3]], 1)
         n.links.new(src, k.inputs[1]); n.links.new(k.outputs[0], b); out.append(x)
     return out
 

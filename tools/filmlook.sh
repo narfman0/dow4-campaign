@@ -16,7 +16,7 @@ else
   R=$(python3 "$ROOT/tools/build_mission.py" "$SPEC" --test live) || exit 1; D=${R##*-> }; ID=$(basename "$D")
   python3 "$ROOT/tools/film_assets.py" "$D/film.json" "$F" > /dev/null; cmp -s "$D/film.json" "$B/plugins/DoW4CustomMaps/maps/$ID/film.json" || { cp "$D/film.json" "$B/plugins/DoW4CustomMaps/maps/$ID/film.tmp"; mv "$B/plugins/DoW4CustomMaps/maps/$ID/film."{tmp,json}; sleep 2; }
   sleep 1; rm -f "$F"/shots/*
-  (for t in "$@"; do printf 'film ig_%s %s\nwait %s\nshot %s-%s\n' "$FILM" "$t" "${WAIT:-40}" "$FILM" "$t"; done; echo mark) | send 400
+  (echo 'hud off'; [ -z "${SET:-}" ] || tr ';' '\n' <<< "$SET" | sed 's/^/set /'; for t in "$@"; do printf 'film ig_%s %s\nwait %s\nshot %s-%s\n' "$FILM" "$t" "${WAIT:-40}" "$FILM" "$t"; done; echo unset; echo mark) | send 400
 fi
 sleep 1; L=(); for f in "$F"/shots/*.png; do [ -e "$f" ] || continue; magick "$f" -quality 92 "$OUT/$(basename "${f%.png}").jpg" && rm -f "$f"; done
 [ "${FILM:-}" = "" ] || { cd "$OUT"; for t in "$@"; do L+=(-label "$t" "$FILM-$t.jpg"); done; magick montage "${L[@]}" -tile "${COLS}x" -geometry 800x450+3+3 -background '#222' -fill white "$FILM.jpg"; echo "$OUT/$FILM.jpg"; }

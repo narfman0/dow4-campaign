@@ -9,12 +9,21 @@ VAELP, MARP = (VP, facing(VP, MP)), (MP, facing(MP, VP))
 GUARDS = [.34, .30, .20, .8]
 
 
+BLAZE = ((10, 84, 0), (-58, 66, 0), (66, 58, 0), (-20, 120, 8), (44, 112, 6))   # what a lance leaves
+
+
+def blaze(f, *starts):
+    """the struck quarter burns from then on"""
+    for i, t in enumerate(starts):
+        f.key(f"vista.blaze{i}.power", (0, 0), (max(.01, t), 0), (t + 3, 1)); f.key(f"vista.blaze{i}_l.power", (0, 0), (max(.01, t), 0), (t + 3, 260000))
+
+
 def crowd(id, at, yaw, count, cols, **more):
-    return figure(id, "csm/cultist", at, yaw, "idle_1", count=count, cols=cols, gap=1.7, loose=1.1, tint=[.30, .24, .18, .85], sway=.04, **more)
+    return figure(id, "csm/cultist", at, yaw, "idle_1", count=count, cols=cols, gap=1.7, loose=1.1, tint=[.30, .24, .18, 2], sway=.04, **more)
 
 
 SETS = {
-    "ruin": {"at": [-430, -84], "yaw": 0, "items": cathedral(ruin=.8, burnt=True) + [
+    "ruin": {"at": [-427, -54], "yaw": 0, "plot": [-20, 16, -22, 60], "items": cathedral(ruin=.8, burnt=True) + [
         figure("vael", "inq/justicar", VR, VAELR[1], "idle_justicar_2", tint=RED), figure("marek", "inq/inquisitor", MR, MARR[1], "idle_1", tint=GUARDS),
         crowd("sleepers", (-4.8, 0, 30), 0, 18, 3), crowd("sleepers2", (5, 0, 22), 0, 14, 3),
         *fire("f1", (7.8, 0, 26), 3.4, 5, 0, 0), *fire("f2", (-7.6, 0, 14), 2.8, 4, 0, 0), *fire("f3", (3.4, 0, 47), 2.4, 3.6, 0, 0),
@@ -25,13 +34,14 @@ SETS = {
         *[{**x, "at": [x["at"][0], x["at"][1] + 230, x["at"][2] + 120], "id": f"ship{i}"} for i, x in enumerate(fleet(4, 260))],
         *[y for i, (x, z, w) in enumerate(((6, 96, 13), (-64, 62, 11), (70, 44, 12), (-30, 10, 15), (34, -14, 14), (0, 40, 26))) for y in strike(f"s{i}", [x, 0, z], w)],
         *[fx(f"burn{i}", "fire", (x, 0, z), size=[9, 13, 9], power=0) for i, (x, z) in enumerate(((22, 70), (-44, 40), (52, 20), (-10, -20)))], *[lamp(f"burn{i}_l", [x, 10, z], 0, FIRE, range=70, flicker=1) for i, (x, z) in enumerate(((22, 70), (-44, 40), (52, 20), (-10, -20)))],
+        *[y for i, (x, z, h) in enumerate(BLAZE) for y in (fx(f"blaze{i}", "fire", (x, h, z), size=[30, 44, 30], power=0, seed=80 + i), lamp(f"blaze{i}_l", [x, h + 26, z - 14], 0, [1, .36, .1], range=170, flicker=1, seed=90 + i))],
         fx("reek", "smoke", [0, 0, 30], size=[150, 70, 130], count=130, grain=26, color=[.45, .16, .08], power=0), fx("ash", "ash", [0, 10, -30], size=[120, 70, 120], count=900, grain=.14, color=[1, .5, .22], power=0, speed=3), fx("bolts", "bolts", [0, 0, 40], size=[150, 90, 120], count=6, color=[1, .2, .14], power=0, grain=.8),
         spot("sky", [-120, 170, -60], [0, 0, 30], 0, ICE, angle=60, range=420, shadow=2048, vol=1.4, radius=.2), fog("pall", [0, 12, 30], [320, 34, 320], 80, (1, .8, .7))]},
     # the landing field: one ramp, one lamp, more people than room
     "pad": {"at": PAD, "yaw": 20, "items": [
         shape("ship", (0, 9.5, 14), yaw=180, id="lander", length=46, glass=3, color=[1, .8, .5]), shape("gantry", (-13, 0, 6), yaw=90, id="g1", width=14, height=17, depth=5), shape("gantry", (13, 0, 8), yaw=90, id="g2", width=14, height=15, depth=5),
         shape("dais", (0, 0, 4), id="ramp", radius=6.5, steps=5, rise=.38, stone="iron"), shape("barricade", (-9, 0, -14), yaw=195, id="b1", width=10, seed=71), shape("barricade", (9, 0, -14), yaw=165, id="b2", width=10, seed=72),
-        crowd("people", (0, 0, -9.5), 0, 48, 8), crowd("last", (-6.4, 0, 1), 60, 9, 3), figure("vael", "inq/justicar", VP, VAELP[1], "idle_justicar_1", tint=RED), figure("lordvael", "csm/lord", VP, 180, "idle_2"), figure("marek", "inq/inquisitor", MP, MARP[1], "idle_2", tint=GUARDS),
+        crowd("people", (0, 0, -9.5), 0, 48, 8), crowd("last", (-6.4, 0, 1), 60, 9, 3), figure("vael", "inq/justicar", VP, VAELP[1], "idle_justicar_1", tint=RED), figure("lordvael", "csm/lord", VP, 180, "idle_1"), figure("marek", "inq/inquisitor", MP, MARP[1], "idle_2", tint=GUARDS),
         figure("guard", "inq/storm_trooper", (0, 0, -15.5), 180, "idle_1", count=10, cols=10, gap=2.2, loose=.5, tint=GUARDS), figure("brothers", "inq/grey_knight", (-7, 0, -8), 150, "idle_3", count=4, cols=2, gap=2.4, loose=.5, tint=RED), figure("letters", "dae/bloodletter", (0, 0, -34), 0, "fb_idle_stand_01", count=22, cols=11, gap=3, loose=1.6),
         spot("door", [0, 7.5, 11], [0, .5, -5], 0, [1, .84, .58], angle=50, range=60, shadow=2048, vol=5, radius=.1), *[spot(f"flood{s}", [s * 13, 15, 3], [s * 2, 0, -9], 0, PALE, angle=34, range=50, shadow=1024, vol=3) for s in (-1, 1)],
         spot("key", [-.4, 3.6, -10.6], [0, 1.7, -6.6], 0, [1, .7, .42], angle=60, range=20, shadow=1024, vol=.2), spot("cityglow", [6, 20, -80], [0, 1, 0], 0, [1, .36, .12], angle=44, range=190, shadow=2048, vol=2.5, radius=.5),
@@ -62,14 +72,14 @@ def back():
     f.face(c - 1, VAELR, dist=(2.6, 2.2), side=(-.8, -.6), **{"in": "ruin"})
     f.shot(d, [[6.8, 1.2, 30.4], [5.4, 1.3, 31]], [[.6, 1.7, 37.4], [.5, 1.7, 37.4]], [36, 32], focus=-1, **{"in": "ruin"})
     f.shot(e + 3, [[40, 52, -78], [16, 58, -70]], [[0, 16, 40], [0, 14, 40]], [40, 38], ease=.7)
-    f.shot(g, [[-7.0, 1.2, 25.4], [-6.6, 1.3, 27.4]], [[-4.0, 1.0, 29.6], [1, 1.6, 36.4]], [36, 32], focus=[3.6, 11], **{"in": "ruin"})
+    f.shot(g, [[-6.8, 2.1, 27.2], [-6.4, 2.2, 28.6]], [[0, 1.4, 36], [1, 1.6, 36.6]], [38, 33], focus=9, **{"in": "ruin"})
     f.face(h - 2, MARR, dist=(2.4, 2.1), side=(.7, .5), look=1.5, up=1.5, **{"in": "ruin"})
     f.over(h + 2, MARR, VAELR, back=1.4, side=-.8, up=1.8, **{"in": "ruin"})
     f.face(i, MARR, dist=(2.1, 1.7), side=(-.5, -.3), look=1.55, up=1.5, fov=(28, 25), **{"in": "ruin"})
     f.shot(j - 1, [[-1.1, 1.0, 45.6], [-1.0, 1.4, 44.4]], [[-.8, 1.7, 38.6], [-.8, 1.8, 38.6]], [32, 28], focus=-1, **{"in": "ruin"})
     f.shot(k, [[0, 1.7, 31], [0, 5.5, 17], [0, 9.5, 8]], [[.4, 1.7, 38], [.2, 3, 40], [0, 6, 44]], [32, 46], ease=.7, **{"in": "ruin"})
-    f.hold(look_fog=130, look_fogcolor=[1, .72, .58], look_sky=-2.8, look_ambient=.28, look_bloom=.38, look_con=18, look_vig=.38, look_sat=0, sun_power=1.5, sun_yaw=120, sun_high=30)
-    f.key("look.ev", (0, 5.8), (a + .99, 5.8), (a + 1, 5.6), (e + 2.99, 5.6), (e + 3, 5.8), (g - .01, 5.8), (g, 5.6)); f.key("look.fog", (0, 420), (a + .99, 420), (a + 1, 110), (e + 2.99, 110), (e + 3, 420), (g - .01, 420), (g, 110))
+    f.hold(look_fogcolor=[1, .62, .4], look_sky=-2.8, look_ambient=.28, look_bloom=.38, look_con=18, look_vig=.38, look_sat=0, sun_power=1.5, sun_yaw=120, sun_high=30)
+    f.key("look.ev", (0, 5.8), (a + .99, 5.8), (a + 1, 7.0), (e + 2.99, 7.0), (e + 3, 5.8), (g - .01, 5.8), (g, 7.0)); f.key("look.fog", (0, 420), (a + .99, 420), (a + 1, 110), (e + 2.99, 110), (e + 3, 420), (g - .01, 420), (g, 110))
     f.key("ruin.burn.power", (0, 240000)); f.key("ruin.burn2.power", (0, 130000)); f.key("ruin.rose.power", (0, 26000)); f.key("ruin.rose.color", (0, [.5, .6, 1])); f.key("ruin.nave.glass", (0, .5)); f.key("ruin.nave.color", (0, [1, .4, .2])); f.key("ruin.key.power", (0, 1500)); f.key("ruin.rim.power", (0, 3000)); f.key("ruin.rim.color", (0, [1, .4, .16]))
     for q, w in (("f1", 15000), ("f2", 11000), ("f3", 7000)):
         f.key(f"ruin.{q}.power", (0, 1)); f.key(f"ruin.{q}_l.power", (0, w))
@@ -98,23 +108,24 @@ def lance():
     f.pause(4)
     f.fades(2, 2)
     f.shot(0, [[0, 160, -60], [0, 150, -40]], [[0, 300, 160], [0, 290, 170]], [44, 40], ease=.6)
-    f.shot(a + 5, [[-26, 30, -70], [-20, 30, -60]], [[0, 18, 60], [0, 18, 60]], [36, 32])
-    f.shot(c, [[14, 7, 24], [12, 8, 28]], [[4, 22, 80], [5, 24, 84]], [54, 48], ease=.5)
+    f.shot(a + 5, [[-30, 46, -74], [-22, 44, -60]], [[0, 32, 60], [0, 34, 60]], [36, 32])
+    f.shot(c, [[10, 44, -8], [8, 45, -2]], [[2, 44, 80], [2, 47, 84]], [44, 38], ease=.5)
     f.shot(T0 - .8, [[-6, 34, -78], [-4, 38, -90]], [[4, 26, 80], [2, 32, 70]], [44, 52], ease=.3, shake=.25)
-    f.shot(T0 + 5, [[-24, 10, -34], [-28, 16, -48]], [[6, 34, 80], [6, 38, 70]], [52, 48], shake=.2)
+    f.shot(T0 + 5, [[34, 40, -36], [30, 48, -52]], [[-4, 40, 70], [-4, 42, 70]], [52, 48], shake=.2)
     f.shot(T0 + 10, [[0, 98, -120], [0, 120, -150]], [[0, 10, 50], [0, 0, 40]], [46, 50], shake=.1)
     f.hold(look_fog=460, look_fogcolor=[1, .74, .6], look_sky=-2.6, look_ambient=.3, look_bloom=.45, look_con=18, look_vig=.32, sun_power=1.5, sun_yaw=120, sun_high=30)
-    f.key("look.ev", (0, 5.8), (T0, 5.8), (T0 + .2, 8.6), (T0 + 9, 7.6), (f.end, 6.8)); f.key("look.sat", (0, -8), (T0, -14), (T0 + 1, 10))
+    f.key("look.ev", (0, 5.8), (T0, 5.8), (T0 + .1, 8.4), (T0 + 1.6, 7.0), (T0 + 9, 6.6), (f.end, 6.0)); f.key("look.sat", (0, -8), (T0, -14), (T0 + 1, 10))
     city(f, .7)
-    f.key("vista.north.glass", (0, 3), (T0, 3), (T0 + .3, .25))
+    blaze(f, T0 + .5, T0 + 3, T0 + 3.6, T0 + 6, T0 + 6.6)
+    f.key("vista.north.glass", (0, 5), (T0, 5), (T0 + .3, .15))
     f.key("vista.north.color", (0, [1, .72, .4]), (T0, [1, .72, .4]), (T0 + .5, [1, .3, .1]))
     fall(f, "vista", "s0", T0, 9000000, 1.8); fall(f, "vista", "s1", T0 + 2.6, 7000000, 1.0); fall(f, "vista", "s2", T0 + 5.6, 8000000, 1.3)
-    f.key("white", (0, 0), (T0, 0), (T0 + .08, .7), (T0 + 1.0, 0))
+    f.key("white", (0, 0), (T0, 0), (T0 + .08, .5), (T0 + .6, 0))
     return f.done()
 
 
 def pad_light(f, t=0, full=1.0, lord=False, who=PEOPLE):
-    f.hold(look_fog=90, look_fogcolor=[1, .84, .72], look_sky=-2.8, look_ambient=.28, look_bloom=.4, look_con=18, look_vig=.36, sun_power=1.4, sun_yaw=120, sun_high=30)
+    f.hold(look_fog=80, look_fogcolor=[1, .62, .42], look_sky=-4.2, look_ambient=.28, look_bloom=.4, look_con=18, look_vig=.36, sun_power=1.4, sun_yaw=120, sun_high=30)
     f.key("pad.door.power", (0, 70000 * full)); f.key("pad.flood-1.power", (0, 42000 * full)); f.key("pad.flood1.power", (0, 42000 * full)); f.key("pad.key.power", (0, 2600)); f.key("pad.cityglow.power", (0, 520000)); f.key("pad.sparks.power", (0, .7)); f.key("pad.ash.power", (0, .8)); f.key("pad.steam.power", (0, 1))
     for w in PEOPLE:
         f.key(f"pad.{w}.scale", (0, 1 if w in who and w != ("vael" if lord else "lordvael") else .001))
@@ -136,12 +147,12 @@ def ships():
     f.shot(a + 6, [[0, 3.2, 7.4], [0, 3.0, 5.6]], [[0, 1.2, -9], [0, 1.2, -10]], [50, 46])
     f.face(b, MARP, dist=(2.5, 2.1), side=(.8, .6), look=1.55, up=1.5)
     f.over(c, MARP, VAELP, back=1.5, side=-.8, up=1.8)
-    f.shot(c + 4, [[4.6, .9, -4.6], [3.6, .9, -5.2]], [[-2, 1.2, -9.4], [-1, 1.3, -9.4]], [36, 33], focus=-1)
+    f.shot(c + 4, [[5.6, 1.3, -10.6], [4.4, 1.3, -11.6]], [[-3, 1.2, -9.8], [-2.4, 1.2, -9.8]], [36, 33], focus=-1)
     f.face(e - 1, VAELP, dist=(2.4, 2.0), side=(-.6, -.4), fov=28)
     f.face(g - 1, MARP, dist=(2.2, 1.8), side=(-.6, -.4), look=1.55, up=1.5, fov=(28, 26))
     f.shot(h, [[-1.7, 1.8, -10.4], [-1.7, 2.6, -13]], [[-.6, 2.6, 2], [-.4, 4, 6]], [38, 46], ease=.7)
     pad_light(f, who=("vael", "marek", "people", "last", "guard", "brothers"))
-    f.key("look.ev", (0, 6.0)); f.key("look.sat", (0, -4)); f.key("pad.people.z", (0, 0), (f.t, 1.6), lin=True)
+    f.key("look.ev", (0, 7.7)); f.key("look.sat", (0, 6)); f.key("pad.people.z", (0, 0), (f.t, 1.6), lin=True)
     return f.done()
 
 
@@ -200,11 +211,11 @@ def finale(kind):
     else:
         f.shot(d, [[-1.8, 1.3, -11], [-1.8, 1.5, -9.4]], [[-1.8, 2.0, -7], [-1.8, 2.0, -7]], [32, 26], focus=-1, ease=.3)
     f.shot(e, [[3.8, 1.6, -9.4], [3.4, 1.6, -9]], [[.4, 1.6, -6], [.3, 1.6, -6]], [34, 31], focus=-1)
-    f.shot(up - 6, [[-9, 1.6, -15], [-8, 1.8, -16]], [[0, 8, 12], [0, 26, 14]], [48, 54], ease=.4, shake=.15)
+    f.shot(up - 6, [[-5, 1.6, -18], [-4.4, 1.7, -19]], [[0, 8, 12], [0, 26, 14]], [48, 54], ease=.4, shake=.15)
     f.key("pad.lander.y", (0, 0), (up - 7, 0), (up - 3, 6), (up + 7, 240)); f.key("pad.lander.z", (0, 0), (up - 3, 0), (up + 7, 90)); f.key("pad.lander.pitch", (0, 0), (up - 3, 0), (up, -14))
     who = ["vael" if kind < 2 else "lordvael", "marek", "guard", "last"]
     pad_light(f, lord=kind == 2, who=[*who, "letters"] if kind else who)
-    f.key("pad.door.power", (0, 70000), (up - 7, 70000), (up - 5, 9000), (up, 0)); f.key("look.ev", (0, 6.0), (up, 5.8))
+    f.key("pad.door.power", (0, 70000), (up - 7, 70000), (up - 5, 9000), (up, 0)); f.key("look.ev", (0, 7.7), (up, 7.4))
     if kind == 0:
         f.key("pad.vael.scale", (0, 1), (e + 1, 1), (e + 1.01, .001))
         f.shot(g, [[0, 250, -110], [0, 262, -100]], [[0, 120, 40], [0, 100, 40]], [44, 42], **{"in": "vista"})
@@ -213,12 +224,13 @@ def finale(kind):
         f.shot(h, [[30, 420, -260], [0, 560, -320]], [[0, 60, 40], [0, 160, 200]], [46, 40], **{"in": "vista"}, ease=.6)
         f.light(g, "Dawn")
         city(f, 1)
+        blaze(f, T0 + .5, T0 + 1.8, T0 + 3, T0 + 4.6, T0 + 5.6)
         for q, w in enumerate(("north", "east", "west")):
-            f.key(f"vista.{w}.glass", (0, 3), (T0 + 2 * q, 3), (T0 + 2 * q + .3, .1))
+            f.key(f"vista.{w}.glass", (0, 5), (T0 + 2 * q, 5), (T0 + 2 * q + .3, .1))
         for q, (t, pw) in enumerate(((0, 9e6), (1.4, 8e6), (2.5, 8e6), (4.2, 9e6), (5.3, 9e6), (8, 3e7))):
             fall(f, "vista", f"s{q}", T0 + t, pw, 1.4 if q < 5 else 2.4)
-        f.key("look.fog", (0, 90), (g - .01, 90), (g, 900)); f.key("sun.yaw", (0, 120)); f.key("sun.high", (0, 30), (g - .01, 30), (g, 3), (E, 9)); f.key("sun.power", (0, 1.4), (g - .01, 1.4), (g, 1500), (E, 7000)); f.key("sun.temp", (0, 9000), (g - .01, 9000), (g, 2200), (E, 3400))
-        f.key("look.ev", (0, 6.0), (g - .01, 5.8), (g, 7.8), (T0 + .3, 9.4), (h, 9.0), (E, 8.8)); f.key("look.sat", (0, -4), (T0, 0), (h, -12), (E, -30)); f.key("look.sky", (0, -2.8), (g - .01, -2.8), (g, -1), (E, 0))
+        f.key("look.fog", (0, 90), (g - .01, 90), (g, 4000)); f.key("sun.yaw", (0, 120)); f.key("sun.high", (0, 30), (g - .01, 30), (g, 3), (E, 9)); f.key("sun.power", (0, 1.4), (g - .01, 1.4), (g, 1500), (E, 7000)); f.key("sun.temp", (0, 9000), (g - .01, 9000), (g, 2200), (E, 3400))
+        f.key("look.ev", (0, 7.7), (g - .01, 7.4), (g, 5.0), (T0 + .3, 5.8), (h, 5.4), (E, 5.0)); f.key("look.sat", (0, 6), (T0, 10), (h, 0), (E, -20)); f.key("look.sky", (0, -4.2), (g - .01, -4.2), (g, -1), (E, 0))
         f.key("white", (0, 0), (T0 + 7.9, 0), (T0 + 8.05, 1), (T0 + 10, 0))
     else:
         f.shot(g, [[-1.0, 1.3, -11.4], [0, 1.4, -12.8]], [[0, 2.0, -6.6], [0, 2.2, -6.6]], [34, 32], focus=-1)
@@ -229,10 +241,10 @@ def finale(kind):
         f.shot(T0 - .2, [[0, 1.0, -2.6], [0, .9, -3.2]], [[0, 7, -30], [0, 12, -30]], [48, 54], shake=.3)
         f.shot(E - 3.4, [[-.2, 1.7, -3.0], [-.2, 1.8, -3.5]], [[-.2, 1.75, -7], [-.2, 1.75, -7]], [34, 28], focus=-1, ease=.2, shake=.3)
         fall(f, "pad", "s0", W + .4, 9e6, .8); fall(f, "pad", "s1", W + 2.2, 7e6, 1.0); fall(f, "pad", "s2", W + 4.0, 6e6, 1.4); fall(f, "pad", "s3", T0 + 1.4, 6e6, 2.0); fall(f, "pad", "s4", E - .9, 3e7, 3.0)
-        f.key("look.ev", (0, 6.0), (W, 5.8), (W + .6, 7.6), (E - 1, 8.4)); f.key("look.sat", (0, -4), (W, -8), (E, 14)); f.key("white", (0, 0), (E - .9, 0), (E - .5, 2.5), (E, 4)); f.key("black", (0, 1), (3, 0), (E, 0)); f.key("pad.cityglow.power", (0, 520000), (W, 700000), (E - 1, 3000000))
-        f.key("pad.letters.scale", (0, .001), (up, .001), (up + .1, 1)); f.key("pad.letters.z", (0, 0), (up, 0), (T0, 7)); f.key("pad.tear.power", (0, .8 if kind == 2 else .4))
+        f.key("look.ev", (0, 7.7), (W, 7.4), (W + .6, 8.0), (E - 1, 8.6)); f.key("look.sat", (0, -4), (W, -8), (E, 14)); f.key("white", (0, 0), (E - .9, 0), (E - .5, 2.5), (E, 4)); f.key("black", (0, 1), (3, 0), (E, 0)); f.key("pad.cityglow.power", (0, 520000), (W, 700000), (E - 1, 3000000))
+        f.key("pad.letters.scale", (0, .001), (up, .001), (up + .1, 1)); f.key("pad.letters.z", (0, 0), (up, 0), (T0, 7)); f.key("pad.tear.power", (0, .2))
         if kind == 2:
-            f.key("pad.tear.power", (0, .5), (T0, 1.4)); f.key("pad.key.color", (0, [1, .7, .42]), (c, [1, .7, .42]), (d, [1, .26, .1]))
+            f.key("pad.tear.power", (0, .2), (T0, .55)); f.key("pad.key.color", (0, [1, .7, .42]), (c, [1, .7, .42]), (d, [1, .26, .1]))
     return f.done()
 
 

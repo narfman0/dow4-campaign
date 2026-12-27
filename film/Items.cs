@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
+using System.Linq;
 using System.Text.Json;
 using UnityEngine;
 using UnityEngine.Rendering.HighDefinition;
@@ -76,6 +77,7 @@ namespace DoW4Film
 
     internal sealed class Lamp : Item
     {
+        internal const float Gain = 4f; // story numbers are made for the drafts of tools/filmdraft.sh; the game needs this much more
         internal Light L; internal HDAdditionalLightData H; internal Vector3 Aim; internal bool Spot; internal float Flicker; internal int Seed;
 
         internal override void Frame(float t, float k)
@@ -88,7 +90,7 @@ namespace DoW4Film
                 var a = F("angle", 40f); if (Mathf.Abs(L.spotAngle - a) > .1f) { L.spotAngle = a; L.innerSpotAngle = a * .5f; }
             }
 
-            var p = F("power") * (Flicker > 0 ? Mathf.Lerp(1f, Kit.Flick(t, Seed), Flicker) : 1f);
+            var p = F("power") * Gain * (Flicker > 0 ? Mathf.Lerp(1f, Kit.Flick(t, Seed), Flicker) : 1f);
             bool on = p > .5f; if (L.enabled != on) L.enabled = on;
             if (!on) return;
             L.intensity = p; L.color = C("color", Color.white); H.volumetricDimmer = F("vol", 1f);
@@ -224,12 +226,32 @@ namespace DoW4Film
     internal sealed class Set
     {
         internal string Name; internal Transform Root; internal readonly Dictionary<string, Item> Items = new Dictionary<string, Item>(StringComparer.Ordinal); internal bool Shown;
+        float[] _plot; readonly List<Renderer> _off = new List<Renderer>();
+
+        /// <summary>"plot": [left, right, back, front] metres: while the set is shown, whatever the map and the battle have standing there is not drawn.</summary>
+        void Clear(bool on)
+        {
+            foreach (var r in _off) if (r != null) r.forceRenderingOff = false; _off.Clear(); if (!on || _plot == null) return;
+            float g = Root.position.y; int all = 0;
+            foreach (var r in Kit.All<Renderer>())
+            {
+                if (r == null || !r.enabled || r.forceRenderingOff || r.transform.root.name.StartsWith("film_", StringComparison.Ordinal)) continue; var b = r.bounds; all++;
+                if (b.max.y < g + .45f || Mathf.Max(b.size.x, b.size.z) > 150f) continue; // floors and the land itself stay
+                var c = Root.InverseTransformPoint(b.center); float ex = b.extents.x * .7f, ez = b.extents.z * .7f;
+                if (c.x + ex < _plot[0] || c.x - ex > _plot[1] || c.z + ez < _plot[2] || c.z - ez > _plot[3]) continue;
+                r.forceRenderingOff = true; _off.Add(r);
+            }
+
+            Entry.Note($"set {Name}: plot cleared of {_off.Count} of {all} things");
+        }
+
 
         internal static Set Build(string name, JsonElement e)
         {
             var s = new Set { Name = name }; var at = Entry.Vec(e, "at", Vector3.zero); // [x, y of the map] or [x, y, height above the ground]
             float x = at.x, z = at.y, ground = e.TryGetProperty("ground", out var g) ? g.GetSingle() : Kit.GroundAt(x, z);
             s.Root = new GameObject("film_set_" + name).transform; s.Root.position = new Vector3(x, ground + at.z, z); s.Root.rotation = Quaternion.Euler(0, Entry.Num(e, "yaw", 0), 0);
+            if (e.TryGetProperty("plot", out var pl)) s._plot = pl.EnumerateArray().Select(x3 => x3.GetSingle()).ToArray();
             int n = 0;
             if (e.TryGetProperty("items", out var items))
                 foreach (var i in items.EnumerateArray())
@@ -248,7 +270,7 @@ namespace DoW4Film
         {
             Shown = on;
             if (!on) foreach (var i in Items.Values) i.Dark();
-            if (Root.gameObject.activeSelf != on) Root.gameObject.SetActive(on);
+            if (Root.gameObject.activeSelf != on) Root.gameObject.SetActive(on); Clear(on);
         }
 
         static Item Make(string id, JsonElement e, Transform root, int n)
