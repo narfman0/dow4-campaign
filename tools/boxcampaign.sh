@@ -13,7 +13,7 @@ for id in $(python3 -c "import json,sys;print(*[m['scenario'] for m in json.load
 done
 cp "$ROOT/build/DoW4Campaign.dll" "$P/"; cp "$C" "$P/campaigns/"; cp "$MODS/build/CustomMaps/DoW4CustomMaps.dll" "$B/plugins/DoW4CustomMaps/"
 ID=$(python3 -c "import json,sys;print(json.load(open(sys.argv[1]))['id'])" "$C")
-"$MODS/tools/boxrun.sh" "$NAME" "{\"campaign\":\"$ID\",\"seconds\":${4:-420},\"maxSeconds\":1200,\"shotEvery\":${5:-10},\"fast\":true,\"speed\":${SPEED:-5}}"
+"$MODS/tools/boxrun.sh" "$NAME" "{\"campaign\":\"$ID\",\"seconds\":${4:-420},\"maxSeconds\":${MAX:-1200},\"shotEvery\":${5:-10},\"fast\":true,\"speed\":${SPEED:-5}}"
 O=$HOME/dow4-test/runs/$NAME; cp "$B/dumps/CustomMaps/custommaps.log" "$O/"
 cp "$B/plugins/DoW4Campaign/film/log.txt" "$O/film.log" 2>/dev/null || true
 grep -v "^$" "$O/autoplay.log"; grep -a "DoW4 Campaign" "$O/LogOutput.log" || true
