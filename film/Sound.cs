@@ -30,7 +30,7 @@ namespace DoW4Film
         static readonly List<Track> All = new List<Track>();
         static readonly string[] Hushed = { "Music_Settings_Volume", "InGameSFX_Settings_Volume", "Atmo_Settings_Volume", "VO_Gameplay_Settings_Volume", "VO_Dialog_Settings_Volume" };
         static readonly Dictionary<string, float> _was = new Dictionary<string, float>(StringComparer.Ordinal);
-        static AudioSource _film, _talk; static Track _now, _said; static int _talkDone; static float _hush; static bool _groups; static int _jumps; static float _worst; static float _last, _lost, _volume = -1f;
+        static AudioSource _film, _talk; static Track _now, _said; static int _talkDone; static float _hush; static bool _groups, _listen; static int _jumps; static float _worst; static float _last, _lost;
 
         internal static void Load(string mission, Transform root)
         {
@@ -49,14 +49,14 @@ namespace DoW4Film
 
         internal static void Drop()
         {
-            Hush(0f, true); if (_volume >= 0f) { AudioListener.volume = _volume; _volume = -1f; } foreach (var t in All) { t.Alive = 0; if (t.Clip != null) UnityEngine.Object.Destroy(t.Clip); }
+            Hush(0f, true); foreach (var t in All) { t.Alive = 0; if (t.Clip != null) UnityEngine.Object.Destroy(t.Clip); }
             All.Clear(); Films.Clear(); Talks.Clear(); _now = _said = null; _film = _talk = null; _talkDone = 0;
         }
 
         /// <summary>Every frame: which film runs and where it is (null: none), and which talk the game plays.</summary>
         internal static void Tick(string film, float t, bool running, int talk, float talkAt)
         {
-            if (_film == null) return; Groups(); Pump(film);
+            if (_film == null) return; Groups(); Pump(film); if (_listen && AudioManager.Mixer is { } mix) { mix.SetFloat("Cutscene_Settings_Volume", 0f); if (_hush <= 0f) mix.SetFloat("VO_Dialog_Settings_Volume", 0f); }
             Track want = null; if (film != null) Films.TryGetValue(film, out want);
             Hush(Mathf.MoveTowards(_hush, want != null || _now != null && _film.isPlaying ? 1f : 0f, Time.unscaledDeltaTime / (want != null ? .35f : 1.5f)), false);
             // a film that ran to its end may ring on for the few seconds its mix is longer; a skipped one is cut off
@@ -87,11 +87,12 @@ namespace DoW4Film
         // ---------------------------------------------------------------- the game's mixer
         static void Groups()
         {
-            // tests run with the master volume at 0; tools/hear.sh, which has the game on a silent output, asks for a run that can be recorded
-            if (File.Exists(Path.Combine(Entry.Dir, "listen"))) { if (_volume < 0f) { _volume = AudioListener.volume; Entry.Note($"listening: master volume was {_volume:0.00}"); } AudioListener.volume = 1f; }
             if (_groups) return; var m = AudioManager.Mixer; if (m == null) return; _groups = true; AudioMixerGroup cut = null, vo = null; var names = new List<string>();
             foreach (var g in m.FindMatchingGroups("")) { names.Add(g.name); var n = g.name.ToLowerInvariant(); if (cut == null && n.Contains("cutscene")) cut = g; if (vo == null && n.Contains("dialog")) vo = g; }
             _film.outputAudioMixerGroup = cut; _talk.outputAudioMixerGroup = vo ?? cut; Entry.Note($"mixer groups: {string.Join(", ", names)}; films on {(cut == null ? "-" : cut.name)}, talk on {(vo == null ? "-" : vo.name)}");
+            // Tests run with the master volume at 0, which the game multiplies into every one of these. tools/hear.sh has the game on a
+            // silent output and asks for a run that can be recorded: our two at full, the game's own a little lower, to be hushed by Hush.
+            _listen = File.Exists(Path.Combine(Entry.Dir, "listen")); if (_listen) foreach (var n in Hushed) if (n != "VO_Dialog_Settings_Volume") m.SetFloat(n, -6f);
         }
 
         static void Hush(float to, bool atOnce)
