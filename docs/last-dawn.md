@@ -111,6 +111,6 @@ voices `~/.cache/qwen-tts-venv`. Tested in the game with mission 1 (2026-12-27):
 - Every mission also played to a win on its own by the test army; mission 5 to the ending `falls`.
 - The release zip (`tools/release.sh`, 0.1.0) installed by itself in the sandbox: all five missions are put together from the game's files;
   whole campaign with its plugins, films and sound (`ZIP=... tools/boxcampaign.sh ... zip3 win`): five wins, credits, main menu, no error in the
-  film log. Every shot of 13 of the 25 films looked at with the game's own figures. Tried on Linux (Proton) only, in a test copy that
+  film log. Every shot of 12 of the 25 films looked at with the game's own figures. Tried on Linux (Proton) only, in a test copy that
   has two of the game's biomes, never on a full install or on Windows.
 - Not judged by a person yet: difficulty and pacing of the battles; the sound of missions 2-5 inside the game.
