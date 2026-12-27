@@ -514,8 +514,10 @@ if __name__ == "__main__":
         index = {"films": {}, "talks": {}}
         for short, d in spec["dialogs"].items():
             film = "film" in d
-            pre = "ig_" if d.get("cutscene") else "bs_"
+            pre = "ig_" if film or d.get("cutscene") else "bs_"
             if film:
+                if pre + short not in json.loads(built.read_text())["films"]:
+                    sys.exit(f"{built} has no film {pre + short}")
                 index["films"][pre + short] = f"{short}.ogg"
             else:
                 suid = json.loads(next((built.parent / "config").rglob(f"{pre}{short}.json")).read_text()).get("SUID")
