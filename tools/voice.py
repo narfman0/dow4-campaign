@@ -63,8 +63,13 @@ if __name__ == "__main__":
         if todo:
             # spoken in batches: reading the model from memory is what takes the time, and a batch reads it once for all its lines
             m, prompts, size = model("Base"), {}, int(os.environ.get("BATCH", "8"))
-            groups = [sorted(todo[i:i + size * 4], key=lambda k: len(k[2])) for i in range(0, len(todo), size * 4)]
-            for part in [g[i:i + size] for g in groups for i in range(0, len(g), size)]:
+            parts = []  # lines of about one length together, and no more words at once than memory holds (8 long lines took 11 GB)
+            for i in range(0, len(todo), size * 4):
+                for k in sorted(todo[i:i + size * 4], key=lambda k: len(k[2].split())):
+                    if i == 0 and not parts or len(parts[-1]) >= size or (len(parts[-1]) + 1) * len(k[2].split()) > 64 or parts[-1][0] not in todo[i:i + size * 4]:
+                        parts.append([])
+                    parts[-1].append(k)
+            for part in parts:
                 for who, mood, _ in part:
                     if (who, mood) not in prompts:
                         prompts[who, mood] = m.create_voice_clone_prompt(ref_audio=str(V / f"{who}_{mood}.wav"), ref_text=CAST[who]["moods"][mood][1])
