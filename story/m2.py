@@ -187,7 +187,7 @@ def mission():
             {"id": "begin", "when": {"said": "dig"}, "do": [{"cue": "noon"}, {"order": "tal1", "attack": [-280, 272]}, {"order": "tal2", "attack": [-280, 280]}, {"order": "tal3", "attack": [-290, 270]}, {"on": "gate_dead"}, {"wait": 60}, {"on": "drones"}]},
             {"id": "drones", "when": {"every": 100}, "on": False, "do": [{"ping": [-230, 272]}, {"spawn": [[VANG, -215, 275], [PRIEST, -222, 268]], "slot": 2, "group": "drone", "attack": [-480, 300]}]},
             {"id": "gate_dead", "when": {"groupDead": "gate"}, "on": False, "do": [
-                {"spawn": [[KAST, -120, 280], [KASTF, -110, 258], [KAST, -132, 256], [KASTF, -100, 276], [KAST, -145, 272], [KASTF, -90, 262]], "slot": 2, "group": "engines"},
+                {"spawn": [[KAST, -120, 280], [KASTF, -110, 258], [KAST, -132, 256], [KASTF, -100, 276], [KAST, -145, 272], [KASTF, -90, 262]], "slot": 2, "group": "engines", "health": 55},
                 {"wait": 4}, {"say": "first_turn"}, {"wait": 5}, {"possess": "tal1", "slot": 2}, {"wait": 14}, {"say": "quiet"}]},
             {"id": "offered", "when": {"said": "quiet"}, "do": [{"objective": "engines"}, {"objective": "quiet"}, {"on": "calm"}, {"on": "engines_dead"}, {"cue": "late"}]},
             {"id": "calm", "when": {"near": [-190, 270], "radius": 14, "by": "ossian"}, "on": False, "do": [{"set": "quieted"}, {"campaignFlag": "gift2"}, {"off": "engines_dead"}, {"shake": .4, "seconds": 2}, {"possess": "engines", "slot": 1}, {"say": "quieted"}, {"set": "passage"}, {"wait": 3}, {"call": "onward"}]},
@@ -207,7 +207,9 @@ def mission():
             "tal_stays": {"lines": [[TAL, "The shaft is closing. I have deleted my name from every list I can reach. Finish the forge, Captain, while I am still nobody.", 8]]}},
         "testPlay": [
             {"id": "t1", "when": {"said": "dig"}, "do": [{"spawn": [[DREAD, -470, 300], [DREAD, -476, 292], [ERAD, -470, 286], [DREAD, -482, 286], [DREAD, -464, 292]], "slot": 1, "group": "tp", "attack": [-275, 272]}]},
-            {"id": "t2", "when": {"said": "quiet"}, "do": [{"spawn": [[DREAD, -250, 275], [DREAD, -258, 268], [ERAD, -262, 275], [DREAD, -266, 268], [DREAD, -255, 285]], "slot": 1, "group": "tq", "attack": ENGINES}, {"wait": 60}, {"order": "tq", "attack": SHAFT}, {"order": "tp", "attack": SHAFT}, {"on": "t4"}]},
+            {"id": "t2", "when": {"said": "quiet"}, "do": [{"spawn": [[DREAD, -250, 275], [DREAD, -258, 268], [ERAD, -262, 275], [DREAD, -266, 268], [DREAD, -255, 285], [ERAD, -270, 280]], "slot": 1, "group": "tq", "attack": ENGINES}, {"order": "tp", "attack": ENGINES}, {"on": "t3"}]},
+            {"id": "t3", "when": {"every": 25}, "on": False, "do": [{"spawn": [[DREAD, -250, 275], [ERAD, -258, 268], [DREAD, -262, 280]], "slot": 1, "group": "tq", "attack": ENGINES}]},
+            {"id": "t3b", "when": {"groupDead": "engines"}, "do": [{"off": "t3"}, {"wait": 3}, {"order": "tq", "attack": SHAFT}, {"on": "t4"}]},
             {"id": "t4", "when": {"every": 45}, "on": False, "do": [{"spawn": [[DREAD, 60, 275], [DREAD, 50, 268], [ERAD, 40, 275]], "slot": 1, "group": "tr", "attack": SHAFT}]},
             {"id": "t5", "when": {"said": "tal_stays"}, "do": [{"off": "t4"}, {"order": "tr", "attack": FORGE_HQ}, {"order": "tq", "attack": FORGE_HQ}, {"on": "t6"}]},
             {"id": "t6", "when": {"every": 40}, "on": False, "do": [{"spawn": [[DREAD, 40, 465], [DREAD, 50, 470], [ERAD, 45, 460]], "slot": 1, "group": "ts", "attack": FORGE_HQ}]}],

@@ -1665,7 +1665,8 @@
       ]
      ],
      "slot": 2,
-     "group": "engines"
+     "group": "engines",
+     "health": 55
     },
     {
      "wait": 4
@@ -5190,6 +5191,11 @@
        "unit_spm_dreadnoughtrdm_onsgatling_default",
        -255,
        285
+      ],
+      [
+       "unit_spm_eradic_meltarifle_default",
+       -270,
+       280
       ]
      ],
      "slot": 1,
@@ -5200,17 +5206,65 @@
      ]
     },
     {
-     "wait": 60
-    },
-    {
-     "order": "tq",
+     "order": "tp",
      "attack": [
-      112,
-      330
+      -120,
+      268
      ]
     },
     {
-     "order": "tp",
+     "on": "t3"
+    }
+   ]
+  },
+  {
+   "id": "t3",
+   "when": {
+    "every": 25
+   },
+   "on": false,
+   "do": [
+    {
+     "spawn": [
+      [
+       "unit_spm_dreadnoughtrdm_onsgatling_default",
+       -250,
+       275
+      ],
+      [
+       "unit_spm_eradic_meltarifle_default",
+       -258,
+       268
+      ],
+      [
+       "unit_spm_dreadnoughtrdm_onsgatling_default",
+       -262,
+       280
+      ]
+     ],
+     "slot": 1,
+     "group": "tq",
+     "attack": [
+      -120,
+      268
+     ]
+    }
+   ]
+  },
+  {
+   "id": "t3b",
+   "when": {
+    "groupDead": "engines"
+   },
+   "do": [
+    {
+     "off": "t3"
+    },
+    {
+     "wait": 3
+    },
+    {
+     "order": "tq",
      "attack": [
       112,
       330

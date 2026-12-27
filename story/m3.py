@@ -191,7 +191,7 @@ def wave(n, units, slot=2, at=EAST, to=HOLD, id="d"):
 
 def mission():
     people = [{"id": f"pilgrims{i}", "when": {"called": True}, "do": [
-        {"spawn": [[GUARD, HOLD[0] + 25, HOLD[1] + 6]], "slot": 1, "group": f"people{i}"}, {"march": f"people{i}", "to": SHIPS}, {"wait": 100}, {"on": f"through{i}"}]} for i in range(5)]
+        {"spawn": [[GUARD, HOLD[0] + 25, HOLD[1] + 6]], "slot": 1, "group": f"people{i}"}, {"march": f"people{i}", "to": SHIPS}, {"wait": 100}, {"call": f"through{i}"}]} for i in range(5)]
     return {
         "id": "DesertWasteland_NoMansLand_LastDawn_m3", "canvas": "DesertWasteland_NoMansLand_c00m02_AngelsoftheEmperor",
         "title": "The Last Dawn III: Vespers", "description": "Eleven thousand people walk the pilgrims' road by candlelight. Hold it until the last of them is through.",
@@ -222,7 +222,7 @@ def mission():
             {"id": "through", "when": {"called": True}, "do": [{"off": "small"}, {"off": "pray"}, {"call": "end_a"}, {"call": "end_b"}]},
             {"id": "end_a", "when": {"called": True}, "if": [{"flag": "prayed", "is": False}], "do": [{"say": "vigil"}]}, {"id": "end_b", "when": {"called": True}, "if": [{"flag": "prayed"}], "do": [{"say": "vigil_gift"}]},
             {"id": "fin", "when": {"said": "vigil"}, "do": [{"set": "won"}]}, {"id": "fin2", "when": {"said": "vigil_gift"}, "do": [{"set": "won"}]},
-            *people, *[{"id": f"through{i}", "when": {"called": True}, "on": False, "do": [{"kill": f"people{i}", "quietly": True}]} for i in range(5)]],
+            *people, *[{"id": f"through{i}", "when": {"called": True}, "do": [{"kill": f"people{i}", "quietly": True}]} for i in range(5)]],
         "dialogs": {
             "vespers": vespers(), "opens": opens(), "vigil": vigil(False), "vigil_gift": vigil(True),
             "night": {"lines": [[VAEL, "Daemons on the road! Keep the people moving. Nobody looks up!", 5], [OSSIAN, "Four columns still to come, Captain. Two thousand in each.", 5]]},

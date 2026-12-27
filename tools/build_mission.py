@@ -343,6 +343,8 @@ class Mission:
             return [self.make("StartTimelineScriptingActionConfig", TimelineSUID=self.look(self.dialog_ids, d["say"], "dialog"))]
         if "spawn" in d:
             out = [self.spawn(u, x, y, d["slot"], d.get("group")) for u, x, y in d["spawn"]]
+            for a in out:
+                a["HealthPercent"] = d.get("health", 100)
             if "attack" in d:
                 if "group" not in d:
                     raise SpecError("a spawn with \"attack\" needs a \"group\"")
@@ -355,7 +357,8 @@ class Mission:
         if "add" in d:
             return [self.make("SetOrAdjustGlobalVariableScriptingActionConfig", VariableSUID=self.count(d["to"]), VariableName="",
                               AdjustmentType=0, SetType=0, LocalVariableType=0, TargetVariableSUID=-1,
-                              AdjustmentValue={"$type": BP + "IntScriptingVariableValue" + LIB, "Value": int(d["add"]), "Type": 1})]
+                              AdjustmentValue={"$type": BP + "BooleanScriptingVariableValue" + LIB, "Value": False, "Type": 0},
+                              Value={"$type": BP + "ExplicitIntSValue" + LIB, "Value": int(d["add"])})]  # the game reads this one only
         if "cue" in d:
             return self.actions({"set": self.cue_name(d["cue"])})
         if "possess" in d:

@@ -2423,7 +2423,7 @@
      "wait": 100
     },
     {
-     "on": "through0"
+     "call": "through0"
     }
    ]
   },
@@ -2455,7 +2455,7 @@
      "wait": 100
     },
     {
-     "on": "through1"
+     "call": "through1"
     }
    ]
   },
@@ -2487,7 +2487,7 @@
      "wait": 100
     },
     {
-     "on": "through2"
+     "call": "through2"
     }
    ]
   },
@@ -2519,7 +2519,7 @@
      "wait": 100
     },
     {
-     "on": "through3"
+     "call": "through3"
     }
    ]
   },
@@ -2551,7 +2551,7 @@
      "wait": 100
     },
     {
-     "on": "through4"
+     "call": "through4"
     }
    ]
   },
@@ -2560,7 +2560,6 @@
    "when": {
     "called": true
    },
-   "on": false,
    "do": [
     {
      "kill": "people0",
@@ -2573,7 +2572,6 @@
    "when": {
     "called": true
    },
-   "on": false,
    "do": [
     {
      "kill": "people1",
@@ -2586,7 +2584,6 @@
    "when": {
     "called": true
    },
-   "on": false,
    "do": [
     {
      "kill": "people2",
@@ -2599,7 +2596,6 @@
    "when": {
     "called": true
    },
-   "on": false,
    "do": [
     {
      "kill": "people3",
@@ -2612,7 +2608,6 @@
    "when": {
     "called": true
    },
-   "on": false,
    "do": [
     {
      "kill": "people4",
