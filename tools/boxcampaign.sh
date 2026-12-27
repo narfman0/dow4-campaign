@@ -13,6 +13,10 @@ for id in $(python3 -c "import json,sys;print(*[m['scenario'] for m in json.load
   [ ! -f "$ROOT/out/$id/stage.json" ] || take_stage "$ROOT/out/$id/stage.json"
 done
 cp "$ROOT/build/DoW4Campaign.dll" "$P/"; cp "$C" "$P/campaigns/"; cp "$MODS/build/CustomMaps/DoW4CustomMaps.dll" "$B/plugins/DoW4CustomMaps/"
+if [ -n "${ZIP:-}" ]; then  # ZIP=dist/x.zip: play exactly what a release holds (no test ending: END=none, or use AutoPlay's army), nothing of our own builds
+  Z=$(mktemp -d -p "$HOME/.hermes/cache/scratch"); unzip -q "$ZIP" -d "$Z"; rm -rf "$P" "$B/plugins/DoW4Factions" "$B"/plugins/DoW4CustomMaps/maps/*_LastDawn_*
+  rsync -a "$Z/BepInEx/plugins/" "$B/plugins/"; rm -rf "$Z"; echo "installed $(basename "$ZIP")"
+fi
 ID=$(python3 -c "import json,sys;print(json.load(open(sys.argv[1]))['id'])" "$C")
 "$MODS/tools/boxrun.sh" "$NAME" "{\"campaign\":\"$ID\",\"seconds\":${4:-420},\"maxSeconds\":${MAX:-1200},\"shotEvery\":${5:-10},\"fast\":true,\"speed\":${SPEED:-5}}"
 O=$HOME/dow4-test/runs/$NAME; cp "$B/dumps/CustomMaps/custommaps.log" "$O/"

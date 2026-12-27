@@ -21,16 +21,16 @@ namespace DoW4Film
 
     /// <summary>
     /// The game's own figures for films, where a mission names a model whose file is not installed: a download holds no models. The table
-    /// assets/standins.json says who stands in: {"inq/chaplain": {"find": ["spm_chaplainuniq"], "slot": 1, "scale": 1, "dark": .3, "stone": false}};
-    /// "find" are beginnings of the game's model ids, first match wins; "slot" the player whose colours it wears; "dark" dims its paint;
-    /// "stone" makes a statue. The model comes from the game's own factory, as its strike force screen does it: take one, switch its animator on, play a clip.
+    /// assets/standins.json says who stands in: {"inq/chaplain": {"find": ["spm_chaplainuniq"], "slot": 1, "scale": 1, "stone": "obsidian"}};
+    /// "find" are beginnings of the game's model ids, first match wins; "slot" the player whose colours it wears; "stone"
+    /// makes a statue: of saints, and of everyone who has fallen. The model comes from the game's own factory, as its strike force screen does it: take one, switch its animator on, play a clip.
     /// (Its Preload takes a generic struct of structs, which crashes the game when called from here.)
     /// </summary>
     internal sealed class Stand : IBody
     {
         sealed class Kind
         {
-            internal string Id; internal ModelDescriptor What; internal AnimationClip Idle, Fight; internal bool Asked, Failed; internal bool Told; internal int Bodies; internal string StoneOf, IdlePath; internal int Slot = 1; internal float Scale = 1, Dark = 1; internal ModelData Data; internal readonly List<Stand> Wait = new List<Stand>();
+            internal string Id; internal ModelDescriptor What; internal AnimationClip Idle, Fight; internal bool Asked, Failed; internal bool Told; internal int Bodies; internal string StoneOf, IdlePath; internal int Slot = 1; internal float Scale = 1; internal ModelData Data; internal readonly List<Stand> Wait = new List<Stand>();
         }
 
         static readonly Dictionary<string, Kind> Kinds = new Dictionary<string, Kind>(StringComparer.Ordinal); static JsonDocument _table;
@@ -52,7 +52,7 @@ namespace DoW4Film
 
         static Kind Find(string model)
         {
-            var e = _table.RootElement.GetProperty(model); var k = new Kind { Scale = Entry.Num(e, "scale", 1), Dark = Entry.Num(e, "dark", 1), StoneOf = Entry.Str(e, "stone", null), IdlePath = Entry.Str(e, "idle", null), Slot = (int)Entry.Num(e, "slot", 1) };
+            var e = _table.RootElement.GetProperty(model); var k = new Kind { Scale = Entry.Num(e, "scale", 1), StoneOf = Entry.Str(e, "stone", null), IdlePath = Entry.Str(e, "idle", null), Slot = (int)Entry.Num(e, "slot", 1) };
             foreach (var want in e.GetProperty("find").EnumerateArray())
             {
                 var w = want.GetString();
@@ -104,13 +104,6 @@ namespace DoW4Film
             if (_seen) Paint();
         }
 
-        static readonly Dictionary<IntPtr, Material> Dyed = new Dictionary<IntPtr, Material>();
-
-        Material Darker(Material from)
-        {
-            if (from == null || !from.HasProperty("_ColorTint")) return from; if (Dyed.TryGetValue(from.Pointer, out var m) && m != null) return m;
-            m = new Material(from) { name = "film_dark" }; m.hideFlags = HideFlags.DontUnloadUnusedAsset; m.SetColor("_ColorTint", new Color(.05f, .02f, .02f, 1 - _k.Dark)); Dyed[from.Pointer] = m; Dyed[m.Pointer] = m; return m;
-        }
 
         /// <summary>Heroes have no plain animation set, only one per combat style.</summary>
         static IdleSet Idles(ModelData d)
@@ -141,18 +134,29 @@ namespace DoW4Film
 
         void Paint()
         {
-            if (_k.StoneOf == null && _k.Dark >= 1) return;
+            if (_k.StoneOf == null) return;
             foreach (var r in Go.GetComponentsInChildren<Renderer>(true))
             {
                 _own.Add((r, r.sharedMaterials));
                 if (_k.StoneOf != null) { var n = r.sharedMaterials.Length; var m = new Material[n]; for (int i = 0; i < n; i++) m[i] = Kit.Stone(_k.StoneOf); r.sharedMaterials = m; }
-                else if (_k.Dark < 1) { var n = r.sharedMaterials.Length; var m = new Material[n]; for (int i = 0; i < n; i++) m[i] = Darker(r.sharedMaterials[i]); r.sharedMaterials = m; } // the game rewrites the property block, so the tint has to be in the material
             }
+        }
+
+        int _down = -1; const float Tall = 2.3f, Back = .42f; // of the game's marines: height, and how far they reach behind the spine
+
+        /// <summary>The dead: the game's figures come without a death we could stop, so they are laid on their backs and held still.</summary>
+        bool Lie(bool dead)
+        {
+            if (!dead && _down < 0) return false; var t = _in.transform; var a = Go.GetComponentInChildren<Animator>(true);
+            if (!dead) { _down = -1; t.localPosition = Vector3.zero; t.localRotation = Quaternion.identity; if (a != null) a.enabled = true; return false; }
+            if (_down < 0) { t.localRotation = Quaternion.Euler(-90, 0, 0); t.localPosition = new Vector3(0, Back * _k.Scale, Tall / 2 * _k.Scale); }
+            if (++_down == 20 && a != null) a.enabled = false; // the idle clip has set the limbs by now
+            return _down > 20;
         }
 
         public void Pose(string clip, float t, bool loop = true)
         {
-            if (_in == null) return; Detail(); var want = clip != null && (clip.StartsWith("melee", StringComparison.Ordinal) || clip.StartsWith("die", StringComparison.Ordinal)) ? _k.Fight : _k.Idle;
+            if (_in == null) return; Detail(); if (Lie(clip != null && clip.StartsWith("die", StringComparison.Ordinal))) return; var want = clip != null && clip.StartsWith("melee", StringComparison.Ordinal) ? _k.Fight : _k.Idle;
             if (want == null || want == _now) return; _now = want; _in.Animator?.PlayLooping(want, _phase % Mathf.Max(.1f, want.length), -1, .9f, -1);
         }
 
@@ -160,10 +164,10 @@ namespace DoW4Film
         {
             if (_in == null) return;
             // the game hands this body to a unit later: it must not still be a statue
-            foreach (var (r, m) in _own) if (r != null) r.sharedMaterials = m; _own.Clear(); _in.transform.localScale = Vector3.one;
+            foreach (var (r, m) in _own) if (r != null) r.sharedMaterials = m; _own.Clear(); if (_down >= 0) Lie(false); _in.transform.localScale = Vector3.one;
             try { Factory?.ReturnInstance(_in); } catch (Exception e) { Entry.Note("figure back: " + e.Message); } _in = null;
         }
 
-        internal static void Clear() { foreach (var m in Dyed.Values.Distinct()) if (m != null) UnityEngine.Object.Destroy(m); Dyed.Clear(); Kinds.Clear(); _made = 0; _table?.Dispose(); _table = null; }
+        internal static void Clear() { Kinds.Clear(); _made = 0; _table?.Dispose(); _table = null; }
     }
 }
