@@ -74,8 +74,12 @@ The game's own timeline still carries the lines, the subtitles and the skipping;
 
 Rules learned on the way:
 
-- Lamps are worth 4 times their number in the game and the camera is 2.2 stops more open than the story says (`Gain`, `Calibration`);
+- Lamps are worth 4 times their number in the game and the camera is a little more open than the story says (`Gain`, `Calibration`);
   the story's numbers are the ones that look right in the Blender drafts.
+- The game darkens unexplored ground by about 1.7 stops and draws units behind walls as flat shapes. Both are full-screen passes
+  (`FogOfWarVolume`, `Outline...Volume`); `Director.Overlays` turns them off while a film runs.
+- Look at every film in 32:9 as well (`tools/boxlive.sh SPEC NAME 5400 "2560x720 high"`): the lens angle is the vertical one, so a wide
+  screen sees twice as much to the sides.
 - The map's scenery is not made of ordinary scene objects, so it cannot be hidden. A set needs open ground (`MapGeo.clearance`), or
   goes 60 m below it (crypt, engine hall, vigil).
 - Underground sets need `look.reflect` low, or black stone mirrors a sky that is not there.

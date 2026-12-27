@@ -1,0 +1,166 @@
+{
+ "id": "DesertWasteland_DesertIndustries_LastDawn_t2",
+ "canvas": "DesertWasteland_DesertIndustries_c04m12_WaaaghNoMore",
+ "title": "count test",
+ "description": "x",
+ "clearSlots": [
+  2,
+  3,
+  4
+ ],
+ "keepUnits": {
+  "1": true
+ },
+ "nudge": 30,
+ "objectives": [
+  {
+   "id": "o",
+   "text": "x",
+   "start": true,
+   "win": true,
+   "done": {
+    "flag": "over"
+   }
+  }
+ ],
+ "dialogs": {},
+ "events": [
+  {
+   "id": "a",
+   "when": {
+    "at": 0
+   },
+   "if": [
+    {
+     "campaignFlag": "gift1"
+    }
+   ],
+   "do": [
+    {
+     "add": 1,
+     "to": "cond0"
+    }
+   ]
+  },
+  {
+   "id": "b",
+   "when": {
+    "at": 0
+   },
+   "do": [
+    {
+     "add": 1,
+     "to": "plain0"
+    }
+   ]
+  },
+  {
+   "id": "c",
+   "when": {
+    "at": 3
+   },
+   "if": [
+    {
+     "campaignFlag": "gift1"
+    }
+   ],
+   "do": [
+    {
+     "add": 1,
+     "to": "cond3"
+    }
+   ]
+  },
+  {
+   "id": "d",
+   "when": {
+    "at": 3
+   },
+   "do": [
+    {
+     "add": 1,
+     "to": "plain3"
+    }
+   ]
+  },
+  {
+   "id": "e",
+   "when": {
+    "at": 8
+   },
+   "do": [
+    {
+     "call": "f"
+    },
+    {
+     "call": "g"
+    },
+    {
+     "call": "h"
+    }
+   ]
+  },
+  {
+   "id": "f",
+   "when": {
+    "called": true
+   },
+   "if": [
+    {
+     "count": "plain3",
+     "is": 0
+    }
+   ],
+   "do": [
+    {
+     "set": "is0"
+    }
+   ]
+  },
+  {
+   "id": "g",
+   "when": {
+    "called": true
+   },
+   "if": [
+    {
+     "count": "plain3",
+     "is": 1
+    }
+   ],
+   "do": [
+    {
+     "set": "is1"
+    }
+   ]
+  },
+  {
+   "id": "h",
+   "when": {
+    "called": true
+   },
+   "if": [
+    {
+     "count": "plain3",
+     "atLeast": 1
+    }
+   ],
+   "do": [
+    {
+     "set": "atleast1"
+    }
+   ]
+  },
+  {
+   "id": "z",
+   "when": {
+    "at": 30
+   },
+   "do": [
+    {
+     "set": "over"
+    }
+   ]
+  }
+ ]
+}
