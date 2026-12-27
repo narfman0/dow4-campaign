@@ -700,7 +700,7 @@ class Mission:
                                       "cues": {self.cue_name(n): c for n, c in self.s.get("cues", {}).items()}})
         if self.s.get("sets"):
             cues = {self.cue_name(n): c for n, c in self.s.get("cues", {}).items()}
-            (out / "film.json").write_text(json.dumps({"start": self.s.get("start", {}), "cues": cues, "films": self.films, "sets": self.s["sets"]}))
+            (out / "film.json").write_text(json.dumps({"start": self.s.get("start", {}), "cues": cues, "films": self.films, "talks": {("ig_" if d.get("cutscene") else "bs_") + k: self.dialog_ids[k] for k, d in self.s["dialogs"].items() if "film" not in d}, "sets": self.s["sets"]}))
         for n, o in self.dialogs.items():
             dump(home / "Dialog" / f"{n}.json", o)
         for n, o in self.timelines.items():

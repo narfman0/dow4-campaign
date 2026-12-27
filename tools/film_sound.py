@@ -523,9 +523,9 @@ if __name__ == "__main__":
                     sys.exit(f"{built} has no film {pre + short}")
                 index["films"][pre + short] = f"{short}.ogg"
             else:
-                suid = json.loads(next((built.parent / "config").rglob(f"{pre}{short}.json")).read_text()).get("SUID")
-                suid = suid or next(json.loads(p.read_text())["SUID"] for p in (built.parent / "config").rglob(f"{pre}{short}.json") if "SUID" in json.loads(p.read_text()))
-                index["talks"][str(suid)] = f"{short}.ogg"
+                if pre + short not in json.loads(built.read_text())["talks"]:
+                    sys.exit(f"{built} has no talk {pre + short}")
+                index["talks"][pre + short] = f"{short}.ogg"
             tag = f"{sp.stem[3:]}/{short}"
             if a.films and tag not in a.films:
                 continue

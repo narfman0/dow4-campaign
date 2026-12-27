@@ -138,7 +138,7 @@ namespace DoW4Film
             if (doc.TryGetProperty("cues", out var cues)) foreach (var c in cues.EnumerateObject()) Cues[c.Name] = c.Value;
             if (doc.TryGetProperty("films", out var films)) foreach (var f in films.EnumerateObject()) { var d = Read(f.Name, f.Value); Films[d.Suid] = d; }
             if (doc.TryGetProperty("start", out var st)) Cue(st, true);
-            try { Sound.Load(mission, _root); } catch (Exception e) { Entry.Note("sound: " + e); }
+            try { Sound.Load(mission, _root, doc); } catch (Exception e) { Entry.Note("sound: " + e); }
             Entry.Note($"mission {mission}: {Waiting.Count} sets, {Films.Count} films, {Cues.Count} cues");
         }
 

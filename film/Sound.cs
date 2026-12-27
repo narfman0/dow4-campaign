@@ -12,7 +12,7 @@ namespace DoW4Film
 {
     /// <summary>
     /// The sound of the films: one finished stereo mix per film and one clip per talk during play, made by tools/film_sound.py into
-    /// sound/&lt;mission&gt;/ beside this DLL, with index.json {"films": {film name: file}, "talks": {timeline SUID: file}}.
+    /// sound/&lt;mission&gt;/ beside this DLL, with index.json {"films": {name: file}, "talks": {name: file}}; film.json says which number a talk has in this build.
     /// A mix follows the film's own clock. While it plays, the game's music, atmosphere and battle are turned down; the player's
     /// volume sliders (master, cutscenes, dialogue) still count. A film without a file is silent, as before.
     /// </summary>
@@ -30,15 +30,18 @@ namespace DoW4Film
         static readonly List<Track> All = new List<Track>();
         static readonly string[] Hushed = { "Music_Settings_Volume", "InGameSFX_Settings_Volume", "Atmo_Settings_Volume", "VO_Gameplay_Settings_Volume", "VO_Dialog_Settings_Volume" };
         static readonly Dictionary<string, float> _was = new Dictionary<string, float>(StringComparer.Ordinal);
-        static AudioSource _film, _talk; static Track _now, _said; static int _talkDone; static float _hush; static bool _groups, _listen; static int _jumps; static float _worst; static float _last, _lost;
+        static AudioSource _film, _talk; static Track _now, _said; static int _talkDone; static float _hush; static bool _groups, _listen; static int _jumps; static float _worst; static int _even; static float _last, _lost;
 
-        internal static void Load(string mission, Transform root)
+        internal static void Load(string mission, Transform root, JsonElement film)
         {
             var dir = Path.Combine(Entry.Dir, "sound", mission); var index = Path.Combine(dir, "index.json"); if (!File.Exists(index)) { Entry.Note("no sound for " + mission); return; }
             using var doc = JsonDocument.Parse(File.ReadAllText(index));
             Track Add(string f) { var t = new Track { File = Path.Combine(dir, f) }; All.Add(t); return t; }
             if (doc.RootElement.TryGetProperty("films", out var fs)) foreach (var f in fs.EnumerateObject()) Films[f.Name] = Add(f.Value.GetString());
-            if (doc.RootElement.TryGetProperty("talks", out var ts)) foreach (var t in ts.EnumerateObject()) Talks[int.Parse(t.Name)] = Add(t.Value.GetString());
+            if (doc.RootElement.TryGetProperty("talks", out var ts)) foreach (var t in ts.EnumerateObject())
+            {
+                if (film.TryGetProperty("talks", out var ids) && ids.TryGetProperty(t.Name, out var id)) Talks[id.GetInt32()] = Add(t.Value.GetString()); else Entry.Note("sound for a talk this mission does not have: " + t.Name);
+            }
             _film = Source("film_sound", root); _talk = Source("film_talk", root); _groups = false; Entry.Note($"sound: {Films.Count} films, {Talks.Count} talks");
         }
 
@@ -74,9 +77,11 @@ namespace DoW4Film
         {
             if (w.Clip == null || w.Filled < w.Total && w.Filled < (t + 2f) * w.Rate) return; // still loading
             if (!running || t >= w.Clip.length - .05f) { if (s.isPlaying) s.Pause(); return; }
-            if (s.clip != w.Clip) { s.clip = w.Clip; s.Play(); s.time = t; Entry.Note($"sound of {Path.GetFileName(w.File)} from {t:0.00}"); return; }
+            // the first second of a film stutters while the light and the place are swapped: come in, softly, when it runs evenly
+            if (s.clip != w.Clip) { _even = Time.unscaledDeltaTime < .07f ? _even + 1 : 0; if (_even < 8 && t < 2.5f) return; _even = 0; s.volume = 0f; s.clip = w.Clip; s.Play(); s.time = t; Entry.Note($"sound of {Path.GetFileName(w.File)} from {t:0.00}"); return; }
             if (!s.isPlaying) { s.Play(); s.time = t; return; }
-            // the picture's clock counts. After a hitch the sound walks back to it, up to 3 % faster or slower, which nobody hears;
+            if (s.volume < 1f) s.volume = Mathf.Min(1f, s.volume + Time.unscaledDeltaTime / .4f);
+            // the picture's clock counts. After a hitch the sound walks back to it, up to 3 % faster or slower;
             // it only jumps when it is far off and stays there, not for one long frame
             float off = s.time - t; s.pitch = Mathf.Abs(off) < .03f ? 1f : 1f - Mathf.Clamp(off * .3f, -.03f, .03f);
             _lost = Mathf.Abs(off) > .7f ? _lost + Time.unscaledDeltaTime : 0f;
