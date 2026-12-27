@@ -4,7 +4,6 @@
   tools/voice.py lines [missions/...] every spoken line -> voices/lines/<hash>.wav; only what is missing or changed
 Run with ~/.cache/qwen-tts-venv/bin/python. Model: Qwen3-TTS 1.7B (Apache 2.0): VoiceDesign makes the reference, Base speaks with it."""
 import glob
-import hashlib
 import json
 import os
 import re
@@ -13,10 +12,11 @@ import time
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-sys.path.insert(0, str(ROOT / "story"))
+sys.path[:0] = [str(ROOT / "story"), str(ROOT / "tools")]
 import soundfile as sf  # noqa: E402
 import torch  # noqa: E402
 from casting import CAST, spoken  # noqa: E402
+from voice_files import line_file  # noqa: E402
 
 V = ROOT / "voices"
 (V / "lines").mkdir(parents=True, exist_ok=True)
@@ -26,12 +26,6 @@ torch.set_num_threads(int(os.environ.get("THREADS", "11")))
 def model(kind):
     from qwen_tts import Qwen3TTSModel
     return Qwen3TTSModel.from_pretrained(f"Qwen/Qwen3-TTS-12Hz-1.7B-{kind}", device_map="cpu", dtype=getattr(torch, os.environ.get("DTYPE", "float32")), attn_implementation="sdpa")
-
-
-def line_file(who, mood, text):
-    ref = V / f"{who}_{mood}.wav"
-    tag = hashlib.sha1(ref.read_bytes()).hexdigest() if ref.exists() else "-"
-    return V / "lines" / (hashlib.sha1(f"{who}|{mood}|{tag}|{text}".encode()).hexdigest()[:16] + ".wav")
 
 
 def all_lines(files):

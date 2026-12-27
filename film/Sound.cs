@@ -30,7 +30,7 @@ namespace DoW4Film
         static readonly List<Track> All = new List<Track>();
         static readonly string[] Hushed = { "Music_Settings_Volume", "InGameSFX_Settings_Volume", "Atmo_Settings_Volume", "VO_Gameplay_Settings_Volume", "VO_Dialog_Settings_Volume" };
         static readonly Dictionary<string, float> _was = new Dictionary<string, float>(StringComparer.Ordinal);
-        static AudioSource _film, _talk; static Track _now, _said; static int _talkDone; static float _hush; static bool _groups; static int _jumps;
+        static AudioSource _film, _talk; static Track _now, _said; static int _talkDone; static float _hush; static bool _groups; static int _jumps; static float _last;
 
         internal static void Load(string mission, Transform root)
         {
@@ -58,9 +58,11 @@ namespace DoW4Film
         {
             if (_film == null) return; Groups(); Pump(film);
             Track want = null; if (film != null) Films.TryGetValue(film, out want);
-            Hush(Mathf.MoveTowards(_hush, want != null ? 1f : 0f, Time.unscaledDeltaTime / (want != null ? .35f : 1.5f)), false);
-            if (want != _now) { _film.Stop(); _film.clip = null; _now = want; _jumps = 0; }
-            if (_now != null) Follow(_film, _now, t, running);
+            Hush(Mathf.MoveTowards(_hush, want != null || _now != null && _film.isPlaying ? 1f : 0f, Time.unscaledDeltaTime / (want != null ? .35f : 1.5f)), false);
+            // a film that ran to its end may ring on for the few seconds its mix is longer; a skipped one is cut off
+            bool ring = want == null && _now != null && _film.isPlaying && _now.Clip != null && _now.Clip.length - _last < 6f;
+            if (want != _now && !ring) { _film.Stop(); _film.clip = null; _now = want; _jumps = 0; }
+            if (_now != null && !ring) { Follow(_film, _now, t, running); if (want != null) _last = t; }
             if (talk == 0) { _talkDone = 0; if (_said != null) { _talk.Stop(); _said = null; } }
             else if (talk != _talkDone && Talks.TryGetValue(talk, out var w))
             {
