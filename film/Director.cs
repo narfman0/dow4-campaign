@@ -111,7 +111,7 @@ namespace DoW4Film
         static readonly Dictionary<string, (float[] from, float[] to, float t0, float len)> Held = new Dictionary<string, (float[], float[], float, float)>(StringComparer.Ordinal);
         static readonly HashSet<string> Standing = new HashSet<string>(StringComparer.Ordinal);
         static FilmData _now; static float _t, _clock, _out; static int _done; static string _preset, _mission; static int _look;
-        const float Calibration = 2.2f; internal static float Freeze = -1; internal static readonly Dictionary<string, float[]> Override = new Dictionary<string, float[]>(StringComparer.Ordinal); internal static bool Free; internal static Vector3 FreePos, FreeRot; internal static float FreeFov = 45;
+        const float Calibration = .45f; internal static float Freeze = -1; internal static readonly Dictionary<string, float[]> Override = new Dictionary<string, float[]>(StringComparer.Ordinal); internal static bool Free; internal static Vector3 FreePos, FreeRot; internal static float FreeFov = 45;
         static Vector3 _savePos; static Quaternion _saveRot; static float _saveFov, _saveNear; static bool _moved;
         static Light _sun; static HDAdditionalLightData _sunH; static (float power, float temp, Color color, Quaternion rot, float vol) _sunWas; static bool _sunHeld;
 
@@ -159,7 +159,7 @@ namespace DoW4Film
         {
             if (_now != null) { _now = null; Back(); }
             FreeSun(); foreach (var s in Sets.Values) if (s.Root != null) UnityEngine.Object.Destroy(s.Root.gameObject);
-            Sets.Clear(); Waiting.Clear(); Films.Clear(); Cues.Clear(); Held.Clear(); Standing.Clear(); _values.Clear(); if (_root != null) UnityEngine.Object.Destroy(_root.gameObject); _root = null; _base = _film = null; _battle = IntPtr.Zero; _preset = null; _mission = null; Kit.Drop();
+            Sets.Clear(); Waiting.Clear(); Films.Clear(); Cues.Clear(); Held.Clear(); Standing.Clear(); _values.Clear(); if (_root != null) UnityEngine.Object.Destroy(_root.gameObject); _root = null; _base = _film = null; _battle = IntPtr.Zero; _preset = null; _mission = null; Kit.Drop(); Overlays(true);
         }
 
         static Set Get(string name)
@@ -238,22 +238,31 @@ namespace DoW4Film
         internal static void Before() { if (_moved && _cam != null) { var c = _cam.transform; c.localPosition = _savePos; c.localRotation = _saveRot; _cam.fieldOfView = _saveFov; _cam.nearClipPlane = _saveNear; } _moved = false; }
         static void Back() { Before(); }
 
+        static readonly List<CustomPass> _passes = new List<CustomPass>(); static bool _overlays = true;
+
+        /// <summary>The game marks units behind walls with their outline and darkens unexplored ground: not in a film.</summary>
+        static void Overlays(bool on)
+        {
+            if (on == _overlays) return; _overlays = on; foreach (var p in _passes) if (p != null) p.enabled = true; _passes.Clear(); if (on) return;
+            foreach (var v in Kit.All<CustomPassVolume>()) if (v != null && (v.name.StartsWith("Outline", StringComparison.Ordinal) || v.name.StartsWith("FogOfWar", StringComparison.Ordinal))) for (int i = 0; i < v.customPasses.Count; i++) { var p = v.customPasses[i]; if (p != null && p.enabled) { p.enabled = false; _passes.Add(p); } }
+        }
+
         /// <summary>Runs after the game has moved its camera, last thing before the picture is drawn.</summary>
         internal static void Late()
         {
-            if (_root == null) return; var cam = Camera.main; if (cam == null) return;
+            if (_root == null) return; var cam = Camera.main; if (cam == null) return; Overlays(_now == null);
             if (cam != _cam) { _cam = cam; var hd = cam.GetComponent<HDAdditionalCameraData>(); if (hd != null) { var m = hd.volumeLayerMask; m.m_Mask |= 1 << Layer; hd.volumeLayerMask = m; } }
             Eye = cam.transform; var f = _now; float t = _t;
 
             // values: what the cues hold, then what the film says
-            _values = new Dictionary<string, float[]>(StringComparer.Ordinal); foreach (var h in Held) _values[h.Key] = Now(h.Value);
+            _values = new Dictionary<string, float[]>(StringComparer.Ordinal); foreach (var h in Held) _values[h.Key] = Now(h.Value); foreach (var kv in Override) _values[kv.Key] = kv.Value;
             _base.V.weight = 1f; _base.Apply(Looks()); float shock = 0;
             if (f != null)
             {
                 foreach (var kv in f.Tracks) _values[kv.Key] = kv.Value.At(t); foreach (var kv in Override) _values[kv.Key] = kv.Value;
                 foreach (var h in f.Hits) shock += h.power * Kit.Hit(h.t, h.decay, t);
                 var look = Looks(); void Def(string k, params float[] v) { if (!look.ContainsKey(k)) look[k] = v; }
-                Def("ev", 9f); Def("bloom", .25f); Def("vig", .3f); Def("grain", .12f); Def("con", 16f); Def("sat", 8f); Def("chroma", .05f); Def("lens", -.08f); Def("fogtop", _root.position.y + 60f); Def("fogbase", Ground());
+                Def("ev", 9f); Def("bloom", .25f); Def("vig", .3f); Def("grain", .12f); Def("con", 12f); Def("sat", 8f); Def("chroma", .05f); Def("lens", -.08f); Def("fogtop", _root.position.y + 60f); Def("fogbase", Ground());
                 if (look.TryGetValue("ambient", out var amb)) look["ambient"] = new[] { amb[0] * .6f }; look["ev"] = new[] { look["ev"][0] - (_values.TryGetValue("cal", out var cal) ? cal[0] : Calibration) }; // the numbers in the story are made with tools/filmdraft.sh, which shows them brighter than the game does
                 if (shock > .001f) { look["ev"] = new[] { look["ev"][0] - .3f * shock }; look["chroma"] = new[] { Mathf.Min(1, look["chroma"][0] + .5f * shock) }; look["lens"] = new[] { look["lens"][0] - .14f * Mathf.Min(1.5f, shock) }; }
                 float black = _values.TryGetValue("black", out var bl) ? bl[0] : 0f, white = _values.TryGetValue("white", out var wh) ? wh[0] : 0f; if (black > 0 || white > 0) look["post"] = new[] { Mathf.Log(Mathf.Max(1 - black, .0004f), 2f) + white };

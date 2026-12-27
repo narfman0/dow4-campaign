@@ -53,14 +53,14 @@ def intro():
     # over the city: ships in the haze, then the towers, then in through the broken door
     f.shot(0, [[-66, 50, -36], [-46, 37, -22]], [[14, 22, 70], [4, 17, 44]], [50, 44], ease=.6)
     f.shot(a + 5, [[56, 9, -2], [42, 6, 6]], [[-8, 17, 26], [-7, 18, 28]], [48, 42])
-    f.shot(b, [[0, 1.7, -7], [0, 2.4, 1.5], [0, 3.2, 9]], [[0, 9, 30], [0, 11, 49], [0, 11, 49]], [46, 42], ease=.8)
+    f.shot(b, [[0, 5.0, -10], [0, 4.4, 1.5], [0, 3.4, 9]], [[0, 9, 30], [0, 11, 49], [0, 11, 49]], [46, 42], ease=.8)
     f.shot(c, [[-6.6, 1.0, 33.5], [-5.0, 1.3, 34.5]], [[.6, 1.9, 41], [.4, 2.0, 41]], [34, 30], focus=-1)
     f.shot(c + 8, [[5.5, 14, 6], [2.5, 15.5, 15]], [[-3, 3, 34], [-1, 5, 42]], [50, 46])
     f.face(d, VAEL1, dist=(2.9, 2.4), side=(1.0, .8), fov=30)
     f.shot(e, [[-6.9, .75, 40.4], [-6.6, .85, 42.2]], [[-3.4, 1.1, 43.8], [-1, 1.7, 42.6]], [38, 34], focus=[3.6, 7])
     f.over(g, OSS1, VAEL1, side=.8)
     f.face(h, OSS1, dist=(2.7, 1.9), side=(.9, .5), fov=(28, 25))
-    f.shot(i, [[0, 1.0, 8], [0, 1.4, 13]], [[0, 5, 49], [0, 6.5, 49]], [34, 32])
+    f.shot(i, [[0, 2.1, 8], [0, 2.5, 13]], [[0, 5, 49], [0, 6.5, 49]], [34, 32])
     f.shot(j - 1, [[-1.2, 2.0, 3.6], [-.6, 3.6, 2.6]], [[0, 10.5, 5.2], [0, 10.2, 5.2]], [52, 40], focus=-1)
     f.face(k + 1, OSS1, dist=(2.2, 1.6), side=(-.5, -.3), fov=(26, 22))
     f.hold(look_ev=6.7, look_fog=120, look_fogcolor=[1, .87, .68], look_sky=-1, look_ambient=.3, look_bloom=.32, look_sat=14, look_con=20, sun_yaw=250, sun_high=24, sun_power=5200, sun_temp=4300, sun_vol=1.2)
@@ -94,8 +94,8 @@ def seal():
     f.face(g, OSS2, dist=(2.8, 1.9), side=(-.8, -.4), up=1.4, fov=(28, 24))
     f.over(h, VAEL2, OSS2, back=1.9)
     f.shot(i, [[0, .75, 6.5], [0, .8, 4.6]], [[0, 2.0, -6.2], [0, 2.3, -6.2]], [30, 26], focus=-1)
-    f.hold(look_reflect=.15, look_ev=5.5, look_fog=70, look_fogcolor=[.85, .88, 1], look_sky=-3, look_ambient=.2, look_vig=.38, look_sat=6, sun_power=0)
-    f.key("crypt.down.power", (0, 34000), (e, 30000), (e + 1, 3000), (g + 4, 9000))
+    f.hold(look_reflect=.15, look_ev=6.1, look_fog=70, look_fogcolor=[.85, .88, 1], look_sky=-3, look_ambient=.2, look_vig=.38, look_sat=6, sun_power=0)
+    f.key("crypt.down.power", (0, 20000), (e, 16000), (e + .6, 600), (g + 4, 5000))
     for n in range(0, 360, 90):
         f.key(f"crypt.cl{n}.power", (0, 1300), (e - .1, 1300), (e + .4, 120), (g, 900))
         f.key(f"crypt.cc{n}.glass", (0, 9), (e - .1, 9), (e + .4, 1), (g, 7))
@@ -172,11 +172,11 @@ def mission():
         "title": "The Last Dawn I: First Light", "description": "Orison has asked for nothing in six hundred years. Three days ago it asked for you by name.",
         "keepUnits": {"1": False, "2": False, "3": False}, "light": "Morning", "sun": 250, "startsWithCutscene": True, "nudge": 30, "testAt": 200,
         "resources": {"Requisition": 700.0, "Power": 100.0},
-        "sets": SETS, "start": {"hold": {"look.fog": 420, "look.fogcolor": [1, .95, .88], "look.sat": 4}},
+        "sets": SETS, "start": {"hold": {"look.fog": 420, "look.fogcolor": [1, .95, .88], "look.sat": 4, "look.evcomp": .6}},
         "cues": {
             # the stone is lifted: one breath of the wrong light over the whole city, then morning again, a little paler
-            "breath": {"hold": {"look.sat": -45, "look.tint": [1, .55, .45], "look.evcomp": -1.2}, "seconds": 2},
-            "after": {"hold": {"look.sat": -8, "look.tint": [1, .95, .93], "look.evcomp": 0}, "seconds": 7},
+            "breath": {"hold": {"look.sat": -45, "look.tint": [1, .55, .45], "look.evcomp": -.8}, "seconds": 2},
+            "after": {"hold": {"look.sat": -8, "look.tint": [1, .95, .93], "look.evcomp": .4}, "seconds": 7},
             "evening": {"light": "Dusk", "hold": {"look.fog": 260, "look.fogcolor": [1, .8, .62], "look.sat": 0}, "seconds": 1}},
         "objectives": [
             {"id": "square", "text": "Fight through to the cathedral square", "start": True, "at": ALTAR, "done": {"flag": "square"}},

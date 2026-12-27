@@ -53,6 +53,10 @@ namespace DoW4Film
                 case "near": // near x y radius: what the map has there
                     foreach (var r in Kit.All<Renderer>().Where(r => r.enabled && !r.transform.root.name.StartsWith("film_", StringComparison.Ordinal) && Mathf.Abs(r.bounds.center.x - F(1)) < F(3) + r.bounds.extents.x && Mathf.Abs(r.bounds.center.z - F(2)) < F(3) + r.bounds.extents.z && r.bounds.max.y > .5f).OrderByDescending(r => r.bounds.size.magnitude).Take(40)) Note($"near {r.GetIl2CppType().Name} {r.name} < {r.transform.parent?.name} size {r.bounds.size} at {r.bounds.center} off {r.forceRenderingOff}");
                     break;
+                case "passes":
+                    foreach (var v in Kit.All<UnityEngine.Rendering.HighDefinition.CustomPassVolume>()) { var names = ""; for (int i = 0; i < v.customPasses.Count; i++) { var p = v.customPasses[i]; names += $" [{p.name} {p.GetIl2CppType().Name} on {p.enabled}]"; } Note($"pass {v.name} active {v.isActiveAndEnabled} {v.injectionPoint} global {v.isGlobal}{names}"); }
+                    break;
+                case "pass": foreach (var v in Kit.All<UnityEngine.Rendering.HighDefinition.CustomPassVolume>()) for (int i = 0; i < v.customPasses.Count; i++) if (v.customPasses[i].name.Contains(w[1])) v.customPasses[i].enabled = w[2] == "on"; break;
                 case "mark": Note("mark"); break;
                 default: Note("? " + w[0]); break;
             }

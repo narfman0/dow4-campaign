@@ -14,7 +14,7 @@ cp "$MODS/build/CustomMaps/DoW4CustomMaps.dll" "$B/plugins/DoW4CustomMaps/"
 rsync -a --delete "$ROOT/out/$ID/" "$B/plugins/DoW4CustomMaps/maps/$ID/"
 rm -rf "$B/plugins/DoW4Campaign/film/cmd"; STAGE=$ROOT/out/$ID/stage.json; [ ! -f "$STAGE" ] || take_stage "$STAGE"
 [ -z "${PICTURE:-}" ] || printf 'RES=%s\nQUALITY=%s\n' $PICTURE > "$B/../../../picture"   # e.g. "1920x1080 medium", this run only
-"$MODS/tools/boxrun.sh" "$NAME" "{\"scenario\":\"$ID\",\"seconds\":${4:-170},\"maxSeconds\":900,\"shotEvery\":${5:-8},\"untilFinished\":$UNTIL,\"fast\":true,\"speed\":${SPEED:-5}}"
+"$MODS/tools/boxrun.sh" "$NAME" "{\"scenario\":\"$ID\",\"seconds\":${4:-170},\"maxSeconds\":900,\"shotEvery\":${5:-8},\"untilFinished\":$UNTIL,\"endingGrace\":200,\"fast\":true,\"speed\":${SPEED:-5}}"
 O=$HOME/dow4-test/runs/$NAME; cp "$B/dumps/CustomMaps/custommaps.log" "$O/"
 grep -E "phase Running|screen|result|speed:|phase Quitting" "$O/autoplay.log" || true
 cp "$B/plugins/DoW4Campaign/film/log.txt" "$O/film.log" 2>/dev/null || true
