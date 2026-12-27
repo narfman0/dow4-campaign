@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Every shot of a mission's films at several exposures, without anybody there:
-#   tools/filmsweep.sh <spec> <run name> [exposure steps, default "0.45 1.2 2.0"]      (PICTURE="2560x720 high", FILMS="intro seal")
+#   tools/filmsweep.sh <spec> <run name> [exposure steps, default "0.45 1.2 2.0"]      (PICTURE="2560x720 high", FILMS=intro,seal)
 # Opens the workshop (tools/boxlive.sh), takes the middle of each shot, closes the game. Steps are values of Calibration in
 # film/Director.cs: higher is brighter. Sheets: ~/dow4-test/film/sweep/<run name>/<film>.jpg, one row per step, one column per shot.
 set -uo pipefail
@@ -15,7 +15,7 @@ grep -q "mission $ID" "$F/log.txt" || { echo "the mission never loaded"; exit 1;
 sleep 12
 python3 - "$SPEC" "${FILMS:-}" <<'PY' > "$OUT/plan.txt"
 import json, sys
-want = sys.argv[2].split()
+want = sys.argv[2].replace(",", " ").split()
 for name, d in json.load(open(sys.argv[1]))["dialogs"].items():
     if "film" in d and (not want or name in want):
         t = [s["t"] for s in d["film"]["shots"]] + [d["film"]["length"]]
