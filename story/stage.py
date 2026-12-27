@@ -44,7 +44,7 @@ class Film:
         self.f["shots"].append({"t": t, "p": p, "l": l, "fov": fov, **more})
 
     def face(self, t, who, dist=(2.6, 2.1), side=.5, up=1.6, fov=30, look=1.7, **more):
-        """Close on somebody's face; who = (place, yaw). dist and side may be pairs: from, to. side > 0 = from his left."""
+        """Close on somebody's face; who = (place, yaw). dist and side may be pairs: from, to. Ossian swings his hammer on the side > 0: film him from side < 0."""
         (x, y, z), yaw = who
         a = math.radians(yaw)
         two = lambda v: v if isinstance(v, (list, tuple)) else (v, v)

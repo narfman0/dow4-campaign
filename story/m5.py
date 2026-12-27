@@ -79,7 +79,7 @@ def back():
     f.shot(j - 1, [[-1.1, 1.0, 45.6], [-1.0, 1.4, 44.4]], [[-.8, 1.7, 38.6], [-.8, 1.8, 38.6]], [32, 28], focus=-1, **{"in": "ruin"})
     f.shot(k, [[0, 1.7, 31], [0, 5.5, 17], [0, 9.5, 8]], [[.4, 1.7, 38], [.2, 3, 40], [0, 6, 44]], [32, 46], ease=.7, **{"in": "ruin"})
     f.hold(look_fogcolor=[1, .62, .4], look_sky=-2.8, look_ambient=.28, look_bloom=.38, look_con=18, look_vig=.38, look_sat=0, sun_power=1.5, sun_yaw=120, sun_high=30)
-    f.key("look.ev", (0, 5.8), (a + .99, 5.8), (a + 1, 7.0), (e + 2.99, 7.0), (e + 3, 5.8), (g - .01, 5.8), (g, 7.0)); f.key("look.fog", (0, 420), (a + .99, 420), (a + 1, 110), (e + 2.99, 110), (e + 3, 420), (g - .01, 420), (g, 110))
+    f.key("look.ev", (0, 5.4), (a + .99, 5.4), (a + 1, 6.8), (e + 2.99, 6.8), (e + 3, 5.8), (g - .01, 5.8), (g, 6.3)); f.key("look.fog", (0, 420), (a + .99, 420), (a + 1, 110), (e + 2.99, 110), (e + 3, 420), (g - .01, 420), (g, 110))
     f.key("ruin.burn.power", (0, 240000)); f.key("ruin.burn2.power", (0, 130000)); f.key("ruin.rose.power", (0, 26000)); f.key("ruin.rose.color", (0, [.5, .6, 1])); f.key("ruin.nave.glass", (0, .5)); f.key("ruin.nave.color", (0, [1, .4, .2])); f.key("ruin.key.power", (0, 1500)); f.key("ruin.rim.power", (0, 3000)); f.key("ruin.rim.color", (0, [1, .4, .16]))
     for q, w in (("f1", 15000), ("f2", 11000), ("f3", 7000)):
         f.key(f"ruin.{q}.power", (0, 1)); f.key(f"ruin.{q}_l.power", (0, w))
@@ -114,7 +114,7 @@ def lance():
     f.shot(T0 + 5, [[34, 40, -36], [30, 48, -52]], [[-4, 40, 70], [-4, 42, 70]], [52, 48], shake=.2)
     f.shot(T0 + 10, [[0, 98, -120], [0, 120, -150]], [[0, 10, 50], [0, 0, 40]], [46, 50], shake=.1)
     f.hold(look_fog=460, look_fogcolor=[1, .74, .6], look_sky=-2.6, look_ambient=.3, look_bloom=.45, look_con=18, look_vig=.32, sun_power=1.5, sun_yaw=120, sun_high=30)
-    f.key("look.ev", (0, 5.8), (T0, 5.8), (T0 + .1, 8.4), (T0 + 1.6, 7.0), (T0 + 9, 6.6), (f.end, 6.0)); f.key("look.sat", (0, -8), (T0, -14), (T0 + 1, 10))
+    f.key("look.ev", (0, 5.2), (T0, 5.2), (T0 + .1, 8.0), (T0 + 1.6, 6.5), (T0 + 9, 6.0), (f.end, 5.5)); f.key("look.sat", (0, -8), (T0, -14), (T0 + 1, 10))
     city(f, .7)
     blaze(f, T0 + .5, T0 + 3, T0 + 3.6, T0 + 6, T0 + 6.6)
     f.key("vista.north.glass", (0, 5), (T0, 5), (T0 + .3, .15))
@@ -152,7 +152,7 @@ def ships():
     f.face(g - 1, MARP, dist=(2.2, 1.8), side=(-.6, -.4), look=1.55, up=1.5, fov=(28, 26))
     f.shot(h, [[-1.7, 1.8, -10.4], [-1.7, 2.6, -13]], [[-.6, 2.6, 2], [-.4, 4, 6]], [38, 46], ease=.7)
     pad_light(f, who=("vael", "marek", "people", "last", "guard", "brothers"))
-    f.key("look.ev", (0, 7.7)); f.key("look.sat", (0, 6)); f.key("pad.people.z", (0, 0), (f.t, 1.6), lin=True)
+    f.key("look.ev", (0, 6.9)); f.key("look.sat", (0, 6)); f.key("pad.people.z", (0, 0), (f.t, 1.6), lin=True)
     return f.done()
 
 
@@ -215,7 +215,7 @@ def finale(kind):
     f.key("pad.lander.y", (0, 0), (up - 7, 0), (up - 3, 6), (up + 7, 240)); f.key("pad.lander.z", (0, 0), (up - 3, 0), (up + 7, 90)); f.key("pad.lander.pitch", (0, 0), (up - 3, 0), (up, -14))
     who = ["vael" if kind < 2 else "lordvael", "marek", "guard", "last"]
     pad_light(f, lord=kind == 2, who=[*who, "letters"] if kind else who)
-    f.key("pad.door.power", (0, 70000), (up - 7, 70000), (up - 5, 9000), (up, 0)); f.key("look.ev", (0, 7.7), (up, 7.4))
+    f.key("pad.door.power", (0, 70000), (up - 7, 70000), (up - 5, 9000), (up, 0)); f.key("look.ev", (0, 7.0), (up, 6.8))
     if kind == 0:
         f.key("pad.vael.scale", (0, 1), (e + 1, 1), (e + 1.01, .001))
         f.shot(g, [[0, 250, -110], [0, 262, -100]], [[0, 120, 40], [0, 100, 40]], [44, 42], **{"in": "vista"})
@@ -230,7 +230,7 @@ def finale(kind):
         for q, (t, pw) in enumerate(((0, 9e6), (1.4, 8e6), (2.5, 8e6), (4.2, 9e6), (5.3, 9e6), (8, 3e7))):
             fall(f, "vista", f"s{q}", T0 + t, pw, 1.4 if q < 5 else 2.4)
         f.key("look.fog", (0, 90), (g - .01, 90), (g, 4000)); f.key("sun.yaw", (0, 120)); f.key("sun.high", (0, 30), (g - .01, 30), (g, 3), (E, 9)); f.key("sun.power", (0, 1.4), (g - .01, 1.4), (g, 1500), (E, 7000)); f.key("sun.temp", (0, 9000), (g - .01, 9000), (g, 2200), (E, 3400))
-        f.key("look.ev", (0, 7.7), (g - .01, 7.4), (g, 5.0), (T0 + .3, 5.8), (h, 5.4), (E, 5.0)); f.key("look.sat", (0, 6), (T0, 10), (h, 0), (E, -20)); f.key("look.sky", (0, -4.2), (g - .01, -4.2), (g, -1), (E, 0))
+        f.key("look.ev", (0, 7.0), (g - .01, 6.6), (g, 4.6), (T0 + .3, 5.8), (h, 5.4), (E, 5.0)); f.key("look.sat", (0, 6), (T0, 10), (h, 0), (E, -20)); f.key("look.sky", (0, -4.2), (g - .01, -4.2), (g, -1), (E, 0))
         f.key("white", (0, 0), (T0 + 7.9, 0), (T0 + 8.05, 1), (T0 + 10, 0))
     else:
         f.shot(g, [[-1.0, 1.3, -11.4], [0, 1.4, -12.8]], [[0, 2.0, -6.6], [0, 2.2, -6.6]], [34, 32], focus=-1)
@@ -241,7 +241,7 @@ def finale(kind):
         f.shot(T0 - .2, [[0, 1.0, -2.6], [0, .9, -3.2]], [[0, 7, -30], [0, 12, -30]], [48, 54], shake=.3)
         f.shot(E - 3.4, [[-.2, 1.7, -3.0], [-.2, 1.8, -3.5]], [[-.2, 1.75, -7], [-.2, 1.75, -7]], [34, 28], focus=-1, ease=.2, shake=.3)
         fall(f, "pad", "s0", W + .4, 9e6, .8); fall(f, "pad", "s1", W + 2.2, 7e6, 1.0); fall(f, "pad", "s2", W + 4.0, 6e6, 1.4); fall(f, "pad", "s3", T0 + 1.4, 6e6, 2.0); fall(f, "pad", "s4", E - .9, 3e7, 3.0)
-        f.key("look.ev", (0, 7.7), (W, 7.4), (W + .6, 8.0), (E - 1, 8.6)); f.key("look.sat", (0, -4), (W, -8), (E, 14)); f.key("white", (0, 0), (E - .9, 0), (E - .5, 2.5), (E, 4)); f.key("black", (0, 1), (3, 0), (E, 0)); f.key("pad.cityglow.power", (0, 520000), (W, 700000), (E - 1, 3000000))
+        f.key("look.ev", (0, 7.0), (W, 6.8), (W + .6, 7.3), (E - 1, 7.9)); f.key("look.sat", (0, -4), (W, -8), (E, 14)); f.key("white", (0, 0), (E - .9, 0), (E - .5, 2.5), (E, 4)); f.key("black", (0, 1), (3, 0), (E, 0)); f.key("pad.cityglow.power", (0, 520000), (W, 700000), (E - 1, 3000000))
         f.key("pad.letters.scale", (0, .001), (up, .001), (up + .1, 1)); f.key("pad.letters.z", (0, 0), (up, 0), (T0, 7)); f.key("pad.tear.power", (0, .2))
         if kind == 2:
             f.key("pad.tear.power", (0, .2), (T0, .55)); f.key("pad.key.color", (0, [1, .7, .42]), (c, [1, .7, .42]), (d, [1, .26, .1]))
