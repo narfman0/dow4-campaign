@@ -119,13 +119,9 @@ namespace DoW4Campaign
             }
 
             var set = new HashSet<string>(StringComparer.Ordinal);
-            var vars = plan.GetAllGlobalVariables();
-            if (vars == null || vars.Count == 0) return;
-            for (var i = 0; i < vars.Count; i++)
-            {
-                var id = vars[i]?.Identifier;
-                if (id != null && Cues.ContainsKey(id) && vars[i].Value?.TryCast<BooleanScriptingVariableValue>()?.Value == true) set.Add(id);
-            }
+            // ask by name: GetAllGlobalVariables lists the plan's starting values, not the running ones
+            foreach (var id in Order)
+                if (plan.TryGetGlobalVarialbe(id, out var v) && v?.Value?.TryCast<BooleanScriptingVariableValue>()?.Value == true) set.Add(id);
 
             foreach (var id in Order)
             {

@@ -1,0 +1,23 @@
+#!/usr/bin/env python3
+"""Install the film engine and what a mission's films need:  tools/film_assets.py <film.json> [...] <plugins/DoW4Campaign/film>"""
+import json
+import shutil
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "tools"))
+from build_mission import model_file  # noqa: E402
+
+*films, dest = map(Path, sys.argv[1:])
+(dest / "assets" / "tex").mkdir(parents=True, exist_ok=True)
+put = lambda a, b: None if b.exists() and b.stat().st_mtime >= a.stat().st_mtime and b.stat().st_size == a.stat().st_size else shutil.copy2(a, b)
+put(ROOT / "build" / "film" / "DoW4Film.dll", dest / "DoW4Film.dll")
+for p in (ROOT / "film" / "assets" / "tex").iterdir():
+    put(p, dest / "assets" / "tex" / p.name)
+models = {i["model"] for f in films for s in json.loads(f.read_text())["sets"].values() for i in s["items"] if "model" in i}
+for m in sorted(models):
+    to = dest / "assets" / "models" / f"{m}.tyrm"
+    to.parent.mkdir(parents=True, exist_ok=True)
+    put(model_file(m), to)
+print(f"film engine and {len(models)} models: {', '.join(sorted(models))}")

@@ -15,6 +15,7 @@ ASIDE=$(dirname "$(dirname "$B")")/../aside-campaign
 take_stage() {  # <stage.json>
   local P=$B/plugins/DoW4Factions C=$B/config/narfman0.dow4.factions.cfg id repo k
   mkdir -p "$B/plugins/DoW4Campaign"; cp "$ROOT/build/DoW4Campaign.dll" "$B/plugins/DoW4Campaign/"
+  [ ! -f "$(dirname "$1")/film.json" ] || python3 "$ROOT/tools/film_assets.py" "$(dirname "$1")/film.json" "$B/plugins/DoW4Campaign/film"
   if [ ! -d "$ASIDE" ]; then mkdir -p "$ASIDE"; [ ! -d "$P" ] || mv "$P" "$ASIDE/"; [ ! -f "$C" ] || mv "$C" "$ASIDE/"; fi
   mkdir -p "$P/packs"; cp "$FACTIONS"/build/DoW4Factions/{DoW4Factions,NVorbis}.dll "$P/"
   printf '[General]\nEnabled = true\n[Test]\nCensus = true\n' > "$C"

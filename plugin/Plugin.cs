@@ -31,6 +31,7 @@ namespace DoW4Campaign
             var h = new Harmony("narfman0.dow4.campaign");
             Stage.Read(Path.Combine(Paths.PluginPath, "DoW4CustomMaps", "maps"));
             Stage.Arm(h);
+            FilmHost.Arm(h, Path.Combine(home, "film"), Path.Combine(Paths.PluginPath, "DoW4CustomMaps", "maps"));
             if (Campaigns.All.Count == 0)
             {
                 L.LogInfo("No campaigns found.");

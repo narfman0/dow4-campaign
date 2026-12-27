@@ -1,0 +1,5224 @@
+{
+ "id": "HiveCity_Slums_LastDawn_m1",
+ "canvas": "HiveCity_Slums_c04m02_Beachhead",
+ "title": "The Last Dawn I: First Light",
+ "description": "Orison has asked for nothing in six hundred years. Three days ago it asked for you by name.",
+ "keepUnits": {
+  "1": false,
+  "2": false,
+  "3": false
+ },
+ "light": "Morning",
+ "sun": 250,
+ "startsWithCutscene": true,
+ "nudge": 30,
+ "testAt": 200,
+ "resources": {
+  "Requisition": 700.0,
+  "Power": 100.0
+ },
+ "sets": {
+  "chapel": {
+   "at": [
+    -430,
+    -84
+   ],
+   "yaw": 0,
+   "items": [
+    {
+     "shape": "nave",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "yaw": 0,
+     "id": "nave",
+     "bays": 7,
+     "bay": 7,
+     "width": 18,
+     "height": 20,
+     "ruin": 0.35,
+     "glass": 0
+    },
+    {
+     "shape": "pews",
+     "at": [
+      0,
+      0,
+      9
+     ],
+     "yaw": 0,
+     "id": "pews",
+     "rows": 9,
+     "width": 4.6,
+     "gap": 2.7
+    },
+    {
+     "shape": "tower",
+     "at": [
+      -14.5,
+      0,
+      1
+     ],
+     "yaw": 0,
+     "id": "tower",
+     "size": 8,
+     "height": 42,
+     "ruin": 0
+    },
+    {
+     "shape": "bell",
+     "at": [
+      0,
+      9.2,
+      5.2
+     ],
+     "yaw": 0,
+     "id": "bell",
+     "size": 2.6,
+     "swing": 0
+    },
+    {
+     "shape": "bell",
+     "at": [
+      -3.6,
+      10.4,
+      3.9
+     ],
+     "yaw": 0,
+     "id": "bell2",
+     "size": 1.5,
+     "swing": 0
+    },
+    {
+     "shape": "bell",
+     "at": [
+      3.5,
+      10.9,
+      4.0
+     ],
+     "yaw": 0,
+     "id": "bell3",
+     "size": 1.2,
+     "swing": 0
+    },
+    {
+     "shape": "dais",
+     "at": [
+      0,
+      0.3,
+      44.5
+     ],
+     "yaw": 0,
+     "id": "altar",
+     "radius": 3.4,
+     "steps": 3,
+     "rise": 0.26,
+     "stone": "lime"
+    },
+    {
+     "id": "saint",
+     "model": "sob/bld_shrine",
+     "at": [
+      0,
+      0.85,
+      45.6
+     ],
+     "yaw": 180,
+     "scale": 0.82
+    },
+    {
+     "shape": "candles",
+     "at": [
+      -3.6,
+      0.75,
+      43.8
+     ],
+     "yaw": 0,
+     "id": "c1",
+     "count": 40,
+     "radius": 1.2,
+     "seed": 1
+    },
+    {
+     "shape": "candles",
+     "at": [
+      3.6,
+      0.75,
+      43.8
+     ],
+     "yaw": 0,
+     "id": "c2",
+     "count": 40,
+     "radius": 1.2,
+     "seed": 2
+    },
+    {
+     "shape": "candles",
+     "at": [
+      -6.2,
+      0.12,
+      21
+     ],
+     "yaw": 0,
+     "id": "c3",
+     "count": 26,
+     "radius": 0.8,
+     "seed": 3
+    },
+    {
+     "shape": "candles",
+     "at": [
+      6.2,
+      0.12,
+      28
+     ],
+     "yaw": 0,
+     "id": "c4",
+     "count": 26,
+     "radius": 0.8,
+     "seed": 4
+    },
+    {
+     "shape": "candles",
+     "at": [
+      -6.2,
+      0.12,
+      35
+     ],
+     "yaw": 0,
+     "id": "c5",
+     "count": 26,
+     "radius": 0.8,
+     "seed": 5
+    },
+    {
+     "shape": "rubble",
+     "at": [
+      6.4,
+      0,
+      17
+     ],
+     "yaw": 0,
+     "id": "r1",
+     "radius": 4.5,
+     "count": 70,
+     "size": 1.1,
+     "seed": 3
+    },
+    {
+     "shape": "rubble",
+     "at": [
+      -5.8,
+      0,
+      26
+     ],
+     "yaw": 0,
+     "id": "r2",
+     "radius": 2.6,
+     "count": 30,
+     "size": 0.7,
+     "seed": 4
+    },
+    {
+     "shape": "rubble",
+     "at": [
+      5,
+      0,
+      40
+     ],
+     "yaw": 0,
+     "id": "r3",
+     "radius": 3,
+     "count": 34,
+     "size": 0.8,
+     "seed": 5
+    },
+    {
+     "shape": "rubble",
+     "at": [
+      9.5,
+      0,
+      -4
+     ],
+     "yaw": 0,
+     "id": "r4",
+     "radius": 6,
+     "count": 60,
+     "size": 1.3,
+     "seed": 6
+    },
+    {
+     "id": "haze",
+     "fog": [
+      30,
+      22,
+      70
+     ],
+     "at": [
+      0,
+      8,
+      24.5
+     ],
+     "mfp": 34,
+     "color": [
+      1,
+      0.93,
+      0.86
+     ],
+     "power": 1,
+     "tile": [
+      3,
+      1.4,
+      5
+     ]
+    },
+    {
+     "id": "dust",
+     "fx": "dust",
+     "at": [
+      0,
+      0,
+      24
+     ],
+     "size": [
+      15,
+      13,
+      46
+     ],
+     "count": 700,
+     "grain": 0.035,
+     "color": [
+      1,
+      0.85,
+      0.6
+     ],
+     "power": 0
+    },
+    {
+     "shape": "banner",
+     "at": [
+      -7.1,
+      9.6,
+      10.5
+     ],
+     "yaw": 90,
+     "id": "ban0",
+     "width": 2.2,
+     "height": 5.4
+    },
+    {
+     "shape": "banner",
+     "at": [
+      -7.1,
+      9.6,
+      24.5
+     ],
+     "yaw": 90,
+     "id": "ban1",
+     "width": 2.2,
+     "height": 5.4
+    },
+    {
+     "shape": "banner",
+     "at": [
+      7.1,
+      9.6,
+      31.5
+     ],
+     "yaw": -90,
+     "id": "ban2",
+     "width": 2.2,
+     "height": 5.4
+    },
+    {
+     "shape": "banner",
+     "at": [
+      -7.1,
+      9.6,
+      38.5
+     ],
+     "yaw": 90,
+     "id": "ban3",
+     "width": 2.2,
+     "height": 5.4
+    },
+    {
+     "id": "shaft0",
+     "light": "spot",
+     "at": [
+      27,
+      31,
+      8
+     ],
+     "aim": [
+      -3.5,
+      0,
+      15.5
+     ],
+     "power": 0,
+     "color": [
+      1.0,
+      0.72,
+      0.38
+     ],
+     "angle": 9,
+     "range": 90,
+     "shadow": 1024,
+     "vol": 5,
+     "radius": 0.02
+    },
+    {
+     "id": "shaft1",
+     "light": "spot",
+     "at": [
+      27,
+      31,
+      15
+     ],
+     "aim": [
+      -3.5,
+      0,
+      22.5
+     ],
+     "power": 0,
+     "color": [
+      1.0,
+      0.72,
+      0.38
+     ],
+     "angle": 11,
+     "range": 90,
+     "shadow": 1024,
+     "vol": 5,
+     "radius": 0.02
+    },
+    {
+     "id": "shaft2",
+     "light": "spot",
+     "at": [
+      27,
+      31,
+      25
+     ],
+     "aim": [
+      -3.5,
+      0,
+      32.5
+     ],
+     "power": 0,
+     "color": [
+      1.0,
+      0.72,
+      0.38
+     ],
+     "angle": 9,
+     "range": 90,
+     "shadow": 1024,
+     "vol": 5,
+     "radius": 0.02
+    },
+    {
+     "id": "shaft3",
+     "light": "spot",
+     "at": [
+      27,
+      31,
+      32
+     ],
+     "aim": [
+      -3.5,
+      0,
+      39.5
+     ],
+     "power": 0,
+     "color": [
+      1.0,
+      0.72,
+      0.38
+     ],
+     "angle": 11,
+     "range": 90,
+     "shadow": 1024,
+     "vol": 5,
+     "radius": 0.02
+    },
+    {
+     "id": "shaft4",
+     "light": "spot",
+     "at": [
+      27,
+      31,
+      38
+     ],
+     "aim": [
+      -3.5,
+      0,
+      45.5
+     ],
+     "power": 0,
+     "color": [
+      1.0,
+      0.72,
+      0.38
+     ],
+     "angle": 9,
+     "range": 90,
+     "shadow": 1024,
+     "vol": 5,
+     "radius": 0.02
+    },
+    {
+     "id": "rose",
+     "light": "spot",
+     "at": [
+      0,
+      16.0,
+      61
+     ],
+     "aim": [
+      0,
+      0,
+      20
+     ],
+     "power": 0,
+     "color": [
+      1,
+      0.55,
+      0.35
+     ],
+     "angle": 30,
+     "range": 110,
+     "shadow": 1024,
+     "vol": 4,
+     "radius": 0.05
+    },
+    {
+     "id": "altar1",
+     "light": "point",
+     "at": [
+      -3.6,
+      2.1,
+      43.4
+     ],
+     "power": 0,
+     "color": [
+      1.0,
+      0.42,
+      0.12
+     ],
+     "range": 26,
+     "flicker": 1,
+     "shadow": 512
+    },
+    {
+     "id": "altar2",
+     "light": "point",
+     "at": [
+      3.6,
+      2.1,
+      43.4
+     ],
+     "power": 0,
+     "color": [
+      1.0,
+      0.42,
+      0.12
+     ],
+     "range": 26,
+     "flicker": 1,
+     "shadow": 512
+    },
+    {
+     "id": "side1",
+     "light": "point",
+     "at": [
+      -5.6,
+      1.5,
+      21
+     ],
+     "power": 0,
+     "color": [
+      1.0,
+      0.42,
+      0.12
+     ],
+     "range": 16,
+     "flicker": 1,
+     "shadow": 512
+    },
+    {
+     "id": "side2",
+     "light": "point",
+     "at": [
+      5.6,
+      1.5,
+      28
+     ],
+     "power": 0,
+     "color": [
+      1.0,
+      0.42,
+      0.12
+     ],
+     "range": 16,
+     "flicker": 1,
+     "shadow": 512
+    },
+    {
+     "id": "side3",
+     "light": "point",
+     "at": [
+      -5.6,
+      1.5,
+      35
+     ],
+     "power": 0,
+     "color": [
+      1.0,
+      0.42,
+      0.12
+     ],
+     "range": 16,
+     "flicker": 1,
+     "shadow": 512
+    },
+    {
+     "id": "key",
+     "light": "spot",
+     "at": [
+      -6,
+      7,
+      37
+     ],
+     "aim": [
+      0,
+      1.8,
+      42
+     ],
+     "power": 0,
+     "color": [
+      1.0,
+      0.72,
+      0.38
+     ],
+     "angle": 34,
+     "range": 40,
+     "shadow": 1024,
+     "vol": 0.4
+    },
+    {
+     "id": "rim",
+     "light": "spot",
+     "at": [
+      5,
+      8,
+      48
+     ],
+     "aim": [
+      0,
+      1.6,
+      41
+     ],
+     "power": 0,
+     "color": [
+      0.78,
+      0.86,
+      1.0
+     ],
+     "angle": 40,
+     "range": 40,
+     "vol": 0.4
+    },
+    {
+     "id": "vael",
+     "model": "inq/justicar",
+     "at": [
+      -1.3,
+      0.12,
+      39.0
+     ],
+     "yaw": 44.0,
+     "clip": "idle_justicar_1",
+     "tint": [
+      0.42,
+      0.05,
+      0.045,
+      0.8
+     ]
+    },
+    {
+     "id": "ossian",
+     "model": "inq/chaplain",
+     "at": [
+      1.4,
+      0.36,
+      41.8
+     ],
+     "yaw": -136.0,
+     "clip": "idle_2_sword"
+    }
+   ]
+  },
+  "sky": {
+   "at": [
+    -430,
+    -84,
+    190
+   ],
+   "yaw": 20,
+   "items": [
+    {
+     "shape": "ship",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "yaw": 0,
+     "id": "ship0",
+     "length": 300,
+     "glass": 2.5,
+     "color": [
+      1,
+      0.75,
+      0.45
+     ]
+    },
+    {
+     "shape": "ship",
+     "at": [
+      -190,
+      60,
+      150
+     ],
+     "yaw": 0,
+     "id": "ship1",
+     "length": 210.0,
+     "glass": 2.5,
+     "color": [
+      1,
+      0.75,
+      0.45
+     ]
+    },
+    {
+     "shape": "ship",
+     "at": [
+      210,
+      40,
+      240
+     ],
+     "yaw": 0,
+     "id": "ship2",
+     "length": 240.0,
+     "glass": 2.5,
+     "color": [
+      1,
+      0.75,
+      0.45
+     ]
+    }
+   ]
+  },
+  "crypt": {
+   "at": [
+    -250,
+    -20
+   ],
+   "yaw": 0,
+   "items": [
+    {
+     "shape": "seal",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "yaw": 0,
+     "id": "seal",
+     "radius": 7.5,
+     "stone": "lime",
+     "glass": 0,
+     "color": [
+      1.0,
+      0.235,
+      0.055
+     ]
+    },
+    {
+     "shape": "arch",
+     "at": [
+      0.0,
+      0.0,
+      13.0
+     ],
+     "yaw": 0,
+     "id": "arch0",
+     "width": 7,
+     "height": 9,
+     "depth": 1.8,
+     "stone": "lime"
+    },
+    {
+     "shape": "arch",
+     "at": [
+      9.192,
+      0.0,
+      9.192
+     ],
+     "yaw": 45,
+     "id": "arch45",
+     "width": 7,
+     "height": 9,
+     "depth": 1.8,
+     "stone": "lime"
+    },
+    {
+     "shape": "arch",
+     "at": [
+      13.0,
+      0.0,
+      0.0
+     ],
+     "yaw": 90,
+     "id": "arch90",
+     "width": 7,
+     "height": 9,
+     "depth": 1.8,
+     "stone": "lime"
+    },
+    {
+     "shape": "arch",
+     "at": [
+      9.192,
+      0.0,
+      -9.192
+     ],
+     "yaw": 135,
+     "id": "arch135",
+     "width": 7,
+     "height": 9,
+     "depth": 1.8,
+     "stone": "lime"
+    },
+    {
+     "shape": "arch",
+     "at": [
+      0.0,
+      0.0,
+      -13.0
+     ],
+     "yaw": 180,
+     "id": "arch180",
+     "width": 7,
+     "height": 9,
+     "depth": 1.8,
+     "stone": "lime"
+    },
+    {
+     "shape": "arch",
+     "at": [
+      -9.192,
+      0.0,
+      -9.192
+     ],
+     "yaw": 225,
+     "id": "arch225",
+     "width": 7,
+     "height": 9,
+     "depth": 1.8,
+     "stone": "lime"
+    },
+    {
+     "shape": "arch",
+     "at": [
+      -13.0,
+      0.0,
+      -0.0
+     ],
+     "yaw": 270,
+     "id": "arch270",
+     "width": 7,
+     "height": 9,
+     "depth": 1.8,
+     "stone": "lime"
+    },
+    {
+     "shape": "arch",
+     "at": [
+      -9.192,
+      0.0,
+      9.192
+     ],
+     "yaw": 315,
+     "id": "arch315",
+     "width": 7,
+     "height": 9,
+     "depth": 1.8,
+     "stone": "lime"
+    },
+    {
+     "shape": "dais",
+     "at": [
+      0,
+      -0.35,
+      0
+     ],
+     "yaw": 0,
+     "id": "floor",
+     "radius": 19,
+     "steps": 1,
+     "rise": 0.3,
+     "stone": "lime"
+    },
+    {
+     "shape": "candles",
+     "at": [
+      3.746,
+      0.0,
+      9.272
+     ],
+     "yaw": 0,
+     "id": "cc0",
+     "count": 22,
+     "radius": 0.9,
+     "seed": 1
+    },
+    {
+     "shape": "candles",
+     "at": [
+      9.272,
+      0.0,
+      -3.746
+     ],
+     "yaw": 0,
+     "id": "cc90",
+     "count": 22,
+     "radius": 0.9,
+     "seed": 91
+    },
+    {
+     "shape": "candles",
+     "at": [
+      -3.746,
+      0.0,
+      -9.272
+     ],
+     "yaw": 0,
+     "id": "cc180",
+     "count": 22,
+     "radius": 0.9,
+     "seed": 181
+    },
+    {
+     "shape": "candles",
+     "at": [
+      -9.272,
+      0.0,
+      3.746
+     ],
+     "yaw": 0,
+     "id": "cc270",
+     "count": 22,
+     "radius": 0.9,
+     "seed": 271
+    },
+    {
+     "id": "cl0",
+     "light": "point",
+     "at": [
+      3.596,
+      1.4,
+      8.901
+     ],
+     "power": 0,
+     "color": [
+      1.0,
+      0.42,
+      0.12
+     ],
+     "range": 18,
+     "flicker": 1,
+     "shadow": 512
+    },
+    {
+     "id": "cl90",
+     "light": "point",
+     "at": [
+      8.901,
+      1.4,
+      -3.596
+     ],
+     "power": 0,
+     "color": [
+      1.0,
+      0.42,
+      0.12
+     ],
+     "range": 18,
+     "flicker": 1,
+     "shadow": 512
+    },
+    {
+     "id": "cl180",
+     "light": "point",
+     "at": [
+      -3.596,
+      1.4,
+      -8.901
+     ],
+     "power": 0,
+     "color": [
+      1.0,
+      0.42,
+      0.12
+     ],
+     "range": 18,
+     "flicker": 1,
+     "shadow": 512
+    },
+    {
+     "id": "cl270",
+     "light": "point",
+     "at": [
+      -8.901,
+      1.4,
+      3.596
+     ],
+     "power": 0,
+     "color": [
+      1.0,
+      0.42,
+      0.12
+     ],
+     "range": 18,
+     "flicker": 1,
+     "shadow": 512
+    },
+    {
+     "shape": "rubble",
+     "at": [
+      -9,
+      0,
+      7
+     ],
+     "yaw": 0,
+     "id": "fall",
+     "radius": 4,
+     "count": 50,
+     "size": 1.1,
+     "seed": 9
+    },
+    {
+     "id": "ossian",
+     "model": "inq/chaplain",
+     "at": [
+      0,
+      0.5,
+      -6.2
+     ],
+     "yaw": 0,
+     "clip": "idle_2_sword"
+    },
+    {
+     "id": "vael",
+     "model": "inq/justicar",
+     "at": [
+      -3.6,
+      0.5,
+      -8.6
+     ],
+     "yaw": 40,
+     "clip": "idle_justicar_2",
+     "tint": [
+      0.42,
+      0.05,
+      0.045,
+      0.8
+     ]
+    },
+    {
+     "id": "down",
+     "light": "spot",
+     "at": [
+      0,
+      24,
+      0
+     ],
+     "aim": [
+      0,
+      0,
+      0
+     ],
+     "power": 0,
+     "color": [
+      0.78,
+      0.86,
+      1.0
+     ],
+     "angle": 24,
+     "range": 60,
+     "shadow": 1024,
+     "vol": 6,
+     "radius": 0.05
+    },
+    {
+     "id": "glowup",
+     "light": "spot",
+     "at": [
+      0,
+      0.7,
+      0
+     ],
+     "aim": [
+      0,
+      12,
+      0
+     ],
+     "power": 0,
+     "color": [
+      1.0,
+      0.235,
+      0.055
+     ],
+     "angle": 100,
+     "range": 40,
+     "vol": 3
+    },
+    {
+     "id": "face",
+     "light": "spot",
+     "at": [
+      0,
+      1.1,
+      -2.6
+     ],
+     "aim": [
+      0,
+      2.4,
+      -6.2
+     ],
+     "power": 0,
+     "color": [
+      1.0,
+      0.235,
+      0.055
+     ],
+     "angle": 50,
+     "range": 16,
+     "shadow": 1024,
+     "vol": 0.2
+    },
+    {
+     "id": "vkey",
+     "light": "spot",
+     "at": [
+      -6.5,
+      4.5,
+      -5.5
+     ],
+     "aim": [
+      -3.6,
+      1.8,
+      -8.6
+     ],
+     "power": 0,
+     "color": [
+      1.0,
+      0.72,
+      0.38
+     ],
+     "angle": 34,
+     "range": 20,
+     "shadow": 1024,
+     "vol": 0.2
+    },
+    {
+     "id": "rim",
+     "light": "spot",
+     "at": [
+      3,
+      7,
+      -12
+     ],
+     "aim": [
+      0,
+      2,
+      -6.4
+     ],
+     "power": 0,
+     "color": [
+      0.45,
+      0.62,
+      1.0
+     ],
+     "angle": 40,
+     "range": 30,
+     "vol": 0.2
+    },
+    {
+     "id": "mist",
+     "fog": [
+      44,
+      12,
+      44
+     ],
+     "at": [
+      0,
+      5,
+      0
+     ],
+     "mfp": 20,
+     "color": [
+      0.85,
+      0.88,
+      1
+     ],
+     "power": 1
+    },
+    {
+     "id": "motes",
+     "fx": "embers",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "size": [
+      13,
+      9,
+      13
+     ],
+     "count": 260,
+     "grain": 0.05,
+     "color": [
+      1.0,
+      0.235,
+      0.055
+     ],
+     "power": 0
+    }
+   ]
+  }
+ },
+ "start": {
+  "hold": {
+   "look.fog": 420,
+   "look.fogcolor": [
+    1,
+    0.95,
+    0.88
+   ],
+   "look.sat": 4
+  }
+ },
+ "cues": {
+  "breath": {
+   "hold": {
+    "look.sat": -45,
+    "look.tint": [
+     1,
+     0.55,
+     0.45
+    ],
+    "look.evcomp": -1.2
+   },
+   "seconds": 2
+  },
+  "after": {
+   "hold": {
+    "look.sat": -8,
+    "look.tint": [
+     1,
+     0.95,
+     0.93
+    ],
+    "look.evcomp": 0
+   },
+   "seconds": 7
+  },
+  "evening": {
+   "light": "Dusk",
+   "hold": {
+    "look.fog": 260,
+    "look.fogcolor": [
+     1,
+     0.8,
+     0.62
+    ],
+    "look.sat": 0
+   },
+   "seconds": 1
+  }
+ },
+ "objectives": [
+  {
+   "id": "square",
+   "text": "Fight through to the cathedral square",
+   "start": true,
+   "at": [
+    -420,
+    -50
+   ],
+   "done": {
+    "flag": "square"
+   }
+  },
+  {
+   "id": "ward",
+   "text": "Clear the Weavers' Ward",
+   "start": false,
+   "at": [
+    -245,
+    -232
+   ],
+   "done": {
+    "groupDead": "ward"
+   }
+  },
+  {
+   "id": "stone",
+   "text": "Or let Ossian lift the stone: bring him to the crypt",
+   "level": "secondary",
+   "start": false,
+   "at": [
+    -255,
+    -20
+   ],
+   "done": {
+    "flag": "lifted"
+   }
+  },
+  {
+   "id": "camp",
+   "text": "Destroy the Ork headquarters",
+   "start": false,
+   "win": true,
+   "at": [
+    4,
+    -70
+   ],
+   "done": {
+    "flag": "won"
+   }
+  }
+ ],
+ "events": [
+  {
+   "id": "base",
+   "when": {
+    "at": 0
+   },
+   "do": [
+    {
+     "build": [
+      [
+       "bdg_spm_hq_s1",
+       -470,
+       -385
+      ],
+      [
+       "bdg_spm_production1_s1",
+       -478,
+       -455
+      ]
+     ],
+     "slot": 1
+    },
+    {
+     "ai": false,
+     "slot": 2
+    },
+    {
+     "spawn": [
+      [
+       "unit_spm_termcptuniq_default",
+       -440,
+       -390
+      ]
+     ],
+     "slot": 1,
+     "group": "vael"
+    },
+    {
+     "spawn": [
+      [
+       "unit_spm_chaplainuniq_default",
+       -434,
+       -384
+      ]
+     ],
+     "slot": 1,
+     "group": "ossian"
+    },
+    {
+     "spawn": [
+      [
+       "unit_spm_intercessor_boltrifle_default",
+       -425,
+       -395
+      ],
+      [
+       "unit_spm_intercessor_boltrifle_default",
+       -415,
+       -388
+      ],
+      [
+       "unit_spm_asintercessor_chainswd_default",
+       -430,
+       -372
+      ]
+     ],
+     "slot": 1,
+     "group": "first"
+    },
+    {
+     "spawn": [
+      [
+       "unit_imp_guardsman_lasgun_default",
+       -330,
+       -412
+      ],
+      [
+       "unit_imp_guardsman_lasgun_default",
+       -322,
+       -430
+      ],
+      [
+       "unit_imp_guardsman_lasgun_default",
+       -340,
+       -424
+      ],
+      [
+       "unit_imp_veteran_default",
+       -345,
+       -408
+      ]
+     ],
+     "slot": 3,
+     "group": "guard"
+    },
+    {
+     "spawn": [
+      [
+       "unit_ork_choppaboy_choppa_default",
+       -412,
+       -250
+      ],
+      [
+       "unit_ork_shootaboy_shoota_default",
+       -402,
+       -235
+      ],
+      [
+       "unit_ork_gretchin_blasta_default",
+       -420,
+       -238
+      ]
+     ],
+     "slot": 2,
+     "group": "street"
+    },
+    {
+     "spawn": [
+      [
+       "unit_ork_choppaboy_choppa_default",
+       -400,
+       -110
+      ],
+      [
+       "unit_ork_shootaboy_shoota_default",
+       -430,
+       -80
+      ],
+      [
+       "unit_ork_shootaboy_shoota_default",
+       -400,
+       -60
+      ],
+      [
+       "unit_ork_stormboy_choppa_default",
+       -450,
+       -40
+      ]
+     ],
+     "slot": 2,
+     "group": "at_square"
+    },
+    {
+     "spawn": [
+      [
+       "unit_ork_choppaboy_choppa_default",
+       -250,
+       -240
+      ],
+      [
+       "unit_ork_choppaboy_choppa_default",
+       -232,
+       -232
+      ],
+      [
+       "unit_ork_shootaboy_shoota_default",
+       -255,
+       -222
+      ],
+      [
+       "unit_ork_shootaboy_shoota_default",
+       -225,
+       -245
+      ],
+      [
+       "unit_ork_meganob_kustomshoota_default",
+       -240,
+       -222
+      ],
+      [
+       "unit_ork_meganob_kustomshoota_default",
+       -262,
+       -236
+      ],
+      [
+       "unit_ork_deffdread_bigshoota_default",
+       -245,
+       -262
+      ],
+      [
+       "unit_ork_choppaboy_choppa_default",
+       -205,
+       -232
+      ],
+      [
+       "unit_ork_shootaboy_shoota_default",
+       -290,
+       -232
+      ]
+     ],
+     "slot": 2,
+     "group": "ward"
+    },
+    {
+     "say": "intro"
+    }
+   ]
+  },
+  {
+   "id": "begin",
+   "when": {
+    "said": "intro"
+   },
+   "do": [
+    {
+     "message": "Drive north. The Guard hold the east road",
+     "seconds": 8
+    },
+    {
+     "wait": 25
+    },
+    {
+     "on": "raid"
+    }
+   ]
+  },
+  {
+   "id": "raid",
+   "when": {
+    "every": 95
+   },
+   "on": false,
+   "do": [
+    {
+     "ping": [
+      -230,
+      -400
+     ]
+    },
+    {
+     "spawn": [
+      [
+       "unit_ork_choppaboy_choppa_default",
+       -215,
+       -365
+      ],
+      [
+       "unit_ork_shootaboy_shoota_default",
+       -225,
+       -360
+      ]
+     ],
+     "slot": 2,
+     "group": "raid",
+     "attack": [
+      -335,
+      -418
+     ]
+    }
+   ]
+  },
+  {
+   "id": "help",
+   "when": {
+    "every": 80
+   },
+   "do": [
+    {
+     "spawn": [
+      [
+       "unit_imp_guardsman_lasgun_default",
+       -360,
+       -418
+      ]
+     ],
+     "slot": 3,
+     "group": "guard2",
+     "attack": [
+      -240,
+      -410
+     ]
+    }
+   ]
+  },
+  {
+   "id": "near_square",
+   "when": {
+    "near": [
+     -420,
+     -50
+    ],
+    "radius": 38
+   },
+   "do": [
+    {
+     "set": "square"
+    },
+    {
+     "wait": 2
+    },
+    {
+     "say": "seal"
+    }
+   ]
+  },
+  {
+   "id": "choice",
+   "when": {
+    "said": "seal"
+   },
+   "do": [
+    {
+     "objective": "ward"
+    },
+    {
+     "objective": "stone"
+    },
+    {
+     "on": "lift"
+    },
+    {
+     "say": "offer"
+    },
+    {
+     "on": "ward_dead"
+    }
+   ]
+  },
+  {
+   "id": "lift",
+   "when": {
+    "near": [
+     -255,
+     -20
+    ],
+    "radius": 14,
+    "by": "ossian"
+   },
+   "on": false,
+   "do": [
+    {
+     "set": "lifted"
+    },
+    {
+     "campaignFlag": "gift1"
+    },
+    {
+     "off": "raid"
+    },
+    {
+     "cue": "breath"
+    },
+    {
+     "shake": 0.5,
+     "seconds": 3
+    },
+    {
+     "say": "taken"
+    },
+    {
+     "wait": 3
+    },
+    {
+     "kill": "ward"
+    },
+    {
+     "wait": 3
+    },
+    {
+     "cue": "after"
+    }
+   ]
+  },
+  {
+   "id": "ward_dead",
+   "when": {
+    "groupDead": "ward"
+   },
+   "on": false,
+   "do": [
+    {
+     "off": "lift"
+    },
+    {
+     "wait": 3
+    },
+    {
+     "objective": "camp"
+    },
+    {
+     "ai": true,
+     "slot": 2
+    },
+    {
+     "give": "Requisition",
+     "amount": 500
+    },
+    {
+     "give": "Power",
+     "amount": 200
+    },
+    {
+     "spawn": [
+      [
+       "unit_spm_dreadnoughtrdm_onsgatling_default",
+       -432,
+       -350
+      ],
+      [
+       "unit_spm_eradic_meltarifle_default",
+       -418,
+       -352
+      ]
+     ],
+     "slot": 1,
+     "group": "second"
+    },
+    {
+     "spawn": [
+      [
+       "unit_imp_rogaldorntank_oppressor_default",
+       -300,
+       -420
+      ],
+      [
+       "unit_imp_veteran_default",
+       -310,
+       -410
+      ]
+     ],
+     "slot": 3,
+     "group": "armour",
+     "attack": [
+      -95,
+      -250
+     ]
+    },
+    {
+     "say": "ward"
+    },
+    {
+     "on": "counter"
+    }
+   ]
+  },
+  {
+   "id": "counter",
+   "when": {
+    "every": 110
+   },
+   "on": false,
+   "do": [
+    {
+     "ping": [
+      -120,
+      -60
+     ]
+    },
+    {
+     "spawn": [
+      [
+       "unit_ork_choppaboy_choppa_default",
+       -115,
+       -80
+      ],
+      [
+       "unit_ork_stormboy_choppa_default",
+       -110,
+       -70
+      ],
+      [
+       "unit_ork_shootaboy_shoota_default",
+       -120,
+       -95
+      ]
+     ],
+     "slot": 2,
+     "group": "waves",
+     "attack": [
+      -245,
+      -232
+     ]
+    }
+   ]
+  },
+  {
+   "id": "camp_down",
+   "when": {
+    "hqLost": 2
+   },
+   "do": [
+    {
+     "off": "counter"
+    },
+    {
+     "off": "raid"
+    },
+    {
+     "off": "help"
+    },
+    {
+     "wait": 3
+    },
+    {
+     "call": "end_clean"
+    },
+    {
+     "call": "end_gift"
+    }
+   ]
+  },
+  {
+   "id": "end_clean",
+   "when": {
+    "called": true
+   },
+   "if": [
+    {
+     "flag": "lifted",
+     "is": false
+    }
+   ],
+   "do": [
+    {
+     "cue": "evening"
+    },
+    {
+     "say": "bells"
+    }
+   ]
+  },
+  {
+   "id": "end_gift",
+   "when": {
+    "called": true
+   },
+   "if": [
+    {
+     "flag": "lifted"
+    }
+   ],
+   "do": [
+    {
+     "cue": "evening"
+    },
+    {
+     "say": "bells_gift"
+    }
+   ]
+  },
+  {
+   "id": "fin",
+   "when": {
+    "said": "bells"
+   },
+   "do": [
+    {
+     "set": "won"
+    }
+   ]
+  },
+  {
+   "id": "fin2",
+   "when": {
+    "said": "bells_gift"
+   },
+   "do": [
+    {
+     "set": "won"
+    }
+   ]
+  }
+ ],
+ "dialogs": {
+  "intro": {
+   "film": {
+    "sets": [
+     "chapel",
+     "sky"
+    ],
+    "shots": [
+     {
+      "t": 0,
+      "p": [
+       [
+        70,
+        -20,
+        -190
+       ],
+       [
+        40,
+        -28,
+        -120
+       ]
+      ],
+      "l": [
+       [
+        0,
+        12,
+        40
+       ],
+       [
+        0,
+        8,
+        60
+       ]
+      ],
+      "fov": [
+       38,
+       32
+      ],
+      "in": "sky",
+      "shake": 0.03
+     },
+     {
+      "t": 9,
+      "p": [
+       [
+        34,
+        5,
+        -46
+       ],
+       [
+        20,
+        9,
+        -34
+       ]
+      ],
+      "l": [
+       [
+        -4,
+        14,
+        10
+       ],
+       [
+        -3,
+        15,
+        14
+       ]
+      ],
+      "fov": [
+       44,
+       38
+      ]
+     },
+     {
+      "t": 15,
+      "p": [
+       [
+        0,
+        1.6,
+        -13
+       ],
+       [
+        0,
+        2.4,
+        1.5
+       ],
+       [
+        0,
+        3.2,
+        9
+       ]
+      ],
+      "l": [
+       [
+        0,
+        9,
+        30
+       ],
+       [
+        0,
+        11,
+        49
+       ],
+       [
+        0,
+        11,
+        49
+       ]
+      ],
+      "fov": [
+       46,
+       42
+      ],
+      "ease": 0.8
+     },
+     {
+      "t": 22,
+      "p": [
+       [
+        -6.6,
+        1.0,
+        33.5
+       ],
+       [
+        -5.0,
+        1.3,
+        34.5
+       ]
+      ],
+      "l": [
+       [
+        0.6,
+        1.9,
+        41
+       ],
+       [
+        0.4,
+        2.0,
+        41
+       ]
+      ],
+      "fov": [
+       34,
+       30
+      ],
+      "focus": -1
+     },
+     {
+      "t": 30,
+      "p": [
+       [
+        5.5,
+        14,
+        6
+       ],
+       [
+        2.5,
+        15.5,
+        15
+       ]
+      ],
+      "l": [
+       [
+        -3,
+        3,
+        34
+       ],
+       [
+        -1,
+        5,
+        42
+       ]
+      ],
+      "fov": [
+       50,
+       46
+      ]
+     },
+     {
+      "t": 35,
+      "p": [
+       [
+        1.434,
+        1.72,
+        40.391
+       ],
+       [
+        0.943,
+        1.72,
+        40.171
+       ]
+      ],
+      "l": [
+       -1.3,
+       1.82,
+       39.0
+      ],
+      "fov": 30,
+      "focus": -1,
+      "shake": 0.03
+     },
+     {
+      "t": 44,
+      "p": [
+       [
+        -6.9,
+        0.75,
+        40.4
+       ],
+       [
+        -6.6,
+        0.85,
+        42.2
+       ]
+      ],
+      "l": [
+       [
+        -3.4,
+        1.1,
+        43.8
+       ],
+       [
+        -1,
+        1.7,
+        42.6
+       ]
+      ],
+      "fov": [
+       38,
+       34
+      ],
+      "focus": [
+       3.6,
+       7
+      ]
+     },
+     {
+      "t": 53,
+      "p": [
+       [
+        1.865,
+        2.36,
+        43.435
+       ],
+       [
+        1.622,
+        2.36,
+        43.183
+       ]
+      ],
+      "l": [
+       -1.3,
+       1.77,
+       39.0
+      ],
+      "fov": 34,
+      "focus": -1,
+      "shake": 0.03
+     },
+     {
+      "t": 56,
+      "p": [
+       [
+        -1.123,
+        1.96,
+        40.483
+       ],
+       [
+        -0.28,
+        1.96,
+        40.781
+       ]
+      ],
+      "l": [
+       1.4,
+       2.06,
+       41.8
+      ],
+      "fov": [
+       28,
+       25
+      ],
+      "focus": -1,
+      "shake": 0.03
+     },
+     {
+      "t": 67,
+      "p": [
+       [
+        0,
+        1.0,
+        8
+       ],
+       [
+        0,
+        1.4,
+        13
+       ]
+      ],
+      "l": [
+       [
+        0,
+        5,
+        49
+       ],
+       [
+        0,
+        6.5,
+        49
+       ]
+      ],
+      "fov": [
+       34,
+       32
+      ]
+     },
+     {
+      "t": 73,
+      "p": [
+       [
+        -1.2,
+        2.0,
+        3.6
+       ],
+       [
+        -0.6,
+        3.6,
+        2.6
+       ]
+      ],
+      "l": [
+       [
+        0,
+        10.5,
+        5.2
+       ],
+       [
+        0,
+        10.2,
+        5.2
+       ]
+      ],
+      "fov": [
+       52,
+       40
+      ],
+      "focus": -1
+     },
+     {
+      "t": 84,
+      "p": [
+       [
+        0.231,
+        1.96,
+        39.87
+       ],
+       [
+        0.504,
+        1.96,
+        40.441
+       ]
+      ],
+      "l": [
+       1.4,
+       2.06,
+       41.8
+      ],
+      "fov": [
+       26,
+       22
+      ],
+      "focus": -1,
+      "shake": 0.03
+     }
+    ],
+    "tracks": {
+     "black": [
+      [
+       0,
+       1
+      ],
+      [
+       3,
+       0
+      ],
+      [
+       91,
+       0
+      ],
+      [
+       92.8,
+       1
+      ]
+     ],
+     "look.ev": [
+      [
+       0,
+       9.6
+      ],
+      [
+       14.99,
+       9.6
+      ],
+      [
+       15,
+       9.0
+      ],
+      [
+       20,
+       6.7
+      ]
+     ],
+     "look.fog": [
+      [
+       0,
+       170
+      ]
+     ],
+     "look.fogcolor": [
+      [
+       0,
+       1,
+       0.93,
+       0.84
+      ]
+     ],
+     "look.sky": [
+      [
+       0,
+       -1
+      ]
+     ],
+     "look.ambient": [
+      [
+       0,
+       0.3
+      ]
+     ],
+     "look.bloom": [
+      [
+       0,
+       0.32
+      ]
+     ],
+     "look.sat": [
+      [
+       0,
+       2
+      ]
+     ],
+     "sun.yaw": [
+      [
+       0,
+       250
+      ]
+     ],
+     "sun.high": [
+      [
+       0,
+       24
+      ]
+     ],
+     "sun.power": [
+      [
+       0,
+       5200
+      ]
+     ],
+     "sun.temp": [
+      [
+       0,
+       4300
+      ]
+     ],
+     "sun.vol": [
+      [
+       0,
+       1.2
+      ]
+     ],
+     "chapel.shaft0.power": [
+      [
+       0,
+       300000.0
+      ]
+     ],
+     "chapel.shaft0.color": [
+      [
+       0,
+       1.0,
+       0.72,
+       0.38
+      ]
+     ],
+     "chapel.shaft1.power": [
+      [
+       0,
+       264000.0
+      ]
+     ],
+     "chapel.shaft1.color": [
+      [
+       0,
+       1.0,
+       0.72,
+       0.38
+      ]
+     ],
+     "chapel.shaft2.power": [
+      [
+       0,
+       228000.0
+      ]
+     ],
+     "chapel.shaft2.color": [
+      [
+       0,
+       1.0,
+       0.72,
+       0.38
+      ]
+     ],
+     "chapel.shaft3.power": [
+      [
+       0,
+       192000.0
+      ]
+     ],
+     "chapel.shaft3.color": [
+      [
+       0,
+       1.0,
+       0.72,
+       0.38
+      ]
+     ],
+     "chapel.shaft4.power": [
+      [
+       0,
+       156000.0
+      ]
+     ],
+     "chapel.shaft4.color": [
+      [
+       0,
+       1.0,
+       0.72,
+       0.38
+      ]
+     ],
+     "chapel.rose.power": [
+      [
+       0,
+       90000
+      ]
+     ],
+     "chapel.nave.glass": [
+      [
+       0,
+       0.8
+      ]
+     ],
+     "chapel.altar1.power": [
+      [
+       0,
+       1300.0
+      ]
+     ],
+     "chapel.altar2.power": [
+      [
+       0,
+       1300.0
+      ]
+     ],
+     "chapel.side1.power": [
+      [
+       0,
+       700.0
+      ]
+     ],
+     "chapel.side2.power": [
+      [
+       0,
+       700.0
+      ]
+     ],
+     "chapel.side3.power": [
+      [
+       0,
+       700.0
+      ]
+     ],
+     "chapel.dust.power": [
+      [
+       0,
+       1
+      ]
+     ],
+     "chapel.key.power": [
+      [
+       0,
+       2600
+      ]
+     ],
+     "chapel.rim.power": [
+      [
+       0,
+       9000
+      ]
+     ],
+     "chapel.bell.swing": [
+      [
+       73,
+       0
+      ],
+      [
+       74,
+       1.2
+      ],
+      [
+       85,
+       6
+      ],
+      [
+       89,
+       9
+      ]
+     ],
+     "sky.ship0.z": {
+      "lin": [
+       [
+        0,
+        0
+       ],
+       [
+        11,
+        36
+       ]
+      ]
+     },
+     "sky.ship1.z": {
+      "lin": [
+       [
+        0,
+        0
+       ],
+       [
+        11,
+        30
+       ]
+      ]
+     }
+    },
+    "presets": [
+     [
+      0,
+      "Morning"
+     ]
+    ],
+    "length": 93
+   },
+   "lines": [
+    [
+     null,
+     "",
+     5
+    ],
+    [
+     "speaker_companymaster",
+     "Orison. Forty million souls and one cathedral. It has not asked the Imperium for anything in six hundred years.",
+     9
+    ],
+    [
+     null,
+     "",
+     1
+    ],
+    [
+     "speaker_companymaster",
+     "Three days ago it asked for us by name.",
+     5
+    ],
+    [
+     null,
+     "",
+     2
+    ],
+    [
+     "speaker_chaplain",
+     "They built this when the first ships came down, Captain. Before there were streets. They were afraid of the dark, and they built a window.",
+     12
+    ],
+    [
+     null,
+     "",
+     1
+    ],
+    [
+     "speaker_companymaster",
+     "The Orks have broken the south wall. We hold half a landing field and the Guard holds less.",
+     9
+    ],
+    [
+     "speaker_chaplain",
+     "And yet the candles are lit. Someone came here this morning, under the guns, and lit them.",
+     8
+    ],
+    [
+     null,
+     "",
+     1
+    ],
+    [
+     "speaker_companymaster",
+     "You sound moved, Chaplain.",
+     3
+    ],
+    [
+     "speaker_chaplain",
+     "I have spent two centuries looking for rot in good men. Allow me one hour in which I find none.",
+     10
+    ],
+    [
+     null,
+     "",
+     1
+    ],
+    [
+     "speaker_companymaster",
+     "You have until the guns are ready.",
+     4
+    ],
+    [
+     null,
+     "",
+     3
+    ],
+    [
+     "speaker_chaplain",
+     "Captain. The bells. The Guard say they have not been rung since the siege began.",
+     8
+    ],
+    [
+     null,
+     "",
+     1
+    ],
+    [
+     "speaker_chaplain",
+     "Then why is the rope still moving?",
+     4
+    ],
+    [
+     null,
+     "",
+     3
+    ]
+   ],
+   "stay": false,
+   "calls": []
+  },
+  "seal": {
+   "film": {
+    "sets": [
+     "crypt"
+    ],
+    "shots": [
+     {
+      "t": 0,
+      "p": [
+       [
+        0,
+        17,
+        -3
+       ],
+       [
+        0,
+        10,
+        -9
+       ]
+      ],
+      "l": [
+       [
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0.5,
+        -1
+       ]
+      ],
+      "fov": [
+       54,
+       46
+      ],
+      "roll": [
+       -12,
+       0
+      ],
+      "ease": 0.8
+     },
+     {
+      "t": 4,
+      "p": [
+       [
+        7.5,
+        1.6,
+        -11
+       ],
+       [
+        6.4,
+        1.7,
+        -11.4
+       ]
+      ],
+      "l": [
+       [
+        -1.6,
+        1.5,
+        -6.5
+       ],
+       [
+        -1.4,
+        1.5,
+        -6.3
+       ]
+      ],
+      "fov": [
+       40,
+       36
+      ],
+      "focus": 8
+     },
+     {
+      "t": 10,
+      "p": [
+       [
+        1.2,
+        1.7,
+        -3.0
+       ],
+       [
+        0.8,
+        1.7,
+        -3.7
+       ]
+      ],
+      "l": [
+       0.0,
+       2.2,
+       -6.2
+      ],
+      "fov": [
+       30,
+       27
+      ],
+      "focus": -1,
+      "shake": 0.03
+     },
+     {
+      "t": 17,
+      "p": [
+       [
+        14,
+        6,
+        9
+       ],
+       [
+        9,
+        7.5,
+        13
+       ]
+      ],
+      "l": [
+       [
+        0,
+        1,
+        -3
+       ],
+       [
+        0,
+        1,
+        -3
+       ]
+      ],
+      "fov": [
+       44,
+       42
+      ]
+     },
+     {
+      "t": 23,
+      "p": [
+       [
+        -1.393,
+        2.1,
+        -7.058
+       ],
+       [
+        -1.585,
+        2.1,
+        -7.288
+       ]
+      ],
+      "l": [
+       -3.6,
+       2.2,
+       -8.6
+      ],
+      "fov": 30,
+      "focus": -1,
+      "shake": 0.03
+     },
+     {
+      "t": 28,
+      "p": [
+       [
+        -4.4,
+        0.9,
+        3.2
+       ],
+       [
+        -2.6,
+        0.8,
+        1.0
+       ]
+      ],
+      "l": [
+       [
+        0,
+        0.8,
+        -1.5
+       ],
+       [
+        0,
+        1.6,
+        -5
+       ]
+      ],
+      "fov": [
+       38,
+       34
+      ],
+      "focus": [
+       4,
+       6
+      ]
+     },
+     {
+      "t": 36,
+      "p": [
+       [
+        0,
+        9.5,
+        0.2
+       ],
+       [
+        0,
+        6.0,
+        0.2
+       ]
+      ],
+      "l": [
+       [
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0
+       ]
+      ],
+      "fov": [
+       50,
+       40
+      ],
+      "roll": [
+       0,
+       14
+      ],
+      "ease": 0.3
+     },
+     {
+      "t": 40,
+      "p": [
+       [
+        -0.8,
+        1.9,
+        -3.4
+       ],
+       [
+        -0.4,
+        1.9,
+        -4.3
+       ]
+      ],
+      "l": [
+       0.0,
+       2.2,
+       -6.2
+      ],
+      "fov": [
+       28,
+       24
+      ],
+      "focus": -1,
+      "shake": 0.03
+     },
+     {
+      "t": 51,
+      "p": [
+       [
+        -4.765,
+        2.5,
+        -10.278
+       ],
+       [
+        -4.474,
+        2.5,
+        -10.084
+       ]
+      ],
+      "l": [
+       0,
+       2.15,
+       -6.2
+      ],
+      "fov": 34,
+      "focus": -1,
+      "shake": 0.03
+     },
+     {
+      "t": 56,
+      "p": [
+       [
+        0,
+        0.75,
+        6.5
+       ],
+       [
+        0,
+        0.8,
+        4.6
+       ]
+      ],
+      "l": [
+       [
+        0,
+        2.0,
+        -6.2
+       ],
+       [
+        0,
+        2.3,
+        -6.2
+       ]
+      ],
+      "fov": [
+       30,
+       26
+      ],
+      "focus": -1
+     }
+    ],
+    "tracks": {
+     "black": [
+      [
+       0,
+       1
+      ],
+      [
+       3,
+       0
+      ],
+      [
+       66,
+       0
+      ],
+      [
+       67.8,
+       1
+      ]
+     ],
+     "look.ev": [
+      [
+       0,
+       5.0
+      ]
+     ],
+     "look.fog": [
+      [
+       0,
+       110
+      ]
+     ],
+     "look.fogcolor": [
+      [
+       0,
+       0.85,
+       0.88,
+       1
+      ]
+     ],
+     "look.sky": [
+      [
+       0,
+       -3
+      ]
+     ],
+     "look.ambient": [
+      [
+       0,
+       0.2
+      ]
+     ],
+     "look.vig": [
+      [
+       0,
+       0.38
+      ]
+     ],
+     "look.sat": [
+      [
+       0,
+       -8
+      ],
+      [
+       36,
+       -8
+      ],
+      [
+       36.5,
+       10
+      ],
+      [
+       42,
+       -2
+      ]
+     ],
+     "sun.power": [
+      [
+       0,
+       0
+      ]
+     ],
+     "crypt.down.power": [
+      [
+       0,
+       90000
+      ],
+      [
+       36,
+       90000
+      ],
+      [
+       37,
+       26000
+      ],
+      [
+       44,
+       40000
+      ]
+     ],
+     "crypt.cl0.power": [
+      [
+       0,
+       1300
+      ],
+      [
+       35.9,
+       1300
+      ],
+      [
+       36.4,
+       120
+      ],
+      [
+       40,
+       900
+      ]
+     ],
+     "crypt.cl90.power": [
+      [
+       0,
+       1300
+      ],
+      [
+       35.9,
+       1300
+      ],
+      [
+       36.4,
+       120
+      ],
+      [
+       40,
+       900
+      ]
+     ],
+     "crypt.cl180.power": [
+      [
+       0,
+       1300
+      ],
+      [
+       35.9,
+       1300
+      ],
+      [
+       36.4,
+       120
+      ],
+      [
+       40,
+       900
+      ]
+     ],
+     "crypt.cl270.power": [
+      [
+       0,
+       1300
+      ],
+      [
+       35.9,
+       1300
+      ],
+      [
+       36.4,
+       120
+      ],
+      [
+       40,
+       900
+      ]
+     ],
+     "crypt.seal.glass": [
+      [
+       0,
+       0.04
+      ],
+      [
+       28,
+       0.1
+      ],
+      [
+       36,
+       0.3
+      ],
+      [
+       36.4,
+       6
+      ],
+      [
+       38.6,
+       0.8
+      ],
+      [
+       56,
+       1.6
+      ],
+      [
+       60,
+       2.4
+      ]
+     ],
+     "crypt.glowup.power": [
+      [
+       0,
+       0
+      ],
+      [
+       36,
+       200
+      ],
+      [
+       36.4,
+       9000
+      ],
+      [
+       38.6,
+       900
+      ],
+      [
+       60,
+       2600
+      ]
+     ],
+     "crypt.face.power": [
+      [
+       0,
+       0
+      ],
+      [
+       28,
+       300
+      ],
+      [
+       36.4,
+       2600
+      ],
+      [
+       38.6,
+       900
+      ],
+      [
+       40,
+       1500
+      ],
+      [
+       60,
+       2300
+      ]
+     ],
+     "crypt.rim.power": [
+      [
+       0,
+       5200
+      ]
+     ],
+     "crypt.vkey.power": [
+      [
+       0,
+       2600
+      ]
+     ],
+     "crypt.motes.power": [
+      [
+       0,
+       0
+      ],
+      [
+       36,
+       0.1
+      ],
+      [
+       37,
+       1
+      ],
+      [
+       60,
+       0.7
+      ]
+     ]
+    },
+    "presets": [
+     [
+      0,
+      "Morning"
+     ]
+    ],
+    "hits": [
+     [
+      36.3,
+      0.7,
+      0.8
+     ]
+    ],
+    "length": 68
+   },
+   "lines": [
+    [
+     null,
+     "",
+     4
+    ],
+    [
+     "speaker_companymaster",
+     "This is not on any plan of the city.",
+     5
+    ],
+    [
+     null,
+     "",
+     1
+    ],
+    [
+     "speaker_chaplain",
+     "It is older than the plans. The cathedral was not built here to be near Heaven, Captain. It was built here to be a weight.",
+     12
+    ],
+    [
+     null,
+     "",
+     1
+    ],
+    [
+     "speaker_companymaster",
+     "On what?",
+     3
+    ],
+    [
+     null,
+     "",
+     2
+    ],
+    [
+     "speaker_chaplain",
+     "Listen. No, not with the helmet. Do you hear it count?",
+     6
+    ],
+    [
+     null,
+     "",
+     2
+    ],
+    [
+     "speaker_voices",
+     "...one...",
+     3
+    ],
+    [
+     null,
+     "",
+     1
+    ],
+    [
+     "speaker_chaplain",
+     "It knows the Orks in the Weavers' Ward. Each of them. It would take them, all in one breath, if we lifted one stone.",
+     11
+    ],
+    [
+     "speaker_companymaster",
+     "And what does it want for that?",
+     4
+    ],
+    [
+     null,
+     "",
+     1
+    ],
+    [
+     "speaker_chaplain",
+     "Nothing. That is what troubles me. It has asked for nothing at all.",
+     7
+    ],
+    [
+     null,
+     "",
+     2
+    ]
+   ],
+   "stay": false,
+   "calls": []
+  },
+  "bells": {
+   "film": {
+    "sets": [
+     "chapel"
+    ],
+    "shots": [
+     {
+      "t": 0,
+      "p": [
+       [
+        -7,
+        13.5,
+        20
+       ],
+       [
+        -3,
+        9,
+        14
+       ]
+      ],
+      "l": [
+       [
+        2,
+        3,
+        40
+       ],
+       [
+        1,
+        4,
+        45
+       ]
+      ],
+      "fov": [
+       48,
+       44
+      ],
+      "ease": 0.8
+     },
+     {
+      "t": 6,
+      "p": [
+       [
+        0.055,
+        1.72,
+        42.418
+       ],
+       [
+        -0.213,
+        1.72,
+        41.565
+       ]
+      ],
+      "l": [
+       -1.3,
+       1.82,
+       39.0
+      ],
+      "fov": [
+       30,
+       28
+      ],
+      "focus": -1,
+      "shake": 0.03
+     },
+     {
+      "t": 15,
+      "p": [
+       [
+        -3.753,
+        2.12,
+        37.753
+       ],
+       [
+        -3.51,
+        2.12,
+        38.005
+       ]
+      ],
+      "l": [
+       1.4,
+       2.01,
+       41.8
+      ],
+      "fov": 34,
+      "focus": -1,
+      "shake": 0.03
+     },
+     {
+      "t": 24,
+      "p": [
+       [
+        -1.054,
+        1.96,
+        40.555
+       ],
+       [
+        -0.421,
+        1.96,
+        40.778
+       ]
+      ],
+      "l": [
+       1.4,
+       2.06,
+       41.8
+      ],
+      "fov": [
+       28,
+       25
+      ],
+      "focus": -1,
+      "shake": 0.03
+     },
+     {
+      "t": 33,
+      "p": [
+       [
+        -2.4,
+        5.2,
+        -1.5
+       ],
+       [
+        -1.4,
+        6.0,
+        0
+       ]
+      ],
+      "l": [
+       [
+        0,
+        10,
+        5.2
+       ],
+       [
+        0,
+        10,
+        5.2
+       ]
+      ],
+      "fov": [
+       48,
+       42
+      ],
+      "ease": 0.2
+     },
+     {
+      "t": 37,
+      "p": [
+       [
+        0.943,
+        1.72,
+        40.171
+       ],
+       [
+        0.521,
+        1.72,
+        40.022
+       ]
+      ],
+      "l": [
+       -1.3,
+       1.82,
+       39.0
+      ],
+      "fov": 27,
+      "focus": -1,
+      "shake": 0.03
+     },
+     {
+      "t": 42,
+      "p": [
+       [
+        1.2,
+        14.5,
+        9.5
+       ],
+       [
+        -0.6,
+        15.5,
+        8
+       ]
+      ],
+      "l": [
+       [
+        0,
+        8,
+        4.6
+       ],
+       [
+        0,
+        7.5,
+        4.6
+       ]
+      ],
+      "fov": [
+       54,
+       50
+      ],
+      "roll": [
+       8,
+       -6
+      ]
+     },
+     {
+      "t": 50,
+      "p": [
+       [
+        -7.2,
+        0.5,
+        37
+       ],
+       [
+        -6.4,
+        0.6,
+        40.5
+       ]
+      ],
+      "l": [
+       [
+        -3.6,
+        1.0,
+        43.8
+       ],
+       [
+        -3.6,
+        1.1,
+        43.8
+       ]
+      ],
+      "fov": [
+       32,
+       28
+      ],
+      "focus": -1
+     },
+     {
+      "t": 54,
+      "p": [
+       [
+        -1.801,
+        2.12,
+        37.4
+       ],
+       [
+        -1.558,
+        2.12,
+        37.652
+       ]
+      ],
+      "l": [
+       1.4,
+       2.01,
+       41.8
+      ],
+      "fov": 34,
+      "focus": -1,
+      "shake": 0.03
+     },
+     {
+      "t": 60,
+      "p": [
+       [
+        0,
+        1.2,
+        22
+       ],
+       [
+        0,
+        2.8,
+        30
+       ]
+      ],
+      "l": [
+       [
+        0,
+        9,
+        49
+       ],
+       [
+        0.6,
+        6,
+        49
+       ]
+      ],
+      "fov": [
+       40,
+       36
+      ]
+     },
+     {
+      "t": 65,
+      "p": [
+       [
+        -0.185,
+        2.16,
+        39.439
+       ],
+       [
+        0.462,
+        2.26,
+        40.829
+       ]
+      ],
+      "l": [
+       1.4,
+       2.06,
+       41.8
+      ],
+      "fov": [
+       26,
+       22
+      ],
+      "focus": -1,
+      "shake": 0.03,
+      "ease": 0.3
+     }
+    ],
+    "tracks": {
+     "black": [
+      [
+       0,
+       1
+      ],
+      [
+       3,
+       0
+      ],
+      [
+       76,
+       0
+      ],
+      [
+       78.8,
+       1
+      ]
+     ],
+     "look.ev": [
+      [
+       0,
+       6.4
+      ],
+      [
+       50,
+       6.4
+      ],
+      [
+       68,
+       5.4
+      ]
+     ],
+     "look.fog": [
+      [
+       0,
+       130
+      ]
+     ],
+     "look.fogcolor": [
+      [
+       0,
+       1,
+       0.84,
+       0.7
+      ]
+     ],
+     "look.sky": [
+      [
+       0,
+       -0.5
+      ]
+     ],
+     "look.ambient": [
+      [
+       0,
+       0.3
+      ]
+     ],
+     "look.bloom": [
+      [
+       0,
+       0.34
+      ]
+     ],
+     "sun.yaw": [
+      [
+       0,
+       250
+      ]
+     ],
+     "sun.high": [
+      [
+       0,
+       9
+      ]
+     ],
+     "sun.power": [
+      [
+       0,
+       4200
+      ]
+     ],
+     "sun.temp": [
+      [
+       0,
+       2500
+      ]
+     ],
+     "sun.vol": [
+      [
+       0,
+       1.4
+      ]
+     ],
+     "look.sat": [
+      [
+       0,
+       6
+      ],
+      [
+       54,
+       2
+      ],
+      [
+       68,
+       -14
+      ]
+     ],
+     "chapel.shaft0.power": [
+      [
+       0,
+       260000
+      ],
+      [
+       54,
+       170000
+      ],
+      [
+       68,
+       30000
+      ]
+     ],
+     "chapel.shaft0.color": [
+      [
+       0,
+       1,
+       0.5,
+       0.2
+      ]
+     ],
+     "chapel.shaft1.power": [
+      [
+       0,
+       260000
+      ],
+      [
+       54,
+       170000
+      ],
+      [
+       68,
+       30000
+      ]
+     ],
+     "chapel.shaft1.color": [
+      [
+       0,
+       1,
+       0.5,
+       0.2
+      ]
+     ],
+     "chapel.shaft2.power": [
+      [
+       0,
+       260000
+      ],
+      [
+       54,
+       170000
+      ],
+      [
+       68,
+       30000
+      ]
+     ],
+     "chapel.shaft2.color": [
+      [
+       0,
+       1,
+       0.5,
+       0.2
+      ]
+     ],
+     "chapel.shaft3.power": [
+      [
+       0,
+       260000
+      ],
+      [
+       54,
+       170000
+      ],
+      [
+       68,
+       30000
+      ]
+     ],
+     "chapel.shaft3.color": [
+      [
+       0,
+       1,
+       0.5,
+       0.2
+      ]
+     ],
+     "chapel.shaft4.power": [
+      [
+       0,
+       260000
+      ],
+      [
+       54,
+       170000
+      ],
+      [
+       68,
+       30000
+      ]
+     ],
+     "chapel.shaft4.color": [
+      [
+       0,
+       1,
+       0.5,
+       0.2
+      ]
+     ],
+     "chapel.rose.power": [
+      [
+       0,
+       60000
+      ]
+     ],
+     "chapel.nave.glass": [
+      [
+       0,
+       1.1
+      ],
+      [
+       54,
+       0.9
+      ],
+      [
+       68,
+       1.8
+      ]
+     ],
+     "chapel.altar1.power": [
+      [
+       0,
+       1300
+      ],
+      [
+       68,
+       1300
+      ],
+      [
+       71,
+       700
+      ]
+     ],
+     "chapel.altar2.power": [
+      [
+       0,
+       1000
+      ],
+      [
+       54.3,
+       1000
+      ],
+      [
+       54.5,
+       0
+      ]
+     ],
+     "chapel.side1.power": [
+      [
+       0,
+       1000
+      ],
+      [
+       50.4,
+       1000
+      ],
+      [
+       50.6,
+       0
+      ]
+     ],
+     "chapel.side2.power": [
+      [
+       0,
+       1000
+      ],
+      [
+       51.699999999999996,
+       1000
+      ],
+      [
+       51.9,
+       0
+      ]
+     ],
+     "chapel.side3.power": [
+      [
+       0,
+       1000
+      ],
+      [
+       53.0,
+       1000
+      ],
+      [
+       53.2,
+       0
+      ]
+     ],
+     "chapel.dust.power": [
+      [
+       0,
+       1
+      ]
+     ],
+     "chapel.key.power": [
+      [
+       0,
+       2600
+      ],
+      [
+       54,
+       2200
+      ],
+      [
+       68,
+       900
+      ]
+     ],
+     "chapel.rim.power": [
+      [
+       0,
+       6000
+      ],
+      [
+       68,
+       9000
+      ]
+     ],
+     "chapel.rim.color": [
+      [
+       0,
+       0.78,
+       0.86,
+       1.0
+      ],
+      [
+       54,
+       0.78,
+       0.86,
+       1.0
+      ],
+      [
+       68,
+       1,
+       0.3,
+       0.16
+      ]
+     ],
+     "chapel.nave.color": [
+      [
+       0,
+       1,
+       1,
+       1
+      ],
+      [
+       54,
+       1,
+       1,
+       1
+      ],
+      [
+       68,
+       1,
+       0.3,
+       0.2
+      ]
+     ],
+     "chapel.bell.swing": [
+      [
+       32,
+       0
+      ],
+      [
+       34,
+       17
+      ],
+      [
+       60,
+       26
+      ],
+      [
+       70,
+       26
+      ],
+      [
+       72,
+       5
+      ]
+     ],
+     "chapel.bell2.swing": [
+      [
+       34,
+       0
+      ],
+      [
+       37,
+       21
+      ],
+      [
+       60,
+       30
+      ]
+     ],
+     "chapel.bell3.swing": [
+      [
+       35,
+       0
+      ],
+      [
+       38,
+       24
+      ],
+      [
+       60,
+       32
+      ]
+     ]
+    },
+    "presets": [
+     [
+      0,
+      "Dusk"
+     ]
+    ],
+    "length": 79
+   },
+   "lines": [
+    [
+     null,
+     "",
+     4
+    ],
+    [
+     "speaker_guardveteran",
+     "The Weavers' Ward is clear, my lord. My boys are singing in the street. I never thought I would hear that again.",
+     10
+    ],
+    [
+     null,
+     "",
+     1
+    ],
+    [
+     "speaker_guardveteran",
+     "Six hundred of mine won't sing. But they bought it street by street, and it's ours.",
+     8
+    ],
+    [
+     null,
+     "",
+     1
+    ],
+    [
+     "speaker_chaplain",
+     "Write their names down, Colonel. All of them. Names are the only thing it cannot take.",
+     8
+    ],
+    [
+     null,
+     "",
+     5
+    ],
+    [
+     "speaker_companymaster",
+     "Who rings the bells, Colonel?",
+     4
+    ],
+    [
+     null,
+     "",
+     1
+    ],
+    [
+     "speaker_guardveteran",
+     "Nobody, my lord. We cut the ropes on the first day. For bandages.",
+     7
+    ],
+    [
+     null,
+     "",
+     5
+    ],
+    [
+     "speaker_companymaster",
+     "Ossian.",
+     3
+    ],
+    [
+     null,
+     "",
+     3
+    ],
+    [
+     "speaker_companymaster",
+     "Ossian. What do they say?",
+     4
+    ],
+    [
+     null,
+     "",
+     4
+    ],
+    [
+     "speaker_chaplain",
+     "Nothing, Captain. They are only bells.",
+     4
+    ],
+    [
+     null,
+     "",
+     4
+    ]
+   ],
+   "stay": true,
+   "calls": []
+  },
+  "bells_gift": {
+   "film": {
+    "sets": [
+     "chapel"
+    ],
+    "shots": [
+     {
+      "t": 0,
+      "p": [
+       [
+        -7,
+        13.5,
+        20
+       ],
+       [
+        -3,
+        9,
+        14
+       ]
+      ],
+      "l": [
+       [
+        2,
+        3,
+        40
+       ],
+       [
+        1,
+        4,
+        45
+       ]
+      ],
+      "fov": [
+       48,
+       44
+      ],
+      "ease": 0.8
+     },
+     {
+      "t": 6,
+      "p": [
+       [
+        0.055,
+        1.72,
+        42.418
+       ],
+       [
+        -0.213,
+        1.72,
+        41.565
+       ]
+      ],
+      "l": [
+       -1.3,
+       1.82,
+       39.0
+      ],
+      "fov": [
+       30,
+       28
+      ],
+      "focus": -1,
+      "shake": 0.03
+     },
+     {
+      "t": 15,
+      "p": [
+       [
+        -3.753,
+        2.12,
+        37.753
+       ],
+       [
+        -3.51,
+        2.12,
+        38.005
+       ]
+      ],
+      "l": [
+       1.4,
+       2.01,
+       41.8
+      ],
+      "fov": 34,
+      "focus": -1,
+      "shake": 0.03
+     },
+     {
+      "t": 26,
+      "p": [
+       [
+        -1.054,
+        1.96,
+        40.555
+       ],
+       [
+        -0.421,
+        1.96,
+        40.778
+       ]
+      ],
+      "l": [
+       1.4,
+       2.06,
+       41.8
+      ],
+      "fov": [
+       28,
+       25
+      ],
+      "focus": -1,
+      "shake": 0.03
+     },
+     {
+      "t": 31,
+      "p": [
+       [
+        -2.4,
+        5.2,
+        -1.5
+       ],
+       [
+        -1.4,
+        6.0,
+        0
+       ]
+      ],
+      "l": [
+       [
+        0,
+        10,
+        5.2
+       ],
+       [
+        0,
+        10,
+        5.2
+       ]
+      ],
+      "fov": [
+       48,
+       42
+      ],
+      "ease": 0.2
+     },
+     {
+      "t": 35,
+      "p": [
+       [
+        0.943,
+        1.72,
+        40.171
+       ],
+       [
+        0.521,
+        1.72,
+        40.022
+       ]
+      ],
+      "l": [
+       -1.3,
+       1.82,
+       39.0
+      ],
+      "fov": 27,
+      "focus": -1,
+      "shake": 0.03
+     },
+     {
+      "t": 40,
+      "p": [
+       [
+        1.2,
+        14.5,
+        9.5
+       ],
+       [
+        -0.6,
+        15.5,
+        8
+       ]
+      ],
+      "l": [
+       [
+        0,
+        8,
+        4.6
+       ],
+       [
+        0,
+        7.5,
+        4.6
+       ]
+      ],
+      "fov": [
+       54,
+       50
+      ],
+      "roll": [
+       8,
+       -6
+      ]
+     },
+     {
+      "t": 48,
+      "p": [
+       [
+        -7.2,
+        0.5,
+        37
+       ],
+       [
+        -6.4,
+        0.6,
+        40.5
+       ]
+      ],
+      "l": [
+       [
+        -3.6,
+        1.0,
+        43.8
+       ],
+       [
+        -3.6,
+        1.1,
+        43.8
+       ]
+      ],
+      "fov": [
+       32,
+       28
+      ],
+      "focus": -1
+     },
+     {
+      "t": 52,
+      "p": [
+       [
+        -1.801,
+        2.12,
+        37.4
+       ],
+       [
+        -1.558,
+        2.12,
+        37.652
+       ]
+      ],
+      "l": [
+       1.4,
+       2.01,
+       41.8
+      ],
+      "fov": 34,
+      "focus": -1,
+      "shake": 0.03
+     },
+     {
+      "t": 58,
+      "p": [
+       [
+        0,
+        1.2,
+        22
+       ],
+       [
+        0,
+        2.8,
+        30
+       ]
+      ],
+      "l": [
+       [
+        0,
+        9,
+        49
+       ],
+       [
+        0.6,
+        6,
+        49
+       ]
+      ],
+      "fov": [
+       40,
+       36
+      ]
+     },
+     {
+      "t": 63,
+      "p": [
+       [
+        -0.185,
+        2.16,
+        39.439
+       ],
+       [
+        0.462,
+        2.26,
+        40.829
+       ]
+      ],
+      "l": [
+       1.4,
+       2.06,
+       41.8
+      ],
+      "fov": [
+       26,
+       22
+      ],
+      "focus": -1,
+      "shake": 0.03,
+      "ease": 0.3
+     }
+    ],
+    "tracks": {
+     "black": [
+      [
+       0,
+       1
+      ],
+      [
+       3,
+       0
+      ],
+      [
+       74,
+       0
+      ],
+      [
+       76.8,
+       1
+      ]
+     ],
+     "look.ev": [
+      [
+       0,
+       6.4
+      ],
+      [
+       48,
+       6.4
+      ],
+      [
+       66,
+       5.4
+      ]
+     ],
+     "look.fog": [
+      [
+       0,
+       130
+      ]
+     ],
+     "look.fogcolor": [
+      [
+       0,
+       1,
+       0.84,
+       0.7
+      ]
+     ],
+     "look.sky": [
+      [
+       0,
+       -0.5
+      ]
+     ],
+     "look.ambient": [
+      [
+       0,
+       0.3
+      ]
+     ],
+     "look.bloom": [
+      [
+       0,
+       0.34
+      ]
+     ],
+     "sun.yaw": [
+      [
+       0,
+       250
+      ]
+     ],
+     "sun.high": [
+      [
+       0,
+       9
+      ]
+     ],
+     "sun.power": [
+      [
+       0,
+       4200
+      ]
+     ],
+     "sun.temp": [
+      [
+       0,
+       2500
+      ]
+     ],
+     "sun.vol": [
+      [
+       0,
+       1.4
+      ]
+     ],
+     "look.sat": [
+      [
+       0,
+       6
+      ],
+      [
+       52,
+       2
+      ],
+      [
+       66,
+       -14
+      ]
+     ],
+     "chapel.shaft0.power": [
+      [
+       0,
+       260000
+      ],
+      [
+       52,
+       170000
+      ],
+      [
+       66,
+       30000
+      ]
+     ],
+     "chapel.shaft0.color": [
+      [
+       0,
+       1,
+       0.5,
+       0.2
+      ]
+     ],
+     "chapel.shaft1.power": [
+      [
+       0,
+       260000
+      ],
+      [
+       52,
+       170000
+      ],
+      [
+       66,
+       30000
+      ]
+     ],
+     "chapel.shaft1.color": [
+      [
+       0,
+       1,
+       0.5,
+       0.2
+      ]
+     ],
+     "chapel.shaft2.power": [
+      [
+       0,
+       260000
+      ],
+      [
+       52,
+       170000
+      ],
+      [
+       66,
+       30000
+      ]
+     ],
+     "chapel.shaft2.color": [
+      [
+       0,
+       1,
+       0.5,
+       0.2
+      ]
+     ],
+     "chapel.shaft3.power": [
+      [
+       0,
+       260000
+      ],
+      [
+       52,
+       170000
+      ],
+      [
+       66,
+       30000
+      ]
+     ],
+     "chapel.shaft3.color": [
+      [
+       0,
+       1,
+       0.5,
+       0.2
+      ]
+     ],
+     "chapel.shaft4.power": [
+      [
+       0,
+       260000
+      ],
+      [
+       52,
+       170000
+      ],
+      [
+       66,
+       30000
+      ]
+     ],
+     "chapel.shaft4.color": [
+      [
+       0,
+       1,
+       0.5,
+       0.2
+      ]
+     ],
+     "chapel.rose.power": [
+      [
+       0,
+       60000
+      ]
+     ],
+     "chapel.nave.glass": [
+      [
+       0,
+       1.1
+      ],
+      [
+       52,
+       0.9
+      ],
+      [
+       66,
+       1.8
+      ]
+     ],
+     "chapel.altar1.power": [
+      [
+       0,
+       1300
+      ],
+      [
+       66,
+       1300
+      ],
+      [
+       69,
+       700
+      ]
+     ],
+     "chapel.altar2.power": [
+      [
+       0,
+       1000
+      ],
+      [
+       52.3,
+       1000
+      ],
+      [
+       52.5,
+       0
+      ]
+     ],
+     "chapel.side1.power": [
+      [
+       0,
+       1000
+      ],
+      [
+       48.4,
+       1000
+      ],
+      [
+       48.6,
+       0
+      ]
+     ],
+     "chapel.side2.power": [
+      [
+       0,
+       1000
+      ],
+      [
+       49.699999999999996,
+       1000
+      ],
+      [
+       49.9,
+       0
+      ]
+     ],
+     "chapel.side3.power": [
+      [
+       0,
+       1000
+      ],
+      [
+       51.0,
+       1000
+      ],
+      [
+       51.2,
+       0
+      ]
+     ],
+     "chapel.dust.power": [
+      [
+       0,
+       1
+      ]
+     ],
+     "chapel.key.power": [
+      [
+       0,
+       2600
+      ],
+      [
+       52,
+       2200
+      ],
+      [
+       66,
+       900
+      ]
+     ],
+     "chapel.rim.power": [
+      [
+       0,
+       6000
+      ],
+      [
+       66,
+       9000
+      ]
+     ],
+     "chapel.rim.color": [
+      [
+       0,
+       0.78,
+       0.86,
+       1.0
+      ],
+      [
+       52,
+       0.78,
+       0.86,
+       1.0
+      ],
+      [
+       66,
+       1,
+       0.3,
+       0.16
+      ]
+     ],
+     "chapel.nave.color": [
+      [
+       0,
+       1,
+       1,
+       1
+      ],
+      [
+       52,
+       1,
+       1,
+       1
+      ],
+      [
+       66,
+       1,
+       0.3,
+       0.2
+      ]
+     ],
+     "chapel.bell.swing": [
+      [
+       30,
+       0
+      ],
+      [
+       32,
+       17
+      ],
+      [
+       58,
+       26
+      ],
+      [
+       68,
+       26
+      ],
+      [
+       70,
+       5
+      ]
+     ],
+     "chapel.bell2.swing": [
+      [
+       32,
+       0
+      ],
+      [
+       35,
+       21
+      ],
+      [
+       58,
+       30
+      ]
+     ],
+     "chapel.bell3.swing": [
+      [
+       33,
+       0
+      ],
+      [
+       36,
+       24
+      ],
+      [
+       58,
+       32
+      ]
+     ]
+    },
+    "presets": [
+     [
+      0,
+      "Dusk"
+     ]
+    ],
+    "length": 77
+   },
+   "lines": [
+    [
+     null,
+     "",
+     4
+    ],
+    [
+     "speaker_guardveteran",
+     "The Weavers' Ward is clear, my lord. My boys are singing in the street. I never thought I would hear that again.",
+     10
+    ],
+    [
+     null,
+     "",
+     1
+    ],
+    [
+     "speaker_guardveteran",
+     "There were nine hundred Orks in the Ward. They just lay down. What do I tell the men that was?",
+     10
+    ],
+    [
+     null,
+     "",
+     1
+    ],
+    [
+     "speaker_chaplain",
+     "Tell them it was mercy, Colonel. Ours.",
+     4
+    ],
+    [
+     null,
+     "",
+     5
+    ],
+    [
+     "speaker_companymaster",
+     "Who rings the bells, Colonel?",
+     4
+    ],
+    [
+     null,
+     "",
+     1
+    ],
+    [
+     "speaker_guardveteran",
+     "Nobody, my lord. We cut the ropes on the first day. For bandages.",
+     7
+    ],
+    [
+     null,
+     "",
+     5
+    ],
+    [
+     "speaker_companymaster",
+     "Ossian.",
+     3
+    ],
+    [
+     null,
+     "",
+     3
+    ],
+    [
+     "speaker_companymaster",
+     "Ossian. What do they say?",
+     4
+    ],
+    [
+     null,
+     "",
+     4
+    ],
+    [
+     "speaker_chaplain",
+     "Nothing, Captain. They are only bells.",
+     4
+    ],
+    [
+     null,
+     "",
+     4
+    ]
+   ],
+   "stay": true,
+   "calls": []
+  },
+  "offer": {
+   "lines": [
+    [
+     "speaker_chaplain",
+     "One stone, Captain. Bring me to it, and the Ward is ours without a shot. Or we do it as we always have.",
+     8
+    ],
+    [
+     "speaker_companymaster",
+     "As we always have, Chaplain. Unless I say otherwise.",
+     5
+    ]
+   ]
+  },
+  "taken": {
+   "lines": [
+    [
+     "speaker_voices",
+     "...one...",
+     3
+    ],
+    [
+     "speaker_guardveteran",
+     "My lord... the Orks. They have stopped. They are all lying down.",
+     6
+    ],
+    [
+     "speaker_chaplain",
+     "Do not look at them too long, Colonel.",
+     4
+    ]
+   ]
+  },
+  "ward": {
+   "lines": [
+    [
+     "speaker_guardveteran",
+     "The Ward is ours. Tanks are coming up the east road. Show us the camp and we'll finish it.",
+     7
+    ]
+   ]
+  }
+ },
+ "testPlay": [
+  {
+   "id": "t1",
+   "when": {
+    "said": "intro"
+   },
+   "do": [
+    {
+     "spawn": [
+      [
+       "unit_spm_dreadnoughtrdm_onsgatling_default",
+       -420,
+       -340
+      ],
+      [
+       "unit_spm_dreadnoughtrdm_onsgatling_default",
+       -410,
+       -345
+      ],
+      [
+       "unit_spm_bladeguard_default",
+       -405,
+       -355
+      ],
+      [
+       "unit_spm_eradic_meltarifle_default",
+       -425,
+       -355
+      ],
+      [
+       "unit_spm_dreadnoughtrdm_onsgatling_default",
+       -415,
+       -360
+      ]
+     ],
+     "slot": 1,
+     "group": "tp",
+     "attack": [
+      -420,
+      -50
+     ]
+    }
+   ]
+  },
+  {
+   "id": "t2",
+   "when": {
+    "said": "seal"
+   },
+   "do": [
+    {
+     "wait": 6
+    },
+    {
+     "spawn": [
+      [
+       "unit_spm_dreadnoughtrdm_onsgatling_default",
+       -400,
+       -225
+      ],
+      [
+       "unit_spm_dreadnoughtrdm_onsgatling_default",
+       -390,
+       -235
+      ],
+      [
+       "unit_spm_dreadnoughtrdm_onsgatling_default",
+       -385,
+       -222
+      ],
+      [
+       "unit_spm_bladeguard_default",
+       -395,
+       -240
+      ],
+      [
+       "unit_spm_eradic_meltarifle_default",
+       -405,
+       -235
+      ]
+     ],
+     "slot": 1,
+     "group": "tq",
+     "attack": [
+      -245,
+      -232
+     ]
+    }
+   ]
+  },
+  {
+   "id": "t3",
+   "when": {
+    "said": "ward"
+   },
+   "do": [
+    {
+     "order": "tq",
+     "attack": [
+      4,
+      -70
+     ]
+    },
+    {
+     "spawn": [
+      [
+       "unit_spm_dreadnoughtrdm_onsgatling_default",
+       -100,
+       -230
+      ],
+      [
+       "unit_spm_dreadnoughtrdm_onsgatling_default",
+       -90,
+       -240
+      ],
+      [
+       "unit_spm_eradic_meltarifle_default",
+       -95,
+       -220
+      ],
+      [
+       "unit_spm_dreadnoughtrdm_onsgatling_default",
+       -85,
+       -225
+      ],
+      [
+       "unit_spm_dreadnoughtrdm_onsgatling_default",
+       -92,
+       -210
+      ]
+     ],
+     "slot": 1,
+     "group": "tr",
+     "attack": [
+      4,
+      -70
+     ]
+    },
+    {
+     "on": "t4"
+    }
+   ]
+  },
+  {
+   "id": "t4",
+   "when": {
+    "every": 40
+   },
+   "on": false,
+   "do": [
+    {
+     "spawn": [
+      [
+       "unit_spm_dreadnoughtrdm_onsgatling_default",
+       -100,
+       -200
+      ],
+      [
+       "unit_spm_eradic_meltarifle_default",
+       -95,
+       -205
+      ]
+     ],
+     "slot": 1,
+     "group": "ts",
+     "attack": [
+      4,
+      -70
+     ]
+    }
+   ]
+  }
+ ]
+}

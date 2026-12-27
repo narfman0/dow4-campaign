@@ -4,3 +4,5 @@ __pycache__/
 build/
 obj/
 bin/
+# film workshop copies
+missions/ld_workshop*.json

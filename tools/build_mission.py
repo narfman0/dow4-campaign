@@ -19,13 +19,13 @@ Spec:
   groups         {name: [SUIDs of starting actions of the canvas]}: buildings or units to watch or order
   resources      {"Requisition": n, ...} overrides of the starting resources
   objectives     [{id, text, level: primary|secondary, start: bool, win: bool, at: [x, y] (map marker), done: condition}]
-                 condition: {"flag": f} | {"hqLost": slot} | {"groupDead": g}
+                 condition: {"flag": f, "is": false} | {"hqLost": slot} | {"groupDead": g}
   loseWhen       hqLost, groupDead or heroDown (default: player HQ lost); off during a "stay" cutscene
   events         [{id, when, do: [...], on: bool}]     on = armed from the start (default true)
      when        {"at": s} | {"every": s} | {"groupDead": g} | {"allDead": [g, ...]} | {"hqLost": slot}
                  | {"groupDead": g, "gone": true} (also true when its units vanish without dying, as a C'tan may; true for a
                    group that has not spawned yet, so arm it with "on" well after the spawn)
-                 | {"heroDown": g} (a fallen hero is "downed"; not seen firing yet) | {"near": [x, y], "radius": r, "slot": 1} | {"said": dialog} | {"called": true}
+                 | {"heroDown": g} (a fallen hero is "downed"; not seen firing yet) | {"near": [x, y], "radius": r, "slot": 1 or "by": g} | {"said": dialog} | {"called": true}
      do          {"say": dialog} | {"spawn": [[unit, x, y], ...], "slot": n, "group": g, "attack": [x, y]}
                  | {"order": g, "attack": [x, y]} | {"set": flag} | {"objective": id} | {"on": event} | {"off": event}
                  | {"call": event} | {"message": text, "seconds": s} | {"ping": [x, y]} | {"ai": bool, "slot": n}
@@ -37,8 +37,15 @@ Spec:
                  | {"bombard": [[x, y], ...], "every": s, "as": plasma|laser|doomsday|void|barrel, "shake": 0-1} (one blast per s seconds)
                  | {"stratagem": id, "at": [x, y], "slot": n} | {"shake": power, "seconds": s} | {"fade": "out"|"in", "seconds": s}
                  | {"area": [[x, y], ...]} (the playable area from now on) | {"fog": bool}
+                 | {"kill": g, "quietly": bool} (the group falls dead, or is simply gone)
+                 | {"march": g, "to": [x, y]} (walk without fighting) | {"heal": slot, "to": percent}
                  | {"build": [[structure, x, y], ...], "slot": n, "group": g}
-  dialogs        {id: {lines: [[speaker, text, seconds], ...] (speaker null = a pause), cutscene: bool, stay: bool,
+  "if" beside "when": [condition, ...] all of them must hold when the trigger fires; more conditions there: {"campaignFlag": f},
+                 {"count": name, "is"|"atLeast"|"below": n}, any of them with "not": true. More actions: {"campaignFlag": f} (kept in the
+                 campaign's save; "--flags a,b" says which are set in a build outside a campaign), {"add": n, "to": count}
+  sets, start    see film/Entry.cs: places with buildings, figures, lights and effects; "start" = a cue that holds from the first second
+  dialogs        {id: {film: {length, sets, shots, tracks, clips, presets, hits}} (a cutscene played by the film engine; "lines" as below)
+                 or {id: {lines: [[speaker, text, seconds], ...] (speaker null = a pause), cutscene: bool, stay: bool,
                  shots: [{at: [x, y], to: [x, y], rot: [a, b], zoom: [a, b], tilt: [a, b], seconds: n}, ...],
                  calls: [[second, event], ...]}}
                  stay = the camera does not return to the player (last scene of a mission)
@@ -47,6 +54,7 @@ Spec:
   cues           {name: {light: Dawn|Morning|Noon|Afternoon|Dusk|Night, sun: degrees, seconds: n}}, in story order. Played by the
                  campaign plugin (plugin/Stage.cs) when an event says {"cue": name}; other plugins can listen for the name
   light, sun     the mission's own time of day and sun angle (default: the canvas's)
+  nudge          metres a blocked place may be moved to free ground (default 0: an error); moved places are listed
   replace        {SUID: structure}: other buildings for starting actions of the canvas
   testAt, testPlay   see --test
 """
@@ -54,6 +62,7 @@ import argparse
 import copy
 import functools
 import json
+import math
 import re
 import shutil
 import sys
@@ -64,6 +73,7 @@ ROOT = Path(__file__).resolve().parent.parent
 DUMP = ROOT.parent / "dow4-mods" / "dumps" / "build-27447005"
 BP = "KingArt.BattleLib.BattlePlan."
 LIB = ", KingArt.BattleLib.Public"
+COMPARE = {"is": 0, "atLeast": 3, "below": 4}
 LIGHTS = ("Dawn", "Morning", "Noon", "Afternoon", "Dusk", "Night")
 # name: (explosion, impact damage, blast damage, force, radius, armour penetration), numbers from the shipped missions
 BLASTS = {"plasma": ("aoe_prjctl_adm_knightcastellan_plasmadecimator", 120, 20, 20, 8, 10),
@@ -93,6 +103,43 @@ def known_structures():
         p.read_text() for p in (DUMP / "battleplans").glob("*_c0*.json"))))
 
 
+def model_file(model):
+    pack, name = model.split("/")
+    for p in sorted(ROOT.parent.glob("dow4-*/pack/pack.json")):
+        if re.search(rf'^\s*"id": *"{pack}"', p.read_text(), re.M):  # some packs have comments in the file
+            f = p.parent.parent / "out" / "models" / f"{name}.tyrm"
+            if f.exists():
+                return f
+    raise SpecError(f"no model '{model}'")
+
+
+@functools.cache
+def clips_of(model):
+    import gzip
+    import struct
+    b, o = gzip.open(model_file(model)).read(), 12
+    u32 = lambda at: struct.unpack_from("<I", b, at)[0]
+    skip = lambda at: at + 2 + struct.unpack_from("<H", b, at)[0]
+    joints = u32(8)
+    for _ in range(joints):
+        o = skip(o) + 44
+    n, o = u32(o), o + 4
+    for _ in range(n):
+        o = skip(o)
+        o += 4 + u32(o)
+    o += 4 + u32(o) * 56 + 64 * joints
+    n, o = u32(o), o + 4
+    for _ in range(n):
+        o += 8 + 4 * u32(o + 4)
+    o += 24
+    n, o, names = u32(o), o + 4, []
+    for _ in range(n):
+        end = skip(o)
+        names.append(b[o + 2:end].decode())
+        o = end + 9 + 40 * joints * u32(end + 4)
+    return names
+
+
 def world(p):
     return {"$type": BP + "WorldScriptingPosition" + LIB, "Position": {"X": float(p[0]), "Y": float(p[1])}}
 
@@ -101,14 +148,15 @@ class Mission:
     def __init__(self, spec):
         self.s = spec
         self.next = 1_000_000  # far above every id of the canvas
-        self.texts, self.dialogs, self.timelines = {}, {}, {}
+        self.texts, self.dialogs, self.timelines, self.films, self.when_said = {}, {}, {}, {}, {}
         c = spec["canvas"]
         self.scenario, self.field, self.plan = (json.loads((DUMP / k / f"{c}.json").read_text())
                                                 for k in ("scenarios", "battlefields", "battleplans"))
         self.data = self.plan["Data"]
         self.geo = MapGeo(self.field)
         self.groups = {}
-        self.flags = {}
+        self.flags, self.counts, self.moved = {}, {}, []
+        self.flags_set = spec.get("flagsSet")  # None = ask the campaign
         self.used = set()
         actions = {a["SUID"] for a in self.data["InstantActions"]}
         self.canvas_groups = {}
@@ -167,7 +215,20 @@ class Mission:
             return {"$type": kind % "CompareScriptingConditionConfig", **base, "Identifier": "Compare",
                     "Data": {"DataA": empty, "Comparison": 0, "DataB": copy.deepcopy(empty)},
                     "ValueA": {"$type": kind % "BoolGlobalVariableSValue", "VariableSUID": self.flag(c["flag"])},
-                    "Comparison": 0, "ValueB": {"$type": kind % "ExplicitBoolSValue", "Value": True}}
+                    "Comparison": 0, "ValueB": {"$type": kind % "ExplicitBoolSValue", "Value": c.get("is", True)}}
+        if "campaignFlag" in c:
+            invert = bool(c.get("not"))
+            if self.flags_set is None:
+                return {"$type": kind % "CampaignFlagSetConditionConfig", **base, "Identifier": "CampaignFlagSet",
+                        "InvertCondition": invert, "CampaignFlagIdentifier": self.campaign_flag(c["campaignFlag"])}
+            return self.condition({"flag": "true" if (c["campaignFlag"] in self.flags_set) != invert else "false"})
+        if "count" in c:
+            how = next(k for k in ("is", "atLeast", "below") if k in c)
+            o = self.condition({"flag": "true"})
+            o.update(Comparison=COMPARE[how],
+                     ValueA={"$type": kind % "IntGlobalVariableSValue", "VariableSUID": self.count(c["count"])},
+                     ValueB={"$type": kind % "ExplicitIntSValue", "Value": int(c[how])}, InvertCondition=bool(c.get("not")))
+            return o
         if "hqLost" in c:
             return {"$type": kind % "HeadquartersLostScriptingConditionConfig", **base, "Identifier": "HeadquarterLost",
                     "BattleSlotId": c["hqLost"]}
@@ -207,15 +268,25 @@ class Mission:
             now.append(self.make("ActionSequenceScriptingActionConfig", Identifier="", Steps=steps))
         return now
 
-    def room(self, x, y, what):
-        if self.geo.blocked(x, y):
-            raise SpecError(f"{what} at {x}, {y} is on blocked ground")
+    def room(self, x, y, what, wide=2):
+        """The place itself, or with "nudge": metres in the spec the nearest free ground that far away."""
+        reach = self.s.get("nudge", 0)
+        if not self.geo.blocked(x, y) and (not reach or self.geo.clearance(x, y) >= wide):
+            return x, y
+        for r in range(2, reach + 1, 2):
+            near = [(x + r * math.cos(k * math.pi / 12), y + r * math.sin(k * math.pi / 12)) for k in range(24)]
+            free = [p for p in near if not self.geo.blocked(*p) and self.geo.clearance(*p) >= wide]
+            if free:
+                p = max(free, key=lambda q: self.geo.clearance(*q))
+                self.moved.append(f"{what} {x},{y} -> {p[0]:.0f},{p[1]:.0f}")
+                return round(p[0], 1), round(p[1], 1)
+        raise SpecError(f"{what} at {x}, {y} is on blocked ground")
 
     def spawn(self, unit, x, y, slot, group):
         if x is None:
             x = y = 0  # the caller gives the place
         else:
-            self.room(x, y, unit)
+            x, y = self.room(x, y, unit)
         if not re.search('"%s"' % re.escape(unit), known_units()):
             raise SpecError(f"no shipped mission spawns a unit '{unit}'")
         a = self.make("SpawnUnitScriptingActionConfig", ScriptGroupSUIDs=[], BattleSlotId=slot, PositionType=0,
@@ -231,6 +302,14 @@ class Mission:
             g["Members"].append(a["SUID"])
         return a
 
+    def campaign_flag(self, name):
+        return "own_" + re.sub(r"[^a-z0-9]+", "_", name.lower())
+
+    def count(self, name):
+        if name not in self.counts:
+            self.counts[name] = self.id()
+        return self.counts[name]
+
     def cue_name(self, name):
         self.look(self.s.get("cues", {}), name, "cue")
         return f"cue_{self.key(name)}"
@@ -238,7 +317,7 @@ class Mission:
     def structure(self, identifier, x, y, slot, group):
         if identifier not in known_structures():
             raise SpecError(f"no shipped mission has a building '{identifier}'")
-        self.room(x, y, identifier)
+        x, y = self.room(x, y, identifier, 9)
         a = self.make("SpawnStructureScriptingActionConfig", ScriptGroupSUIDs=[], BattleSlotId=slot, PositionType=0,
                       SpawnPosition=world((x, y)), Position={"X": float(x), "Y": float(y)}, PositionScriptGroupSUID=-1,
                       PositionVariableSUID=-1, ScriptGroupPositionMethod=0, Direction=0.0, StructurePhaseToSpawnIn=6,
@@ -252,7 +331,7 @@ class Mission:
         return a
 
     def order(self, group, to):
-        self.room(*to, f"target of '{group}'")
+        to = self.room(*to, f"target of '{group}'")
         return self.make("AttackMoveToScriptingActionConfig", ScriptGroupSUID=self.group(group)["SUID"],
                          TargetData={"Source": 0, "TargetSUID": 0, "Position": {"X": 0.0, "Y": 0.0}, "PositionMethod": 0},
                          Position=world(to), ShouldCollectCollectibles=False, ShouldFocusTargetSuid=False,
@@ -270,6 +349,12 @@ class Mission:
             return out
         if "order" in d:
             return [self.order(d["order"], d["attack"])]
+        if "campaignFlag" in d:
+            return [self.make("SetCampaignFlagScriptingActionConfig", FlagIdentifier=self.campaign_flag(d["campaignFlag"]))]
+        if "add" in d:
+            return [self.make("SetOrAdjustGlobalVariableScriptingActionConfig", VariableSUID=self.count(d["to"]), VariableName="",
+                              AdjustmentType=0, SetType=0, LocalVariableType=0, TargetVariableSUID=-1,
+                              AdjustmentValue={"$type": BP + "IntScriptingVariableValue" + LIB, "Value": int(d["add"]), "Type": 1})]
         if "cue" in d:
             return self.actions({"set": self.cue_name(d["cue"])})
         if "possess" in d:
@@ -339,6 +424,18 @@ class Mission:
                               PlayEndSequence=False, EndSequencePosition=world((0, 0)))]
         if d.get("camera") == "home":
             return [self.make("ResetCameraToBattleslotScriptingActionConfig", BattleSlotId=1, Immediately=True, Duration=0.0)]
+        if "kill" in d:
+            return [self.make("RemoveEntitiesScriptingActionConfig", Source=0, ScriptGroupSUIDs=[self.group(d["kill"])["SUID"]],
+                              RemovalType=1 if d.get("quietly") else 0)]
+        if "march" in d:
+            to = self.room(*d["to"], f"way of '{d['march']}'")
+            return [self.make("MoveToScriptingActionConfig", ScriptGroupSUID=self.group(d["march"])["SUID"], Source=0,
+                              TargetData={"Source": 0, "TargetSUID": 0, "Position": {"X": 0.0, "Y": 0.0}, "PositionMethod": 0},
+                              Position=world(to), Direction=0.0, EndDirection={"Enabled": False, "Value": 0.0})]
+        if "heal" in d:
+            return [self.make("SetScriptGroupHealthPercentScriptingActionConfig", Source=0,
+                              ScriptGroupSUID=self.all_of(d["heal"], "units"), HealtValueSource=0, GlobalVariableSUID=0, HealthPercentType=1,
+                              AssignmentType=2, HealthPercent=int(d["to"]), Range={"X": 0, "Y": 100})]
         if "killAll" in d:
             g = self.all_of(d["slot"], d["killAll"])
             return [self.make("RemoveEntitiesScriptingActionConfig", Source=0, ScriptGroupSUIDs=[g], RemovalType=0)]
@@ -357,7 +454,7 @@ class Mission:
         elif "near" in w:
             kind = "StaticUnitProximityScriptingTriggerConfig"
             t.update(Position={"X": float(w["near"][0]), "Y": float(w["near"][1])}, Range=float(w["radius"]),
-                     ScriptGroupSUID=self.all_of(w.get("slot", 1), "units"), Tag=3)
+                     ScriptGroupSUID=self.group(w["by"])["SUID"] if "by" in w else self.all_of(w.get("slot", 1), "units"), Tag=3)
         elif "said" in w:
             kind = "TimelineFinishedScriptingTriggerConfig"
             t["TimelineSUID"] = self.look(self.dialog_ids, w["said"], "dialog")
@@ -368,6 +465,10 @@ class Mission:
             kind = "NamedScriptingTriggerConfig"
         else:
             raise SpecError(f"unknown trigger {w}")
+        if e.get("if"):
+            conds = [self.condition(c) for c in e["if"]] + ([t["Condition"]] if "Condition" in t else [])
+            t["Condition"] = conds[0] if len(conds) == 1 else {"$type": BP + "AndScriptingConditionConfig" + LIB, "SUID": self.id(),
+                "Description": "", "InvertCondition": False, "Enabled": True, "Identifier": "And", "Conditions": conds}
         t["Actions"] = self.sequence(e["do"])
         t["ElseActions"] = []
         # "group dead" waits until the group exists: it is armed by the event that spawns the group, or by "on"
@@ -386,13 +487,17 @@ class Mission:
             key = f"dialog_{self.key(name, str(i))}"
             self.texts[key] = text
             lines.append({"Id": guid, "SpeakerKey": speaker, "DialogKey": key, "Directions": "", "SpeakerPosition": 0})
+            if d.get("film"):
+                self.when_said.setdefault(short, []).append((t, seconds, speaker, text))
             segments.setdefault(speaker, []).append({"DisplayName": f"DialogLine{i}", "TimeStart": t, "TimeDuration": seconds,
                 "Action": self.make("PlayDialogLineScriptingActionConfig", GUID=guid, DialogConfigIdentifier=name), "IsExecuted": False})
             t += seconds
         seg = lambda n, at, dur, a: {"DisplayName": n, "TimeStart": at, "TimeDuration": dur, "Action": a, "IsExecuted": False}
         fog, calls = [], [seg(e, at, 1, self.make("CallNamedTriggerScriptingActionConfig", TriggerSUID=self.look(self.events, e, "event")))
                           for at, e in d.get("calls", [])]
-        if d.get("cutscene"):
+        if d.get("film"):
+            at = self.film(name, short, d, t, camera, seg)
+        elif d.get("cutscene"):
             at = 0
             for i, shot in enumerate(d["shots"]):
                 a0, b0 = shot["at"], shot.get("to", shot["at"])
@@ -412,10 +517,12 @@ class Mission:
                 at += shot["seconds"]
             if at < t:
                 raise SpecError(f"dialog '{short}': {at} s of camera for {t} s of lines")
+        if d.get("cutscene"):
             fog = [seg("fog off", 0, 1, self.make("ToggleFogOfWarScriptingActionConfig", ToggleValue=False))]
             if not d.get("stay"):
+                # after a film the picture is black for a moment: no need to fly home
                 camera.append(seg("home", at, 2, self.make("ResetCameraToBattleslotScriptingActionConfig", BattleSlotId=1,
-                                                           Immediately=False, Duration=2.0)))
+                                                           Immediately=bool(d.get("film")), Duration=0.0 if d.get("film") else 2.0)))
                 fog.append(seg("fog on", at, 1, self.make("ToggleFogOfWarScriptingActionConfig", ToggleValue=True)))
         track = lambda kind, i, segs, **f: {"$type": BP + "ScriptingEditorTimeline" + kind + "TrackConfig" + LIB, "ID": i, "Segments": segs, **f}
         master = lambda kind, i, tracks: {"$type": BP + "ScriptingEditorTimeline" + kind + "MasterTrackConfig" + LIB, "ID": i, "Tracks": tracks}
@@ -433,6 +540,38 @@ class Mission:
                                 "TimelineType": 0 if d.get("cutscene") else 1, "Identifier": name, "MasterTracks": tracks,
                                 "ResetCameraOnEnd": False, "ResetCameraDuration": 0, "CaptureUI": False, "UseFreeCamera": False,
                                 "CanSkip": True, "Version": {"Version": "0.0.13"}}
+
+    def film(self, name, short, d, talk, camera, seg):
+        """The game's timeline only holds the time and the lines; film/Director.cs shows the pictures. The game's own camera is
+        parked at the first set, so that sound and level of detail belong to the place we look at."""
+        f = d["film"]
+        sets = self.s.get("sets", {})
+        for n in f["sets"]:
+            self.look(sets, n, "set")
+        length = f.get("length") or int(talk + 2)
+        if length != int(length) or length < talk:
+            raise SpecError(f"film '{short}': {length} s for {talk} s of lines (whole seconds)")
+        starts = [x["t"] for x in f["shots"]]
+        if starts != sorted(starts) or starts[0] != 0 or starts[-1] >= length:
+            raise SpecError(f"film '{short}': shots must start at 0, come in order and before {length} s: {starts}")
+        items = {f"{n}.{i['id']}": i for n in f["sets"] for i in sets[n]["items"] if "id" in i}
+        for t in f.get("tracks", {}):
+            if t.split(".")[0] not in ("look", "sun", "black", "white") and t.rsplit(".", 1)[0] not in items:
+                raise SpecError(f"film '{short}': track '{t}' names nothing in {', '.join(f['sets'])}")
+        for c in f.get("clips", []):
+            who = self.look(items, c[1], f"figure in film '{short}'")
+            if c[2] not in clips_of(who["model"]):
+                raise SpecError(f"film '{short}': {who['model']} has no clip '{c[2]}': {', '.join(clips_of(who['model']))}")
+        for _, light in f.get("presets", []):
+            self.look(dict.fromkeys(LIGHTS), light, "light")
+        at = sets[f["sets"][0]]["at"]
+        here = {"Position": {"X": float(at[0]), "Y": float(at[1])}, "Rotation": 0.0, "Zoom": 0.6, "Duration": 0.0, "Tilt": -15.0,
+                "FieldOfView": 0.0, "DofIntensity": 0.0, "DofFocusDistanceModifier": 0.0}
+        camera.append(seg("film", 0, length, self.make("SetCameraTransformScriptingActionConfig",
+            TargetData={"Source": 0, "TargetSUID": 0, "Position": here["Position"], "PositionMethod": 0},
+            Position=world(at[:2]), CameraTargetValues=here)))
+        self.films[name] = {"suid": self.dialog_ids[short], "length": length, "stay": bool(d.get("stay")), **{k: v for k, v in f.items() if k != "length"}}
+        return length
 
     def outcome(self, suid, name, cond, visible=True, level=0, result=0, enabled=True, at=None):
         marker = {} if at is None else {"MiniMapMarker": {"SUID": self.id(), "TargetData": {"Source": 0, "TargetSUID": 0,
@@ -483,8 +622,15 @@ class Mission:
             a["ScriptGroupSUIDs"] = [self.group(n)["SUID"] for n, m in self.canvas_groups.items() if a["SUID"] in m]
             if "BehaviourSUID" in a and a["BehaviourSUID"] not in {b["SUID"] for b in d["Behaviours"]}:
                 a["BehaviourSUID"] = -1
+        if s.get("sets"):
+            self.flag("film_" + s["id"])  # how the film engine knows the mission
+            for n, one in s["sets"].items():
+                for i in one["items"]:
+                    if "model" in i and i.get("clip") and i["clip"] not in clips_of(i["model"]):
+                        raise SpecError(f"set '{n}': {i['model']} has no clip '{i['clip']}': {', '.join(clips_of(i['model']))}")
+        yes = self.flag("true") if self.flags_set is not None else None
         for name, dialog in s.get("dialogs", {}).items():
-            self.dialog(name, dialog)
+            self.dialog(name, {**dialog, "cutscene": True} if "film" in dialog else dialog)
         # the defeat goes through a trigger, so that a closing cutscene can switch it off: a won mission stays won
         closing = {n for n, d in s.get("dialogs", {}).items() if d.get("stay")}
         lost = {"id": "defeat", "when": s.get("loseWhen", {"hqLost": 1}), "do": [{"set": "defeat"}]}
@@ -511,6 +657,12 @@ class Mission:
         d["GlobalVariables"] = [{"SUID": i, "Type": 0, "Variable": {"$type": BP + "BooleanScriptingVariable" + LIB, "Identifier": n,
                                  "Type": 0, "Value": {"$type": BP + "BooleanScriptingVariableValue" + LIB, "Value": False, "Type": 0}}}
                                 for n, i in self.flags.items()]
+        for v in d["GlobalVariables"]:
+            if v["Variable"]["Identifier"] == "true":
+                v["Variable"]["Value"]["Value"] = True
+        d["GlobalVariables"] += [{"SUID": i, "Type": 1, "Variable": {"$type": BP + "IntScriptingVariable" + LIB, "Identifier": n, "Type": 1,
+                                  "Value": {"$type": BP + "IntScriptingVariableValue" + LIB, "Value": 0, "Type": 1}}}
+                                 for n, i in self.counts.items()]
         d["WaveSequences"], d["IsTutorial"] = [], False
         d["ResourceConfig"]["DefaultResourceConfig"].update(s.get("resources", {}))
         d["NextSUID"] = self.next + 1
@@ -542,6 +694,9 @@ class Mission:
         if self.s.get("slotPacks") or self.s.get("cues"):
             dump(out / "stage.json", {"packs": self.s.get("slotPacks", {}),
                                       "cues": {self.cue_name(n): c for n, c in self.s.get("cues", {}).items()}})
+        if self.s.get("sets"):
+            cues = {self.cue_name(n): c for n, c in self.s.get("cues", {}).items()}
+            (out / "film.json").write_text(json.dumps({"start": self.s.get("start", {}), "cues": cues, "films": self.films, "sets": self.s["sets"]}))
         for n, o in self.dialogs.items():
             dump(home / "Dialog" / f"{n}.json", o)
         for n, o in self.timelines.items():
@@ -551,7 +706,8 @@ class Mission:
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("spec", type=Path)
-    ap.add_argument("--test", choices=("win", "lose", "play", "scenes", "ai"))
+    ap.add_argument("--test", choices=("win", "lose", "play", "scenes", "ai", "live"))
+    ap.add_argument("--flags", help="campaign flags that count as set (a mission built to run alone); default: ask the campaign")
     ap.add_argument("--out", type=Path, default=ROOT / "out")
     a = ap.parse_args()
     spec = json.loads(a.spec.read_text())
@@ -562,6 +718,8 @@ def main():
                           for i, (name, spawns) in enumerate(says)]
         spec["dialogs"] = {n: {**d, "calls": []} for n, d in spec["dialogs"].items()}
         spec["events"].append({"id": "scenes_end", "when": {"said": says[-1][0]}, "do": [{"end": "win"}]})
+    elif a.test == "live":  # a film workshop: nothing happens by itself
+        spec["events"], spec["startsWithCutscene"] = [{**e, "when": {"called": True}, "if": []} for e in spec["events"]], False
     elif a.test == "play":
         spec["events"] += spec["testPlay"]
     elif a.test in ("win", "lose"):
@@ -569,6 +727,8 @@ def main():
         end = {"set": done["flag"]} if a.test == "win" and "flag" in done else {"killAll": "structures", "slot": 2 if a.test == "win" else 1}
         spec["events"].append({"id": "test_end", "when": {"at": spec.get("testAt", 100)}, "do": [{"message": f"TEST: {a.test}"},
                                *({"objective": o["id"]} for o in spec["objectives"] if o.get("win") and a.test == "win"), end]})
+    if a.flags is not None:
+        spec["flagsSet"] = [f for f in a.flags.split(",") if f]
     m = Mission(spec)
     m.build()
     if a.test == "ai":
@@ -578,6 +738,8 @@ def main():
         me["AiConfig"] = next(s for s in lobby["BattleSlotsConfig"]["BattleSlotConfigs"]["items"] if s["BattleSlotId"] == 1)["AiConfig"]
         m.data["Triggers"][0]["Actions"].append(m.make("StartAIScriptingActionConfig", BattleSlotId=1))
     m.write(a.out / spec["id"])
+    if m.moved:
+        print("moved to free ground: " + "; ".join(dict.fromkeys(m.moved)))
     print(f"{spec['id']}: {len(spec['events'])} events, {len(m.dialogs)} dialogs, {len(m.texts)} texts -> {a.out / spec['id']}")
 
 

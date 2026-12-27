@@ -1,0 +1,11762 @@
+{
+ "id": "DesertWasteland_DesertIndustries_LastDawn_m4",
+ "canvas": "DesertWasteland_DesertIndustries_c04m12_WaaaghNoMore",
+ "title": "The Last Dawn IV: The Shepherd",
+ "description": "One seal is left. Walk Ossian down to it, and count your men on the way.",
+ "slotPacks": {
+  "2": "dae",
+  "4": "csm"
+ },
+ "clearSlots": [
+  3
+ ],
+ "keepUnits": {
+  "1": false,
+  "2": false,
+  "4": false
+ },
+ "removeActions": [
+  95,
+  96,
+  97,
+  107,
+  108,
+  109,
+  110,
+  111
+ ],
+ "replace": {
+  "101": "bdg_spm_listeningpost_s1",
+  "102": "bdg_spm_listeningpost_s3",
+  "104": "bdg_spm_listeningpost_s3",
+  "106": "bdg_spm_hq_s1",
+  "112": "bdg_spm_turretlarge_base_s1",
+  "113": "bdg_spm_production2_s1",
+  "115": "bdg_spm_production1_s1",
+  "365": "bdg_spm_production3_s1"
+ },
+ "light": "Night",
+ "sun": 140,
+ "startsWithCutscene": true,
+ "nudge": 40,
+ "testAt": 200,
+ "resources": {
+  "Requisition": 1200.0,
+  "Power": 400.0
+ },
+ "sets": {
+  "fold": {
+   "at": [
+    -492,
+    432
+   ],
+   "yaw": 0,
+   "items": [
+    {
+     "shape": "arch",
+     "at": [
+      -8.457,
+      0.0,
+      3.078
+     ],
+     "yaw": -70,
+     "id": "a-70",
+     "width": 6.5,
+     "height": 7.5,
+     "depth": 1.5,
+     "stone": "lime"
+    },
+    {
+     "shape": "arch",
+     "at": [
+      -3.661,
+      0.0,
+      8.222
+     ],
+     "yaw": -24,
+     "id": "a-24",
+     "width": 6.5,
+     "height": 7.5,
+     "depth": 1.5,
+     "stone": "lime"
+    },
+    {
+     "shape": "arch",
+     "at": [
+      3.661,
+      0.0,
+      8.222
+     ],
+     "yaw": 24,
+     "id": "a24",
+     "width": 6.5,
+     "height": 7.5,
+     "depth": 1.5,
+     "stone": "lime"
+    },
+    {
+     "shape": "arch",
+     "at": [
+      8.457,
+      0.0,
+      3.078
+     ],
+     "yaw": 70,
+     "id": "a70",
+     "width": 6.5,
+     "height": 7.5,
+     "depth": 1.5,
+     "stone": "lime"
+    },
+    {
+     "shape": "tower",
+     "at": [
+      -13,
+      0,
+      9
+     ],
+     "yaw": 0,
+     "id": "keep",
+     "size": 6,
+     "height": 19,
+     "ruin": 0.8
+    },
+    {
+     "shape": "rubble",
+     "at": [
+      7.5,
+      0,
+      -3.5
+     ],
+     "yaw": 0,
+     "id": "r",
+     "radius": 3,
+     "count": 50,
+     "size": 0.9,
+     "seed": 51
+    },
+    {
+     "shape": "rubble",
+     "at": [
+      -8.5,
+      0,
+      -2
+     ],
+     "yaw": 0,
+     "id": "r2",
+     "radius": 2.6,
+     "count": 36,
+     "size": 0.8,
+     "seed": 52
+    },
+    {
+     "id": "saint",
+     "model": "sob/bld_shrine",
+     "at": [
+      0,
+      0,
+      10.4
+     ],
+     "yaw": 180,
+     "scale": 0.6
+    },
+    {
+     "shape": "dais",
+     "at": [
+      0,
+      -0.15,
+      0
+     ],
+     "yaw": 0,
+     "id": "hearth",
+     "radius": 1.5,
+     "steps": 1,
+     "rise": 0.25,
+     "stone": "lime"
+    },
+    {
+     "id": "fire",
+     "fx": "fire",
+     "at": [
+      0,
+      0.15,
+      0
+     ],
+     "size": [
+      1.9,
+      2.5,
+      1.9
+     ],
+     "power": 1
+    },
+    {
+     "id": "fire_l",
+     "light": "point",
+     "at": [
+      0,
+      1.65,
+      0
+     ],
+     "power": 5200,
+     "color": [
+      1.0,
+      0.42,
+      0.12
+     ],
+     "range": 26,
+     "flicker": 1,
+     "shadow": 512
+    },
+    {
+     "id": "ossian",
+     "model": "inq/chaplain",
+     "at": [
+      -1.7,
+      0,
+      2.4
+     ],
+     "yaw": 153.4,
+     "clip": "idle_1_sword"
+    },
+    {
+     "id": "vael",
+     "model": "inq/justicar",
+     "at": [
+      2.1,
+      0,
+      1.9
+     ],
+     "yaw": -82.5,
+     "clip": "idle_justicar_2",
+     "tint": [
+      0.42,
+      0.05,
+      0.045,
+      0.8
+     ]
+    },
+    {
+     "id": "brothers",
+     "model": "inq/grey_knight",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "yaw": 0,
+     "clip": "idle_1",
+     "count": 7,
+     "ring": 5.4,
+     "arc": 150,
+     "from": 115,
+     "loose": 0.4,
+     "tint": [
+      0.42,
+      0.05,
+      0.045,
+      0.8
+     ]
+    },
+    {
+     "id": "moon",
+     "light": "spot",
+     "at": [
+      -15,
+      26,
+      14
+     ],
+     "aim": [
+      0,
+      0,
+      0
+     ],
+     "power": 0,
+     "color": [
+      0.45,
+      0.62,
+      1.0
+     ],
+     "angle": 40,
+     "range": 70,
+     "shadow": 2048,
+     "vol": 1.8,
+     "radius": 0.05
+    },
+    {
+     "id": "orim",
+     "light": "spot",
+     "at": [
+      -5,
+      5,
+      6.5
+     ],
+     "aim": [
+      -1.7,
+      1.8,
+      2.4
+     ],
+     "power": 0,
+     "color": [
+      0.45,
+      0.62,
+      1.0
+     ],
+     "angle": 40,
+     "range": 18,
+     "vol": 0.2
+    },
+    {
+     "id": "damp",
+     "fog": [
+      44,
+      6,
+      44
+     ],
+     "at": [
+      0,
+      2,
+      0
+     ],
+     "mfp": 22,
+     "color": [
+      0.9,
+      0.92,
+      1
+     ],
+     "power": 1
+    },
+    {
+     "id": "sparks",
+     "fx": "embers",
+     "at": [
+      0,
+      0.6,
+      0
+     ],
+     "size": [
+      3,
+      9,
+      3
+     ],
+     "count": 90,
+     "grain": 0.05,
+     "color": [
+      1.0,
+      0.42,
+      0.12
+     ],
+     "power": 1
+    }
+   ]
+  },
+  "basin": {
+   "at": [
+    -478,
+    -236
+   ],
+   "yaw": 180,
+   "items": [
+    {
+     "shape": "pit",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "yaw": 0,
+     "id": "pit",
+     "radius": 31,
+     "height": 7.5,
+     "steps": 4,
+     "stone": "basalt"
+    },
+    {
+     "shape": "seal",
+     "at": [
+      0,
+      0.2,
+      0
+     ],
+     "yaw": 0,
+     "id": "seal",
+     "radius": 13,
+     "glass": 0,
+     "color": [
+      1.0,
+      0.235,
+      0.055
+     ],
+     "stone": "obsidian"
+    },
+    {
+     "shape": "obelisk",
+     "at": [
+      6.93,
+      0.0,
+      17.153
+     ],
+     "yaw": 22,
+     "id": "ob0",
+     "height": 12,
+     "glass": 0,
+     "color": [
+      1.0,
+      0.235,
+      0.055
+     ],
+     "stone": "obsidian"
+    },
+    {
+     "shape": "obelisk",
+     "at": [
+      17.029,
+      0.0,
+      7.229
+     ],
+     "yaw": 67,
+     "id": "ob1",
+     "height": 15,
+     "glass": 0,
+     "color": [
+      1.0,
+      0.235,
+      0.055
+     ],
+     "stone": "obsidian"
+    },
+    {
+     "shape": "obelisk",
+     "at": [
+      17.153,
+      0.0,
+      -6.93
+     ],
+     "yaw": 112,
+     "id": "ob2",
+     "height": 18,
+     "glass": 0,
+     "color": [
+      1.0,
+      0.235,
+      0.055
+     ],
+     "stone": "obsidian"
+    },
+    {
+     "shape": "obelisk",
+     "at": [
+      7.229,
+      0.0,
+      -17.029
+     ],
+     "yaw": 157,
+     "id": "ob3",
+     "height": 12,
+     "glass": 0,
+     "color": [
+      1.0,
+      0.235,
+      0.055
+     ],
+     "stone": "obsidian"
+    },
+    {
+     "shape": "obelisk",
+     "at": [
+      -6.93,
+      0.0,
+      -17.153
+     ],
+     "yaw": 202,
+     "id": "ob4",
+     "height": 15,
+     "glass": 0,
+     "color": [
+      1.0,
+      0.235,
+      0.055
+     ],
+     "stone": "obsidian"
+    },
+    {
+     "shape": "obelisk",
+     "at": [
+      -17.029,
+      0.0,
+      -7.229
+     ],
+     "yaw": 247,
+     "id": "ob5",
+     "height": 18,
+     "glass": 0,
+     "color": [
+      1.0,
+      0.235,
+      0.055
+     ],
+     "stone": "obsidian"
+    },
+    {
+     "shape": "obelisk",
+     "at": [
+      -17.153,
+      0.0,
+      6.93
+     ],
+     "yaw": 292,
+     "id": "ob6",
+     "height": 12,
+     "glass": 0,
+     "color": [
+      1.0,
+      0.235,
+      0.055
+     ],
+     "stone": "obsidian"
+    },
+    {
+     "shape": "obelisk",
+     "at": [
+      -7.229,
+      0.0,
+      17.029
+     ],
+     "yaw": 337,
+     "id": "ob7",
+     "height": 15,
+     "glass": 0,
+     "color": [
+      1.0,
+      0.235,
+      0.055
+     ],
+     "stone": "obsidian"
+    },
+    {
+     "shape": "arch",
+     "at": [
+      0,
+      0,
+      24
+     ],
+     "yaw": 0,
+     "id": "gate",
+     "width": 22,
+     "height": 30,
+     "depth": 4,
+     "stone": "basalt"
+    },
+    {
+     "shape": "arch",
+     "at": [
+      0,
+      0,
+      27.5
+     ],
+     "yaw": 0,
+     "id": "gate2",
+     "width": 17,
+     "height": 24,
+     "depth": 3,
+     "stone": "obsidian"
+    },
+    {
+     "shape": "tower",
+     "at": [
+      -19,
+      0,
+      27
+     ],
+     "yaw": 0,
+     "id": "horn1",
+     "size": 9,
+     "height": 40,
+     "ruin": 0.35
+    },
+    {
+     "shape": "tower",
+     "at": [
+      19,
+      0,
+      27
+     ],
+     "yaw": 0,
+     "id": "horn2",
+     "size": 9,
+     "height": 46,
+     "ruin": 0.5
+    },
+    {
+     "shape": "dais",
+     "at": [
+      0,
+      0,
+      22
+     ],
+     "yaw": 0,
+     "id": "step",
+     "radius": 9,
+     "steps": 4,
+     "rise": 0.45,
+     "stone": "basalt"
+    },
+    {
+     "shape": "brazier",
+     "at": [
+      11.491,
+      0.0,
+      9.642
+     ],
+     "yaw": 0,
+     "id": "bz50"
+    },
+    {
+     "shape": "brazier",
+     "at": [
+      11.491,
+      0.0,
+      -9.642
+     ],
+     "yaw": 0,
+     "id": "bz130"
+    },
+    {
+     "shape": "brazier",
+     "at": [
+      -11.491,
+      0.0,
+      -9.642
+     ],
+     "yaw": 0,
+     "id": "bz230"
+    },
+    {
+     "shape": "brazier",
+     "at": [
+      -11.491,
+      0.0,
+      9.642
+     ],
+     "yaw": 0,
+     "id": "bz310"
+    },
+    {
+     "id": "fl50",
+     "fx": "fire",
+     "at": [
+      11.491,
+      1.7,
+      9.642
+     ],
+     "size": [
+      1.8,
+      3.0,
+      1.8
+     ],
+     "power": 0
+    },
+    {
+     "id": "fl50_l",
+     "light": "point",
+     "at": [
+      11.491,
+      3.5,
+      9.642
+     ],
+     "power": 0,
+     "color": [
+      1.0,
+      0.42,
+      0.12
+     ],
+     "range": 26,
+     "flicker": 1,
+     "shadow": 512
+    },
+    {
+     "id": "fl130",
+     "fx": "fire",
+     "at": [
+      11.491,
+      1.7,
+      -9.642
+     ],
+     "size": [
+      1.8,
+      3.0,
+      1.8
+     ],
+     "power": 0
+    },
+    {
+     "id": "fl130_l",
+     "light": "point",
+     "at": [
+      11.491,
+      3.5,
+      -9.642
+     ],
+     "power": 0,
+     "color": [
+      1.0,
+      0.42,
+      0.12
+     ],
+     "range": 26,
+     "flicker": 1,
+     "shadow": 512
+    },
+    {
+     "id": "fl230",
+     "fx": "fire",
+     "at": [
+      -11.491,
+      1.7,
+      -9.642
+     ],
+     "size": [
+      1.8,
+      3.0,
+      1.8
+     ],
+     "power": 0
+    },
+    {
+     "id": "fl230_l",
+     "light": "point",
+     "at": [
+      -11.491,
+      3.5,
+      -9.642
+     ],
+     "power": 0,
+     "color": [
+      1.0,
+      0.42,
+      0.12
+     ],
+     "range": 26,
+     "flicker": 1,
+     "shadow": 512
+    },
+    {
+     "id": "fl310",
+     "fx": "fire",
+     "at": [
+      -11.491,
+      1.7,
+      9.642
+     ],
+     "size": [
+      1.8,
+      3.0,
+      1.8
+     ],
+     "power": 0
+    },
+    {
+     "id": "fl310_l",
+     "light": "point",
+     "at": [
+      -11.491,
+      3.5,
+      9.642
+     ],
+     "power": 0,
+     "color": [
+      1.0,
+      0.42,
+      0.12
+     ],
+     "range": 26,
+     "flicker": 1,
+     "shadow": 512
+    },
+    {
+     "shape": "banner",
+     "at": [
+      -13.4,
+      16,
+      21.6
+     ],
+     "yaw": 0,
+     "id": "bn-1",
+     "width": 3.4,
+     "height": 11
+    },
+    {
+     "shape": "banner",
+     "at": [
+      13.4,
+      16,
+      21.6
+     ],
+     "yaw": 0,
+     "id": "bn1",
+     "width": 3.4,
+     "height": 11
+    },
+    {
+     "shape": "rubble",
+     "at": [
+      -24,
+      0,
+      -6
+     ],
+     "yaw": 0,
+     "id": "r1",
+     "radius": 6,
+     "count": 80,
+     "size": 1.4,
+     "seed": 61,
+     "stone": "basalt"
+    },
+    {
+     "shape": "rubble",
+     "at": [
+      23,
+      0,
+      4
+     ],
+     "yaw": 0,
+     "id": "r2",
+     "radius": 5,
+     "count": 60,
+     "size": 1.2,
+     "seed": 62,
+     "stone": "basalt"
+    },
+    {
+     "id": "ossian",
+     "model": "inq/chaplain",
+     "at": [
+      0,
+      0.75,
+      1.6
+     ],
+     "yaw": 180,
+     "clip": "idle_2_sword"
+    },
+    {
+     "id": "fallen",
+     "model": "csm/apostle",
+     "at": [
+      0,
+      0.75,
+      1.6
+     ],
+     "yaw": 180,
+     "clip": "idle_2"
+    },
+    {
+     "id": "vael",
+     "model": "inq/justicar",
+     "at": [
+      2.0,
+      0,
+      -15.2
+     ],
+     "yaw": -6.8,
+     "clip": "idle_justicar_1",
+     "tint": [
+      0.42,
+      0.05,
+      0.045,
+      0.8
+     ]
+    },
+    {
+     "id": "loyal",
+     "model": "inq/grey_knight",
+     "at": [
+      4.5,
+      0,
+      -19
+     ],
+     "yaw": -8,
+     "clip": "idle_3",
+     "count": 6,
+     "cols": 3,
+     "gap": 2.8,
+     "loose": 0.6,
+     "tint": [
+      0.42,
+      0.05,
+      0.045,
+      0.8
+     ]
+    },
+    {
+     "id": "lost0",
+     "model": "inq/grey_knight",
+     "at": [
+      -3.6,
+      0,
+      -16.4
+     ],
+     "yaw": 11.3,
+     "clip": "idle_2",
+     "tint": [
+      0.42,
+      0.05,
+      0.045,
+      0.8
+     ]
+    },
+    {
+     "id": "lost1",
+     "model": "inq/grey_knight",
+     "at": [
+      -6.4,
+      0,
+      -15.2
+     ],
+     "yaw": 20.9,
+     "clip": "idle_2",
+     "tint": [
+      0.42,
+      0.05,
+      0.045,
+      0.8
+     ]
+    },
+    {
+     "id": "lost2",
+     "model": "inq/grey_knight",
+     "at": [
+      -8.6,
+      0,
+      -13.2
+     ],
+     "yaw": 30.2,
+     "clip": "idle_2",
+     "tint": [
+      0.42,
+      0.05,
+      0.045,
+      0.8
+     ]
+    },
+    {
+     "id": "turned0",
+     "model": "csm/chaos_marine",
+     "at": [
+      -3.6,
+      0,
+      -16.4
+     ],
+     "yaw": 140,
+     "clip": "idle_2"
+    },
+    {
+     "id": "turned1",
+     "model": "csm/chaos_marine",
+     "at": [
+      -6.4,
+      0,
+      -15.2
+     ],
+     "yaw": 140,
+     "clip": "idle_2"
+    },
+    {
+     "id": "turned2",
+     "model": "csm/chaos_marine",
+     "at": [
+      -8.6,
+      0,
+      -13.2
+     ],
+     "yaw": 140,
+     "clip": "idle_2"
+    },
+    {
+     "id": "choir",
+     "model": "csm/cultist",
+     "at": [
+      0,
+      2.6,
+      0
+     ],
+     "yaw": 0,
+     "clip": "idle_3",
+     "count": 30,
+     "ring": 25.5,
+     "arc": 300,
+     "from": 30,
+     "loose": 0.6
+    },
+    {
+     "id": "host",
+     "model": "csm/chaos_marine",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "yaw": 0,
+     "clip": "idle_1",
+     "count": 16,
+     "ring": 21.6,
+     "arc": 250,
+     "from": 235,
+     "loose": 0.3
+    },
+    {
+     "id": "thirster",
+     "model": "dae/bloodthirster",
+     "at": [
+      0,
+      1.8,
+      24
+     ],
+     "yaw": 180,
+     "clip": "idle_1",
+     "scale": 1.25
+    },
+    {
+     "id": "letters",
+     "model": "dae/bloodletter",
+     "at": [
+      0,
+      1.8,
+      20
+     ],
+     "yaw": 180,
+     "clip": "fb_idle_stand_02",
+     "count": 8,
+     "cols": 8,
+     "gap": 2.6,
+     "loose": 0.8
+    },
+    {
+     "id": "rift",
+     "fx": "rift",
+     "at": [
+      0,
+      14,
+      25.6
+     ],
+     "size": [
+      13,
+      13,
+      1
+     ],
+     "color": [
+      1,
+      0.16,
+      0.06
+     ],
+     "power": 0
+    },
+    {
+     "id": "eye",
+     "fx": "disc",
+     "at": [
+      0,
+      1.0,
+      0
+     ],
+     "size": [
+      22,
+      0,
+      22
+     ],
+     "tex": "vortex1",
+     "color": [
+      1.0,
+      0.235,
+      0.055
+     ],
+     "power": 0,
+     "spin": 20
+    },
+    {
+     "id": "beam",
+     "fx": "glow",
+     "at": [
+      0,
+      34,
+      0
+     ],
+     "size": [
+      7,
+      70,
+      1
+     ],
+     "tex": "beam",
+     "color": [
+      1,
+      0.3,
+      0.1
+     ],
+     "power": 0
+    },
+    {
+     "id": "bolts",
+     "fx": "bolts",
+     "at": [
+      0,
+      0.8,
+      0
+     ],
+     "size": [
+      34,
+      26,
+      34
+     ],
+     "count": 7,
+     "color": [
+      1,
+      0.35,
+      0.2
+     ],
+     "power": 0,
+     "grain": 0.4
+    },
+    {
+     "id": "sparks",
+     "fx": "embers",
+     "at": [
+      0,
+      0.5,
+      0
+     ],
+     "size": [
+      30,
+      24,
+      30
+     ],
+     "count": 900,
+     "grain": 0.08,
+     "color": [
+      1.0,
+      0.235,
+      0.055
+     ],
+     "power": 0
+    },
+    {
+     "id": "ash",
+     "fx": "ash",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "size": [
+      60,
+      26,
+      60
+     ],
+     "count": 700,
+     "grain": 0.07,
+     "color": [
+      1,
+      0.4,
+      0.2
+     ],
+     "power": 0,
+     "speed": 2
+    },
+    {
+     "id": "smoke",
+     "fx": "smoke",
+     "at": [
+      0,
+      0,
+      22
+     ],
+     "size": [
+      22,
+      26,
+      6
+     ],
+     "count": 60,
+     "grain": 10,
+     "color": [
+      0.5,
+      0.12,
+      0.05
+     ],
+     "power": 0
+    },
+    {
+     "id": "moon",
+     "light": "spot",
+     "at": [
+      -16,
+      46,
+      -26
+     ],
+     "aim": [
+      0,
+      0,
+      0
+     ],
+     "power": 0,
+     "color": [
+      0.45,
+      0.62,
+      1.0
+     ],
+     "angle": 36,
+     "range": 110,
+     "shadow": 2048,
+     "vol": 3.2,
+     "radius": 0.05
+    },
+    {
+     "id": "moon2",
+     "light": "spot",
+     "at": [
+      22,
+      44,
+      -14
+     ],
+     "aim": [
+      2,
+      0,
+      -14
+     ],
+     "power": 0,
+     "color": [
+      0.45,
+      0.62,
+      1.0
+     ],
+     "angle": 20,
+     "range": 90,
+     "shadow": 1024,
+     "vol": 2.4,
+     "radius": 0.05
+    },
+    {
+     "id": "up",
+     "light": "spot",
+     "at": [
+      0,
+      0.9,
+      0
+     ],
+     "aim": [
+      0,
+      20,
+      0
+     ],
+     "power": 0,
+     "color": [
+      1.0,
+      0.235,
+      0.055
+     ],
+     "angle": 120,
+     "range": 80,
+     "vol": 3
+    },
+    {
+     "id": "core",
+     "light": "point",
+     "at": [
+      0,
+      3.4,
+      0
+     ],
+     "power": 0,
+     "color": [
+      1.0,
+      0.235,
+      0.055
+     ],
+     "range": 60,
+     "shadow": 1024,
+     "radius": 0.4
+    },
+    {
+     "id": "gatelight",
+     "light": "spot",
+     "at": [
+      0,
+      13,
+      31
+     ],
+     "aim": [
+      0,
+      1,
+      -8
+     ],
+     "power": 0,
+     "color": [
+      1,
+      0.2,
+      0.07
+     ],
+     "angle": 62,
+     "range": 110,
+     "shadow": 2048,
+     "vol": 5,
+     "radius": 0.4
+    },
+    {
+     "id": "okey",
+     "light": "spot",
+     "at": [
+      -3.2,
+      3.4,
+      -3.4
+     ],
+     "aim": [
+      0,
+      2.4,
+      1.6
+     ],
+     "power": 0,
+     "color": [
+      1.0,
+      0.72,
+      0.38
+     ],
+     "angle": 38,
+     "range": 18,
+     "shadow": 1024,
+     "vol": 0.2
+    },
+    {
+     "id": "vkey",
+     "light": "spot",
+     "at": [
+      -1.6,
+      3.6,
+      -11.4
+     ],
+     "aim": [
+      2.0,
+      1.7,
+      -15.2
+     ],
+     "power": 0,
+     "color": [
+      1.0,
+      0.72,
+      0.38
+     ],
+     "angle": 38,
+     "range": 18,
+     "shadow": 1024,
+     "vol": 0.2
+    },
+    {
+     "id": "vrim",
+     "light": "spot",
+     "at": [
+      5,
+      6,
+      -20
+     ],
+     "aim": [
+      1.6,
+      1.8,
+      -15
+     ],
+     "power": 0,
+     "color": [
+      0.45,
+      0.62,
+      1.0
+     ],
+     "angle": 46,
+     "range": 26,
+     "vol": 0.2
+    },
+    {
+     "id": "mist",
+     "fog": [
+      80,
+      9,
+      80
+     ],
+     "at": [
+      0,
+      3,
+      0
+     ],
+     "mfp": 20,
+     "color": [
+      0.9,
+      0.92,
+      1
+     ],
+     "power": 1,
+     "tile": [
+      5,
+      0.8,
+      5
+     ]
+    }
+   ]
+  }
+ },
+ "start": {
+  "hold": {
+   "look.fog": 230,
+   "look.fogcolor": [
+    0.86,
+    0.9,
+    1
+   ],
+   "look.sat": -10,
+   "look.ambient": 0.9
+  }
+ },
+ "cues": {
+  "opened": {
+   "show": [
+    "basin"
+   ],
+   "hold": {
+    "look.fog": 190,
+    "look.fogcolor": [
+     1,
+     0.55,
+     0.42
+    ],
+    "look.sat": 6,
+    "basin.rift.power": 1,
+    "basin.gatelight.power": 420000,
+    "basin.up.power": 60000,
+    "basin.core.power": 14000,
+    "basin.seal.glass": 5,
+    "basin.eye.power": 3,
+    "basin.bolts.power": 0.8,
+    "basin.sparks.power": 1,
+    "basin.ash.power": 0.8,
+    "basin.smoke.power": 0.8,
+    "basin.ob0.glass": 7,
+    "basin.ob1.glass": 7,
+    "basin.ob2.glass": 7,
+    "basin.ob3.glass": 7,
+    "basin.ob4.glass": 7,
+    "basin.ob5.glass": 7,
+    "basin.ob6.glass": 7,
+    "basin.ob7.glass": 7,
+    "basin.ossian.scale": 0.001,
+    "basin.fallen.scale": 0.001,
+    "basin.vael.scale": 0.001,
+    "basin.loyal.scale": 0.001,
+    "basin.lost0.scale": 0.001,
+    "basin.lost1.scale": 0.001,
+    "basin.lost2.scale": 0.001,
+    "basin.turned0.scale": 0.001,
+    "basin.turned1.scale": 0.001,
+    "basin.turned2.scale": 0.001,
+    "basin.choir.scale": 0.001,
+    "basin.host.scale": 0.001,
+    "basin.letters.scale": 0.001,
+    "basin.thirster.scale": 0.001,
+    "basin.pit.scale": 0.001
+   },
+   "seconds": 0
+  },
+  "hush": {
+   "hold": {
+    "look.sat": -70,
+    "look.tint": [
+     0.86,
+     0.9,
+     1
+    ],
+    "basin.bolts.power": 0,
+    "basin.sparks.power": 0.1
+   },
+   "seconds": 3
+  },
+  "shut": {
+   "hold": {
+    "basin.rift.power": 0,
+    "basin.gatelight.power": 0,
+    "basin.bolts.power": 0,
+    "basin.up.power": 0,
+    "basin.eye.power": 0,
+    "basin.seal.glass": 0.3,
+    "basin.core.power": 600
+   },
+   "seconds": 4
+  }
+ },
+ "objectives": [
+  {
+   "id": "escort",
+   "text": "Bring Ossian to the last seal",
+   "start": true,
+   "at": [
+    -478,
+    -236
+   ],
+   "done": {
+    "flag": "arrived"
+   }
+  },
+  {
+   "id": "gate",
+   "text": "Kill what came through the gate. Its master cannot stay without them",
+   "start": false,
+   "at": [
+    -478,
+    -236
+   ],
+   "done": {
+    "flag": "gate_done"
+   }
+  },
+  {
+   "id": "hand",
+   "text": "Or take Ossian's hand: Captain Vael alone, onto the seal",
+   "level": "secondary",
+   "start": false,
+   "at": [
+    -478,
+    -236
+   ],
+   "done": {
+    "flag": "taken"
+   }
+  },
+  {
+   "id": "camp",
+   "text": "Destroy the traitors' stronghold",
+   "start": false,
+   "win": true,
+   "at": [
+    -99,
+    -383
+   ],
+   "done": {
+    "flag": "won"
+   }
+  }
+ ],
+ "events": [
+  {
+   "id": "count1",
+   "when": {
+    "at": 0
+   },
+   "if": [
+    {
+     "campaignFlag": "gift1"
+    }
+   ],
+   "do": [
+    {
+     "add": 1,
+     "to": "gifts"
+    }
+   ]
+  },
+  {
+   "id": "count2",
+   "when": {
+    "at": 0
+   },
+   "if": [
+    {
+     "campaignFlag": "gift2"
+    }
+   ],
+   "do": [
+    {
+     "add": 1,
+     "to": "gifts"
+    }
+   ]
+  },
+  {
+   "id": "count3",
+   "when": {
+    "at": 0
+   },
+   "if": [
+    {
+     "campaignFlag": "gift3"
+    }
+   ],
+   "do": [
+    {
+     "add": 1,
+     "to": "gifts"
+    }
+   ]
+  },
+  {
+   "id": "base",
+   "when": {
+    "at": 0
+   },
+   "do": [
+    {
+     "ai": false,
+     "slot": 2
+    },
+    {
+     "ai": false,
+     "slot": 4
+    },
+    {
+     "spawn": [
+      [
+       "unit_spm_termcptuniq_default",
+       -478,
+       372
+      ]
+     ],
+     "slot": 1,
+     "group": "vael"
+    },
+    {
+     "spawn": [
+      [
+       "unit_spm_chaplainuniq_default",
+       -470,
+       374
+      ]
+     ],
+     "slot": 1,
+     "group": "ossian"
+    },
+    {
+     "spawn": [
+      [
+       "unit_spm_dreadnoughtrdm_onsgatling_default",
+       -486,
+       362
+      ],
+      [
+       "unit_spm_bladeguard_default",
+       -470,
+       360
+      ]
+     ],
+     "slot": 1,
+     "group": "first"
+    },
+    {
+     "spawn": [
+      [
+       "unit_spm_intercessor_boltrifle_default",
+       -492,
+       350
+      ]
+     ],
+     "slot": 1,
+     "group": "alpha"
+    },
+    {
+     "spawn": [
+      [
+       "unit_spm_asintercessor_chainswd_default",
+       -480,
+       350
+      ]
+     ],
+     "slot": 1,
+     "group": "beta"
+    },
+    {
+     "spawn": [
+      [
+       "unit_spm_intercessor_boltrifle_default",
+       -468,
+       350
+      ]
+     ],
+     "slot": 1,
+     "group": "gamma"
+    },
+    {
+     "spawn": [
+      [
+       "unit_ork_choppaboy_choppa_default",
+       -470,
+       220
+      ],
+      [
+       "unit_ork_shootaboy_shoota_default",
+       -460,
+       212
+      ],
+      [
+       "unit_ork_choppaboy_choppa_default",
+       -478,
+       205
+      ]
+     ],
+     "slot": 2,
+     "group": "road1"
+    },
+    {
+     "spawn": [
+      [
+       "unit_ork_choppaboy_choppa_default",
+       -440,
+       110
+      ],
+      [
+       "unit_ork_choppaboy_choppa_default",
+       -432,
+       118
+      ],
+      [
+       "unit_ork_deffdread_bigshoota_default",
+       -424,
+       108
+      ],
+      [
+       "unit_ork_shootaboy_shoota_default",
+       -450,
+       102
+      ]
+     ],
+     "slot": 2,
+     "group": "road2"
+    },
+    {
+     "spawn": [
+      [
+       "unit_spm_intercessor_boltrifle_default",
+       -492,
+       -56
+      ],
+      [
+       "unit_spm_asintercessor_chainswd_default",
+       -500,
+       -66
+      ],
+      [
+       "unit_spm_intercessor_boltrifle_default",
+       -505,
+       -80
+      ],
+      [
+       "unit_spm_bladeguard_default",
+       -488,
+       -84
+      ]
+     ],
+     "slot": 4,
+     "group": "road3"
+    },
+    {
+     "say": "fold"
+    }
+   ]
+  },
+  {
+   "id": "begin",
+   "when": {
+    "said": "fold"
+   },
+   "do": [
+    {
+     "message": "South, through the dark. Keep Ossian alive",
+     "seconds": 8
+    },
+    {
+     "on": "hunters"
+    }
+   ]
+  },
+  {
+   "id": "hunters",
+   "when": {
+    "every": 80
+   },
+   "on": false,
+   "do": [
+    {
+     "spawn": [
+      [
+       "unit_ork_choppaboy_choppa_default",
+       -400,
+       110
+      ],
+      [
+       "unit_ork_shootaboy_shoota_default",
+       -392,
+       116
+      ]
+     ],
+     "slot": 2,
+     "group": "hunt",
+     "attack": [
+      -478,
+      372
+     ]
+    }
+   ]
+  },
+  {
+   "id": "walk1",
+   "when": {
+    "near": [
+     -470,
+     210
+    ],
+    "radius": 26,
+    "by": "ossian"
+   },
+   "do": [
+    {
+     "say": "walk1"
+    }
+   ]
+  },
+  {
+   "id": "walk2",
+   "when": {
+    "near": [
+     -430,
+     100
+    ],
+    "radius": 30,
+    "by": "ossian"
+   },
+   "do": [
+    {
+     "say": "walk2"
+    }
+   ]
+  },
+  {
+   "id": "walk3",
+   "when": {
+    "near": [
+     -500,
+     -80
+    ],
+    "radius": 28,
+    "by": "ossian"
+   },
+   "do": [
+    {
+     "say": "walk3"
+    }
+   ]
+  },
+  {
+   "id": "arrive",
+   "when": {
+    "near": [
+     -478,
+     -236
+    ],
+    "radius": 26,
+    "by": "ossian"
+   },
+   "do": [
+    {
+     "set": "arrived"
+    },
+    {
+     "off": "hunters"
+    },
+    {
+     "call": "fall0"
+    },
+    {
+     "call": "fall1"
+    },
+    {
+     "call": "fall2"
+    },
+    {
+     "call": "fall3"
+    }
+   ]
+  },
+  {
+   "id": "fall0",
+   "when": {
+    "called": true
+   },
+   "if": [
+    {
+     "count": "gifts",
+     "is": 0
+    }
+   ],
+   "do": [
+    {
+     "say": "fell0"
+    }
+   ]
+  },
+  {
+   "id": "fall1",
+   "when": {
+    "called": true
+   },
+   "if": [
+    {
+     "count": "gifts",
+     "is": 1
+    }
+   ],
+   "do": [
+    {
+     "say": "fell1"
+    }
+   ]
+  },
+  {
+   "id": "fall2",
+   "when": {
+    "called": true
+   },
+   "if": [
+    {
+     "count": "gifts",
+     "is": 2
+    }
+   ],
+   "do": [
+    {
+     "say": "fell2"
+    }
+   ]
+  },
+  {
+   "id": "fall3",
+   "when": {
+    "called": true
+   },
+   "if": [
+    {
+     "count": "gifts",
+     "is": 3
+    }
+   ],
+   "do": [
+    {
+     "say": "fell3"
+    }
+   ]
+  },
+  {
+   "id": "after0",
+   "when": {
+    "said": "fell0"
+   },
+   "do": [
+    {
+     "call": "opened"
+    }
+   ]
+  },
+  {
+   "id": "after1",
+   "when": {
+    "said": "fell1"
+   },
+   "do": [
+    {
+     "call": "opened"
+    }
+   ]
+  },
+  {
+   "id": "after2",
+   "when": {
+    "said": "fell2"
+   },
+   "do": [
+    {
+     "call": "opened"
+    }
+   ]
+  },
+  {
+   "id": "after3",
+   "when": {
+    "said": "fell3"
+   },
+   "do": [
+    {
+     "call": "opened"
+    }
+   ]
+  },
+  {
+   "id": "opened",
+   "when": {
+    "called": true
+   },
+   "do": [
+    {
+     "cue": "opened"
+    },
+    {
+     "shake": 0.8,
+     "seconds": 3
+    },
+    {
+     "turn": "ossian",
+     "into": [
+      "unit_spm_chaplainuniq_default"
+     ],
+     "slot": 4,
+     "group": "traitor"
+    },
+    {
+     "call": "gift_1"
+    },
+    {
+     "call": "gift_2"
+    },
+    {
+     "call": "gift_3"
+    },
+    {
+     "spawn": [
+      [
+       "unit_ork_warbossuniq_default",
+       -478,
+       -262
+      ]
+     ],
+     "slot": 2,
+     "group": "lord",
+     "attack": [
+      -478,
+      -190
+     ]
+    },
+    {
+     "spawn": [
+      [
+       "unit_ork_choppaboy_choppa_default",
+       -470,
+       -258
+      ],
+      [
+       "unit_ork_choppaboy_choppa_default",
+       -486,
+       -258
+      ],
+      [
+       "unit_ork_shootaboy_shoota_default",
+       -462,
+       -250
+      ],
+      [
+       "unit_ork_deffdread_bigshoota_default",
+       -494,
+       -250
+      ],
+      [
+       "unit_ork_meganob_kustomshoota_default",
+       -478,
+       -248
+      ],
+      [
+       "unit_ork_meganob_kustomshoota_default",
+       -466,
+       -262
+      ]
+     ],
+     "slot": 2,
+     "group": "through",
+     "attack": [
+      -478,
+      -180
+     ]
+    },
+    {
+     "objective": "gate"
+    },
+    {
+     "spawn": [
+      [
+       "unit_spm_dreadnoughtrdm_onsgatling_default",
+       -500,
+       -150
+      ],
+      [
+       "unit_spm_eradic_meltarifle_default",
+       -492,
+       -142
+      ],
+      [
+       "unit_spm_intercessor_boltrifle_default",
+       -484,
+       -146
+      ],
+      [
+       "unit_spm_bladeguard_default",
+       -476,
+       -140
+      ]
+     ],
+     "slot": 1,
+     "group": "relief"
+    },
+    {
+     "wait": 6
+    },
+    {
+     "on": "pour"
+    },
+    {
+     "on": "gate_dead"
+    },
+    {
+     "wait": 30
+    },
+    {
+     "say": "hand"
+    },
+    {
+     "objective": "hand"
+    },
+    {
+     "on": "hand"
+    }
+   ]
+  },
+  {
+   "id": "pour",
+   "when": {
+    "every": 28
+   },
+   "on": false,
+   "do": [
+    {
+     "spawn": [
+      [
+       "unit_ork_choppaboy_choppa_default",
+       -470,
+       -262
+      ],
+      [
+       "unit_ork_shootaboy_shoota_default",
+       -486,
+       -262
+      ]
+     ],
+     "slot": 2,
+     "group": "pour",
+     "attack": [
+      -478,
+      -170
+     ]
+    }
+   ]
+  },
+  {
+   "id": "hand",
+   "when": {
+    "near": [
+     -478,
+     -236
+    ],
+    "radius": 11,
+    "by": "vael"
+   },
+   "on": false,
+   "do": [
+    {
+     "set": "taken"
+    },
+    {
+     "campaignFlag": "gift4"
+    },
+    {
+     "off": "gate_dead"
+    },
+    {
+     "off": "pour"
+    },
+    {
+     "cue": "hush"
+    },
+    {
+     "shake": 0.3,
+     "seconds": 4
+    },
+    {
+     "say": "taken"
+    },
+    {
+     "wait": 4
+    },
+    {
+     "killAll": "units",
+     "slot": 2
+    },
+    {
+     "killAll": "units",
+     "slot": 4
+    },
+    {
+     "set": "gate_done"
+    },
+    {
+     "wait": 5
+    },
+    {
+     "say": "order_gift"
+    }
+   ]
+  },
+  {
+   "id": "gate_dead",
+   "when": {
+    "groupDead": "through"
+   },
+   "on": false,
+   "do": [
+    {
+     "kill": "lord"
+    },
+    {
+     "off": "pour"
+    },
+    {
+     "off": "hand"
+    },
+    {
+     "cue": "shut"
+    },
+    {
+     "set": "gate_done"
+    },
+    {
+     "objective": "camp"
+    },
+    {
+     "say": "after"
+    },
+    {
+     "ai": true,
+     "slot": 4
+    },
+    {
+     "give": "Requisition",
+     "amount": 800
+    },
+    {
+     "give": "Power",
+     "amount": 400
+    }
+   ]
+  },
+  {
+   "id": "camp_dead",
+   "when": {
+    "hqLost": 4
+   },
+   "do": [
+    {
+     "off": "hand"
+    },
+    {
+     "wait": 3
+    },
+    {
+     "say": "order"
+    }
+   ]
+  },
+  {
+   "id": "fin",
+   "when": {
+    "said": "order"
+   },
+   "do": [
+    {
+     "set": "won"
+    }
+   ]
+  },
+  {
+   "id": "fin2",
+   "when": {
+    "said": "order_gift"
+   },
+   "do": [
+    {
+     "objective": "camp"
+    },
+    {
+     "set": "won"
+    }
+   ]
+  },
+  {
+   "id": "gift_1",
+   "when": {
+    "called": true
+   },
+   "if": [
+    {
+     "count": "gifts",
+     "atLeast": 1
+    }
+   ],
+   "do": [
+    {
+     "turn": "alpha",
+     "into": [
+      "unit_spm_intercessor_boltrifle_default",
+      "unit_spm_bladeguard_default"
+     ],
+     "slot": 4,
+     "group": "lost_alpha",
+     "attack": [
+      -470,
+      -150
+     ]
+    }
+   ]
+  },
+  {
+   "id": "gift_2",
+   "when": {
+    "called": true
+   },
+   "if": [
+    {
+     "count": "gifts",
+     "atLeast": 2
+    }
+   ],
+   "do": [
+    {
+     "turn": "beta",
+     "into": [
+      "unit_spm_asintercessor_chainswd_default",
+      "unit_spm_asintercessor_chainswd_default"
+     ],
+     "slot": 4,
+     "group": "lost_beta",
+     "attack": [
+      -470,
+      -150
+     ]
+    }
+   ]
+  },
+  {
+   "id": "gift_3",
+   "when": {
+    "called": true
+   },
+   "if": [
+    {
+     "count": "gifts",
+     "atLeast": 3
+    }
+   ],
+   "do": [
+    {
+     "turn": "gamma",
+     "into": [
+      "unit_spm_intercessor_boltrifle_default",
+      "unit_spm_eradic_meltarifle_default"
+     ],
+     "slot": 4,
+     "group": "lost_gamma",
+     "attack": [
+      -470,
+      -150
+     ]
+    }
+   ]
+  }
+ ],
+ "dialogs": {
+  "fold": {
+   "film": {
+    "sets": [
+     "fold"
+    ],
+    "shots": [
+     {
+      "t": 0,
+      "p": [
+       [
+        -9,
+        9,
+        -15
+       ],
+       [
+        -4,
+        5,
+        -11
+       ]
+      ],
+      "l": [
+       [
+        0,
+        1.5,
+        2
+       ],
+       [
+        0,
+        1.6,
+        1
+       ]
+      ],
+      "fov": [
+       42,
+       36
+      ],
+      "ease": 0.8
+     },
+     {
+      "t": 5,
+      "p": [
+       [
+        -1.385,
+        1.6,
+        -0.686
+       ],
+       [
+        -1.296,
+        1.6,
+        -0.194
+       ]
+      ],
+      "l": [
+       -1.7,
+       1.7,
+       2.4
+      ],
+      "fov": 30,
+      "focus": -1,
+      "shake": 0.03
+     },
+     {
+      "t": 13,
+      "p": [
+       [
+        -3.083,
+        2.0,
+        3.389
+       ],
+       [
+        -2.736,
+        2.0,
+        3.343
+       ]
+      ],
+      "l": [
+       2.1,
+       1.65,
+       1.9
+      ],
+      "fov": 34,
+      "focus": -1,
+      "shake": 0.03
+     },
+     {
+      "t": 19,
+      "p": [
+       [
+        5.6,
+        1.4,
+        -5.8
+       ],
+       [
+        4.0,
+        1.5,
+        -6.6
+       ]
+      ],
+      "l": [
+       [
+        -1.4,
+        1.7,
+        2
+       ],
+       [
+        -1.4,
+        1.7,
+        2
+       ]
+      ],
+      "fov": [
+       34,
+       30
+      ],
+      "focus": -1
+     },
+     {
+      "t": 27,
+      "p": [
+       [
+        0,
+        0.5,
+        -3.6
+       ],
+       [
+        0,
+        0.6,
+        -2.8
+       ]
+      ],
+      "l": [
+       [
+        0,
+        1.3,
+        0
+       ],
+       [
+        0,
+        1.6,
+        0
+       ]
+      ],
+      "fov": [
+       38,
+       34
+      ],
+      "focus": [
+       3.4,
+       2.8
+      ]
+     },
+     {
+      "t": 31,
+      "p": [
+       [
+        -1.117,
+        1.6,
+        0.12
+       ],
+       [
+        -1.118,
+        1.6,
+        0.79
+       ]
+      ],
+      "l": [
+       -1.7,
+       1.7,
+       2.4
+      ],
+      "fov": [
+       28,
+       24
+      ],
+      "focus": -1,
+      "shake": 0.03
+     },
+     {
+      "t": 40,
+      "p": [
+       [
+        -0.47,
+        1.6,
+        1.532
+       ],
+       [
+        -0.146,
+        1.6,
+        1.691
+       ]
+      ],
+      "l": [
+       2.1,
+       1.7,
+       1.9
+      ],
+      "fov": 30,
+      "focus": -1,
+      "shake": 0.03
+     },
+     {
+      "t": 44,
+      "p": [
+       [
+        -3.2,
+        1.8,
+        -2.0
+       ],
+       [
+        0,
+        1.8,
+        -2.4
+       ],
+       [
+        3.2,
+        1.8,
+        -2.0
+       ]
+      ],
+      "l": [
+       [
+        -4.6,
+        1.8,
+        -3.0
+       ],
+       [
+        0,
+        1.8,
+        -5.6
+       ],
+       [
+        4.8,
+        1.8,
+        -2.8
+       ]
+      ],
+      "fov": [
+       36,
+       36
+      ],
+      "focus": 3,
+      "ease": 0.4
+     },
+     {
+      "t": 60,
+      "p": [
+       [
+        3.791,
+        2.0,
+        2.484
+       ],
+       [
+        3.444,
+        2.0,
+        2.53
+       ]
+      ],
+      "l": [
+       -1.7,
+       1.65,
+       2.4
+      ],
+      "fov": 34,
+      "focus": -1,
+      "shake": 0.03
+     },
+     {
+      "t": 64,
+      "p": [
+       [
+        0.224,
+        1.6,
+        0.568
+       ],
+       [
+        -0.402,
+        1.6,
+        0.925
+       ]
+      ],
+      "l": [
+       -1.7,
+       1.7,
+       2.4
+      ],
+      "fov": [
+       29,
+       26
+      ],
+      "focus": -1,
+      "shake": 0.03
+     },
+     {
+      "t": 80,
+      "p": [
+       [
+        0,
+        1.6,
+        8.6
+       ],
+       [
+        0,
+        1.9,
+        7.4
+       ]
+      ],
+      "l": [
+       [
+        0,
+        1.6,
+        0
+       ],
+       [
+        0,
+        1.5,
+        0
+       ]
+      ],
+      "fov": [
+       40,
+       34
+      ],
+      "focus": [
+       7,
+       6
+      ]
+     },
+     {
+      "t": 88,
+      "p": [
+       [
+        -6.4,
+        1.0,
+        -4
+       ],
+       [
+        -5.8,
+        1.1,
+        -3.4
+       ]
+      ],
+      "l": [
+       [
+        1,
+        1.7,
+        1.4
+       ],
+       [
+        1,
+        1.7,
+        1.4
+       ]
+      ],
+      "fov": [
+       36,
+       33
+      ],
+      "focus": -1
+     },
+     {
+      "t": 97,
+      "p": [
+       [
+        -0.894,
+        1.6,
+        0.343
+       ],
+       [
+        -1.073,
+        1.6,
+        1.148
+       ]
+      ],
+      "l": [
+       -1.7,
+       1.7,
+       2.4
+      ],
+      "fov": [
+       27,
+       22
+      ],
+      "focus": -1,
+      "shake": 0.03,
+      "ease": 0.3
+     }
+    ],
+    "tracks": {
+     "black": [
+      [
+       0,
+       1
+      ],
+      [
+       3,
+       0
+      ],
+      [
+       109,
+       0
+      ],
+      [
+       111.8,
+       1
+      ]
+     ],
+     "look.ev": [
+      [
+       0,
+       4.9
+      ]
+     ],
+     "look.fog": [
+      [
+       0,
+       100
+      ]
+     ],
+     "look.fogcolor": [
+      [
+       0,
+       0.9,
+       0.92,
+       1
+      ]
+     ],
+     "look.sky": [
+      [
+       0,
+       -2.6
+      ]
+     ],
+     "look.ambient": [
+      [
+       0,
+       0.22
+      ]
+     ],
+     "look.vig": [
+      [
+       0,
+       0.4
+      ]
+     ],
+     "look.con": [
+      [
+       0,
+       16
+      ]
+     ],
+     "look.sat": [
+      [
+       0,
+       -2
+      ]
+     ],
+     "sun.power": [
+      [
+       0,
+       1.4
+      ]
+     ],
+     "sun.yaw": [
+      [
+       0,
+       140
+      ]
+     ],
+     "sun.high": [
+      [
+       0,
+       32
+      ]
+     ],
+     "fold.moon.power": [
+      [
+       0,
+       26000
+      ]
+     ],
+     "fold.orim.power": [
+      [
+       0,
+       1700
+      ]
+     ],
+     "fold.fire.power": [
+      [
+       0,
+       1
+      ],
+      [
+       80,
+       1
+      ],
+      [
+       98,
+       0.7
+      ]
+     ],
+     "fold.fire_l.power": [
+      [
+       0,
+       5200
+      ],
+      [
+       80,
+       5200
+      ],
+      [
+       98,
+       3000
+      ]
+     ],
+     "fold.damp.power": [
+      [
+       0,
+       1
+      ]
+     ]
+    },
+    "presets": [
+     [
+      0,
+      "Night"
+     ]
+    ],
+    "length": 112
+   },
+   "lines": [
+    [
+     null,
+     "",
+     4
+    ],
+    [
+     "speaker_chaplain",
+     "There is a story they tell in the fold country. My mother's people. Shall I tell it?",
+     8
+    ],
+    [
+     null,
+     "",
+     1
+    ],
+    [
+     "speaker_companymaster",
+     "You have never told a story in your life.",
+     5
+    ],
+    [
+     null,
+     "",
+     1
+    ],
+    [
+     "speaker_chaplain",
+     "A shepherd counts his flock at night. A hundred, every night, for forty years. He is a good shepherd. Nothing has ever got in.",
+     11
+    ],
+    [
+     null,
+     "",
+     2
+    ],
+    [
+     "speaker_chaplain",
+     "And one night he counts, and there are a hundred and one.",
+     6
+    ],
+    [
+     null,
+     "",
+     2
+    ],
+    [
+     "speaker_companymaster",
+     "A stray.",
+     3
+    ],
+    [
+     null,
+     "",
+     1
+    ],
+    [
+     "speaker_chaplain",
+     "He knows every one of them by its face. He goes along the wall with the lamp, and every face is one he knows. So he counts again. A hundred and one.",
+     14
+    ],
+    [
+     null,
+     "",
+     2
+    ],
+    [
+     "speaker_companymaster",
+     "What does he do?",
+     3
+    ],
+    [
+     null,
+     "",
+     1
+    ],
+    [
+     "speaker_chaplain",
+     "What shepherds do. He bars the gate, and he sits down in front of it with his knife, so that whatever is in there will not get out among the people.",
+     14
+    ],
+    [
+     null,
+     "",
+     2
+    ],
+    [
+     "speaker_chaplain",
+     "And in the morning they find him there. And there are a hundred sheep.",
+     7
+    ],
+    [
+     null,
+     "",
+     5
+    ],
+    [
+     "speaker_companymaster",
+     "I do not understand it.",
+     4
+    ],
+    [
+     null,
+     "",
+     2
+    ],
+    [
+     "speaker_chaplain",
+     "No. I never did either. I thought of it tonight, when I counted the men.",
+     8
+    ],
+    [
+     null,
+     "",
+     3
+    ]
+   ],
+   "stay": false,
+   "calls": []
+  },
+  "fell0": {
+   "film": {
+    "sets": [
+     "basin"
+    ],
+    "shots": [
+     {
+      "t": 0,
+      "p": [
+       [
+        0,
+        22,
+        -52
+       ],
+       [
+        0,
+        13,
+        -38
+       ],
+       [
+        2,
+        5,
+        -26
+       ]
+      ],
+      "l": [
+       [
+        0,
+        6,
+        10
+       ],
+       [
+        0,
+        5,
+        8
+       ],
+       [
+        0,
+        3,
+        0
+       ]
+      ],
+      "fov": [
+       48,
+       40
+      ],
+      "ease": 0.8
+     },
+     {
+      "t": 5,
+      "p": [
+       [
+        0.652,
+        1.6,
+        -12.34
+       ],
+       [
+        0.898,
+        1.6,
+        -12.713
+       ]
+      ],
+      "l": [
+       2.0,
+       1.7,
+       -15.2
+      ],
+      "fov": 30,
+      "focus": -1,
+      "shake": 0.03
+     },
+     {
+      "t": 11,
+      "p": [
+       [
+        -5.6,
+        0.9,
+        -4.6
+       ],
+       [
+        -4.4,
+        1.2,
+        -4.2
+       ]
+      ],
+      "l": [
+       [
+        0,
+        2.4,
+        1.6
+       ],
+       [
+        0,
+        2.6,
+        1.6
+       ]
+      ],
+      "fov": [
+       36,
+       32
+      ],
+      "focus": -1
+     },
+     {
+      "t": 19,
+      "p": [
+       [
+        13,
+        17,
+        -12
+       ],
+       [
+        8,
+        20,
+        -6
+       ]
+      ],
+      "l": [
+       [
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        1
+       ]
+      ],
+      "fov": [
+       48,
+       44
+      ],
+      "roll": [
+       0,
+       14
+      ]
+     },
+     {
+      "t": 24,
+      "p": [
+       [
+        0.9,
+        2.35,
+        -1.4
+       ],
+       [
+        0.6,
+        2.35,
+        -0.8
+       ]
+      ],
+      "l": [
+       0.0,
+       2.45,
+       1.6
+      ],
+      "fov": [
+       30,
+       27
+      ],
+      "focus": -1,
+      "shake": 0.03
+     },
+     {
+      "t": 34,
+      "p": [
+       [
+        2.7,
+        1.9,
+        -17.2
+       ],
+       [
+        2.5,
+        1.9,
+        -16.6
+       ]
+      ],
+      "l": [
+       [
+        0,
+        2.4,
+        1.6
+       ],
+       [
+        0,
+        2.4,
+        1.6
+       ]
+      ],
+      "fov": [
+       26,
+       23
+      ],
+      "focus": 17
+     },
+     {
+      "t": 38,
+      "p": [
+       [
+        -0.4,
+        2.35,
+        -0.6
+       ],
+       [
+        -0.2,
+        2.35,
+        -0.1
+       ]
+      ],
+      "l": [
+       0.0,
+       2.45,
+       1.6
+      ],
+      "fov": [
+       27,
+       24
+      ],
+      "focus": -1,
+      "shake": 0.03
+     },
+     {
+      "t": 46,
+      "p": [
+       [
+        2.423,
+        1.6,
+        -12.833
+       ],
+       [
+        2.272,
+        1.6,
+        -13.254
+       ]
+      ],
+      "l": [
+       2.0,
+       1.7,
+       -15.2
+      ],
+      "fov": 28,
+      "focus": -1,
+      "shake": 0.03
+     },
+     {
+      "t": 52,
+      "p": [
+       [
+        0,
+        1.5,
+        7.6
+       ],
+       [
+        0,
+        1.9,
+        5.0
+       ]
+      ],
+      "l": [
+       [
+        0.6,
+        2.3,
+        -15
+       ],
+       [
+        0.6,
+        2.4,
+        -15
+       ]
+      ],
+      "fov": [
+       34,
+       30
+      ],
+      "focus": [
+       5.6,
+       3.2
+      ]
+     },
+     {
+      "t": 60,
+      "p": [
+       [
+        0.0,
+        2.5,
+        -0.3
+       ],
+       [
+        0.0,
+        2.5,
+        0.35
+       ]
+      ],
+      "l": [
+       0.0,
+       2.6,
+       1.6
+      ],
+      "fov": [
+       26,
+       20
+      ],
+      "focus": -1,
+      "shake": 0.03,
+      "ease": 0.2
+     },
+     {
+      "t": 66,
+      "p": [
+       [
+        0,
+        1.0,
+        -9
+       ],
+       [
+        0,
+        0.8,
+        -11
+       ],
+       [
+        0,
+        1.4,
+        -17
+       ]
+      ],
+      "l": [
+       [
+        0,
+        3,
+        1
+       ],
+       [
+        0,
+        8,
+        10
+       ],
+       [
+        0,
+        13,
+        24
+       ]
+      ],
+      "fov": [
+       44,
+       62
+      ],
+      "ease": 0.5,
+      "shake": 0.3
+     },
+     {
+      "t": 71,
+      "p": [
+       [
+        -24,
+        9,
+        -13
+       ],
+       [
+        -17,
+        13,
+        -20
+       ]
+      ],
+      "l": [
+       [
+        0,
+        9,
+        14
+       ],
+       [
+        0,
+        9,
+        14
+       ]
+      ],
+      "fov": [
+       58,
+       52
+      ],
+      "shake": 0.2
+     },
+     {
+      "t": 76,
+      "p": [
+       [
+        -1.3,
+        0.95,
+        -3.6
+       ],
+       [
+        -0.8,
+        1.1,
+        -2.6
+       ]
+      ],
+      "l": [
+       [
+        0,
+        2.7,
+        1.6
+       ],
+       [
+        0,
+        3.0,
+        1.6
+       ]
+      ],
+      "fov": [
+       40,
+       34
+      ],
+      "focus": -1
+     },
+     {
+      "t": 80,
+      "p": [
+       [
+        1.6,
+        2.2,
+        -1.6
+       ],
+       [
+        1.0,
+        2.5,
+        -1.0
+       ]
+      ],
+      "l": [
+       [
+        0,
+        3.1,
+        1.6
+       ],
+       [
+        0,
+        3.2,
+        1.6
+       ]
+      ],
+      "fov": [
+       34,
+       28
+      ],
+      "focus": -1
+     },
+     {
+      "t": 88,
+      "p": [
+       [
+        4.4,
+        1.3,
+        -11.6
+       ],
+       [
+        3.6,
+        1.4,
+        -11.8
+       ]
+      ],
+      "l": [
+       [
+        2.2,
+        1.9,
+        -15.2
+       ],
+       [
+        2.6,
+        1.9,
+        -15.6
+       ]
+      ],
+      "fov": [
+       36,
+       30
+      ],
+      "focus": -1
+     },
+     {
+      "t": 96,
+      "p": [
+       [
+        1.196,
+        1.3,
+        -12.677
+       ],
+       [
+        1.565,
+        1.3,
+        -13.238
+       ]
+      ],
+      "l": [
+       2.0,
+       1.7,
+       -15.2
+      ],
+      "fov": [
+       32,
+       28
+      ],
+      "focus": -1,
+      "shake": 0.12
+     },
+     {
+      "t": 102,
+      "p": [
+       [
+        0,
+        2.2,
+        -13
+       ],
+       [
+        0,
+        1.8,
+        -8
+       ]
+      ],
+      "l": [
+       [
+        0,
+        7.5,
+        24
+       ],
+       [
+        0,
+        9.5,
+        24
+       ]
+      ],
+      "fov": [
+       46,
+       40
+      ],
+      "ease": 0.4,
+      "shake": 0.1
+     },
+     {
+      "t": 111,
+      "p": [
+       [
+        11,
+        2.0,
+        -27
+       ],
+       [
+        6,
+        9,
+        -34
+       ],
+       [
+        0,
+        18,
+        -44
+       ]
+      ],
+      "l": [
+       [
+        0,
+        7,
+        12
+       ],
+       [
+        0,
+        9,
+        12
+       ],
+       [
+        0,
+        11,
+        12
+       ]
+      ],
+      "fov": [
+       50,
+       56
+      ],
+      "ease": 0.6,
+      "shake": 0.1
+     }
+    ],
+    "tracks": {
+     "black": [
+      [
+       0,
+       1
+      ],
+      [
+       3,
+       0
+      ],
+      [
+       118,
+       0
+      ],
+      [
+       119.8,
+       1
+      ]
+     ],
+     "look.fog": [
+      [
+       0,
+       120
+      ]
+     ],
+     "look.bloom": [
+      [
+       0,
+       0.42
+      ]
+     ],
+     "look.con": [
+      [
+       0,
+       20
+      ]
+     ],
+     "look.vig": [
+      [
+       0,
+       0.36
+      ]
+     ],
+     "sun.power": [
+      [
+       0,
+       1.2
+      ]
+     ],
+     "sun.yaw": [
+      [
+       0,
+       140
+      ]
+     ],
+     "sun.high": [
+      [
+       0,
+       30
+      ]
+     ],
+     "look.sky": [
+      [
+       0,
+       -3
+      ]
+     ],
+     "look.ev": [
+      [
+       0,
+       5.4
+      ],
+      [
+       66,
+       5.0
+      ],
+      [
+       67.6,
+       7.4
+      ],
+      [
+       70.6,
+       6.6
+      ],
+      [
+       117,
+       6.9
+      ]
+     ],
+     "look.fogcolor": [
+      [
+       0,
+       0.86,
+       0.9,
+       1
+      ],
+      [
+       67.6,
+       0.86,
+       0.9,
+       1
+      ],
+      [
+       68.6,
+       1,
+       0.52,
+       0.4
+      ]
+     ],
+     "look.sat": [
+      [
+       0,
+       -14
+      ],
+      [
+       66,
+       -18
+      ],
+      [
+       68.1,
+       12
+      ]
+     ],
+     "look.ambient": [
+      [
+       0,
+       0.22
+      ],
+      [
+       67.6,
+       0.22
+      ],
+      [
+       68.6,
+       0.4
+      ]
+     ],
+     "look.chroma": [
+      [
+       0,
+       0
+      ],
+      [
+       67.6,
+       0
+      ],
+      [
+       67.69999999999999,
+       0.8
+      ],
+      [
+       71.6,
+       0.15
+      ]
+     ],
+     "basin.moon.power": [
+      [
+       0,
+       210000
+      ],
+      [
+       66,
+       210000
+      ],
+      [
+       67.6,
+       30000
+      ]
+     ],
+     "basin.moon2.power": [
+      [
+       0,
+       90000
+      ],
+      [
+       67.6,
+       60000
+      ],
+      [
+       68.6,
+       18000
+      ]
+     ],
+     "basin.okey.power": [
+      [
+       0,
+       2600
+      ],
+      [
+       66,
+       2600
+      ],
+      [
+       67.6,
+       0
+      ]
+     ],
+     "basin.vkey.power": [
+      [
+       0,
+       2600
+      ],
+      [
+       67.6,
+       2200
+      ],
+      [
+       68.6,
+       5200
+      ]
+     ],
+     "basin.vkey.color": [
+      [
+       0,
+       1.0,
+       0.72,
+       0.38
+      ],
+      [
+       67.6,
+       1.0,
+       0.72,
+       0.38
+      ],
+      [
+       68.1,
+       1,
+       0.36,
+       0.14
+      ]
+     ],
+     "basin.vrim.power": [
+      [
+       0,
+       3000
+      ],
+      [
+       117,
+       6000
+      ]
+     ],
+     "basin.seal.glass": [
+      [
+       0,
+       0.08
+      ],
+      [
+       25,
+       0.4
+      ],
+      [
+       52,
+       1.4
+      ],
+      [
+       66,
+       2.4
+      ],
+      [
+       67.6,
+       9
+      ],
+      [
+       71.6,
+       5
+      ]
+     ],
+     "basin.up.power": [
+      [
+       0,
+       0
+      ],
+      [
+       25,
+       300
+      ],
+      [
+       52,
+       2600
+      ],
+      [
+       67.5,
+       5000
+      ],
+      [
+       67.6,
+       190000
+      ],
+      [
+       70.6,
+       70000
+      ]
+     ],
+     "basin.core.power": [
+      [
+       0,
+       0
+      ],
+      [
+       52,
+       900
+      ],
+      [
+       67.6,
+       60000
+      ],
+      [
+       70.6,
+       17000
+      ]
+     ],
+     "basin.eye.power": [
+      [
+       0,
+       0
+      ],
+      [
+       67.6,
+       0
+      ],
+      [
+       68.6,
+       4
+      ]
+     ],
+     "basin.beam.power": [
+      [
+       0,
+       0
+      ],
+      [
+       67.5,
+       0
+      ],
+      [
+       67.6,
+       7
+      ],
+      [
+       72.6,
+       5
+      ],
+      [
+       76.6,
+       0
+      ]
+     ],
+     "basin.gatelight.power": [
+      [
+       0,
+       0
+      ],
+      [
+       68.39999999999999,
+       0
+      ],
+      [
+       69.0,
+       900000
+      ],
+      [
+       71.6,
+       420000
+      ],
+      [
+       102,
+       520000
+      ]
+     ],
+     "basin.rift.power": [
+      [
+       0,
+       0
+      ],
+      [
+       68.39999999999999,
+       0
+      ],
+      [
+       69.0,
+       1.6
+      ],
+      [
+       71.6,
+       1
+      ]
+     ],
+     "basin.bolts.power": [
+      [
+       0,
+       0
+      ],
+      [
+       67.6,
+       0
+      ],
+      [
+       67.69999999999999,
+       1
+      ]
+     ],
+     "basin.sparks.power": [
+      [
+       0,
+       0
+      ],
+      [
+       52,
+       0.15
+      ],
+      [
+       67.6,
+       0.3
+      ],
+      [
+       68.6,
+       1
+      ]
+     ],
+     "basin.ash.power": [
+      [
+       0,
+       0
+      ],
+      [
+       69.6,
+       0
+      ],
+      [
+       73.6,
+       1
+      ]
+     ],
+     "basin.smoke.power": [
+      [
+       0,
+       0
+      ],
+      [
+       69.6,
+       0
+      ],
+      [
+       72.6,
+       1
+      ]
+     ],
+     "basin.ob0.glass": [
+      [
+       0,
+       0
+      ],
+      [
+       52,
+       0
+      ],
+      [
+       52.5,
+       2
+      ],
+      [
+       67.6,
+       3
+      ],
+      [
+       68.1,
+       8
+      ]
+     ],
+     "basin.ob1.glass": [
+      [
+       0,
+       0
+      ],
+      [
+       53,
+       0
+      ],
+      [
+       53.5,
+       2
+      ],
+      [
+       67.6,
+       3
+      ],
+      [
+       68.1,
+       8
+      ]
+     ],
+     "basin.ob2.glass": [
+      [
+       0,
+       0
+      ],
+      [
+       54,
+       0
+      ],
+      [
+       54.5,
+       2
+      ],
+      [
+       67.6,
+       3
+      ],
+      [
+       68.1,
+       8
+      ]
+     ],
+     "basin.ob3.glass": [
+      [
+       0,
+       0
+      ],
+      [
+       55,
+       0
+      ],
+      [
+       55.5,
+       2
+      ],
+      [
+       67.6,
+       3
+      ],
+      [
+       68.1,
+       8
+      ]
+     ],
+     "basin.ob4.glass": [
+      [
+       0,
+       0
+      ],
+      [
+       56,
+       0
+      ],
+      [
+       56.5,
+       2
+      ],
+      [
+       67.6,
+       3
+      ],
+      [
+       68.1,
+       8
+      ]
+     ],
+     "basin.ob5.glass": [
+      [
+       0,
+       0
+      ],
+      [
+       57,
+       0
+      ],
+      [
+       57.5,
+       2
+      ],
+      [
+       67.6,
+       3
+      ],
+      [
+       68.1,
+       8
+      ]
+     ],
+     "basin.ob6.glass": [
+      [
+       0,
+       0
+      ],
+      [
+       58,
+       0
+      ],
+      [
+       58.5,
+       2
+      ],
+      [
+       67.6,
+       3
+      ],
+      [
+       68.1,
+       8
+      ]
+     ],
+     "basin.ob7.glass": [
+      [
+       0,
+       0
+      ],
+      [
+       59,
+       0
+      ],
+      [
+       59.5,
+       2
+      ],
+      [
+       67.6,
+       3
+      ],
+      [
+       68.1,
+       8
+      ]
+     ],
+     "basin.fl50.power": [
+      [
+       0,
+       0
+      ],
+      [
+       68.6,
+       0
+      ],
+      [
+       69.1,
+       1.4
+      ],
+      [
+       117,
+       1
+      ]
+     ],
+     "basin.fl50_l.power": [
+      [
+       0,
+       0
+      ],
+      [
+       68.6,
+       0
+      ],
+      [
+       69.1,
+       6000
+      ]
+     ],
+     "basin.fl130.power": [
+      [
+       0,
+       0
+      ],
+      [
+       68.6,
+       0
+      ],
+      [
+       69.1,
+       1.4
+      ],
+      [
+       117,
+       1
+      ]
+     ],
+     "basin.fl130_l.power": [
+      [
+       0,
+       0
+      ],
+      [
+       68.6,
+       0
+      ],
+      [
+       69.1,
+       6000
+      ]
+     ],
+     "basin.fl230.power": [
+      [
+       0,
+       0
+      ],
+      [
+       68.6,
+       0
+      ],
+      [
+       69.1,
+       1.4
+      ],
+      [
+       117,
+       1
+      ]
+     ],
+     "basin.fl230_l.power": [
+      [
+       0,
+       0
+      ],
+      [
+       68.6,
+       0
+      ],
+      [
+       69.1,
+       6000
+      ]
+     ],
+     "basin.fl310.power": [
+      [
+       0,
+       0
+      ],
+      [
+       68.6,
+       0
+      ],
+      [
+       69.1,
+       1.4
+      ],
+      [
+       117,
+       1
+      ]
+     ],
+     "basin.fl310_l.power": [
+      [
+       0,
+       0
+      ],
+      [
+       68.6,
+       0
+      ],
+      [
+       69.1,
+       6000
+      ]
+     ],
+     "basin.ossian.scale": [
+      [
+       0,
+       1
+      ],
+      [
+       70.99,
+       1
+      ],
+      [
+       71,
+       0.001
+      ]
+     ],
+     "basin.fallen.scale": [
+      [
+       0,
+       0.001
+      ],
+      [
+       70.99,
+       0.001
+      ],
+      [
+       71,
+       1
+      ]
+     ],
+     "basin.choir.scale": [
+      [
+       0,
+       0.001
+      ],
+      [
+       69.99,
+       0.001
+      ],
+      [
+       70,
+       1
+      ]
+     ],
+     "basin.host.scale": [
+      [
+       0,
+       0.001
+      ],
+      [
+       69.99,
+       0.001
+      ],
+      [
+       70,
+       1
+      ]
+     ],
+     "basin.letters.scale": [
+      [
+       0,
+       0.001
+      ],
+      [
+       101.49,
+       0.001
+      ],
+      [
+       101.5,
+       1
+      ]
+     ],
+     "basin.fallen.y": [
+      [
+       0,
+       0
+      ],
+      [
+       79,
+       0
+      ],
+      [
+       84,
+       1.1
+      ]
+     ],
+     "basin.thirster.scale": [
+      [
+       0,
+       0.001
+      ],
+      [
+       95.99,
+       0.001
+      ],
+      [
+       96,
+       0.8
+      ],
+      [
+       106,
+       1
+      ]
+     ],
+     "basin.thirster.y": [
+      [
+       0,
+       -9
+      ],
+      [
+       96,
+       -9
+      ],
+      [
+       107,
+       0
+      ]
+     ],
+     "basin.thirster.z": [
+      [
+       0,
+       6
+      ],
+      [
+       96,
+       6
+      ],
+      [
+       107,
+       0
+      ]
+     ],
+     "basin.turned0.scale": [
+      [
+       0,
+       0.001
+      ]
+     ],
+     "basin.turned1.scale": [
+      [
+       0,
+       0.001
+      ]
+     ],
+     "basin.turned2.scale": [
+      [
+       0,
+       0.001
+      ]
+     ]
+    },
+    "clips": [
+     [
+      107,
+      "basin.thirster",
+      "melee_1",
+      0.8,
+      0
+     ]
+    ],
+    "presets": [
+     [
+      0,
+      "Night"
+     ]
+    ],
+    "hits": [
+     [
+      67.6,
+      1.6,
+      1.6
+     ],
+     [
+      70,
+      0.7,
+      0.8
+     ],
+     [
+      107.4,
+      1.1,
+      1.0
+     ]
+    ],
+    "length": 120
+   },
+   "lines": [
+    [
+     null,
+     "",
+     5
+    ],
+    [
+     "speaker_companymaster",
+     "That is the last one.",
+     4
+    ],
+    [
+     null,
+     "",
+     2
+    ],
+    [
+     "speaker_chaplain",
+     "Yes. It is smaller than I had imagined. They always are.",
+     6
+    ],
+    [
+     null,
+     "",
+     1
+    ],
+    [
+     "speaker_companymaster",
+     "Seal it, Chaplain. Then we go home.",
+     4
+    ],
+    [
+     null,
+     "",
+     3
+    ],
+    [
+     "speaker_chaplain",
+     "On the first morning I asked you for one hour in which I found no rot in anyone. Do you remember? You gave it to me.",
+     12
+    ],
+    [
+     null,
+     "",
+     1
+    ],
+    [
+     "speaker_chaplain",
+     "I have been trying to get back into that hour ever since.",
+     6
+    ],
+    [
+     null,
+     "",
+     2
+    ],
+    [
+     "speaker_companymaster",
+     "Ossian. Come away from the stone.",
+     4
+    ],
+    [
+     null,
+     "",
+     2
+    ],
+    [
+     "speaker_chaplain",
+     "I counted us again on the way down. There is still one too many. I looked at every face, brother. And then I thought: who holds the lamp?",
+     13
+    ],
+    [
+     null,
+     "",
+     1
+    ],
+    [
+     "speaker_companymaster",
+     "Ossian!",
+     2
+    ],
+    [
+     null,
+     "",
+     2
+    ],
+    [
+     "speaker_voices",
+     "...four...",
+     4
+    ],
+    [
+     null,
+     "",
+     5
+    ],
+    [
+     "speaker_chaplain",
+     "Oh. It is so quiet.",
+     4
+    ],
+    [
+     null,
+     "",
+     2
+    ],
+    [
+     "speaker_chaplain",
+     "And you gave it nothing. Not one stone. Have you any idea how lonely you made me?",
+     8
+    ],
+    [
+     null,
+     "",
+     3
+    ],
+    [
+     "speaker_companymaster",
+     "Blood Ravens! That is not our brother! To me!",
+     5
+    ],
+    [
+     null,
+     "",
+     1
+    ],
+    [
+     "speaker_chaplain",
+     "Come in, then. The gate is open. It was only ever barred from this side.",
+     8
+    ],
+    [
+     null,
+     "",
+     7
+    ]
+   ],
+   "stay": false,
+   "calls": []
+  },
+  "fell1": {
+   "film": {
+    "sets": [
+     "basin"
+    ],
+    "shots": [
+     {
+      "t": 0,
+      "p": [
+       [
+        0,
+        22,
+        -52
+       ],
+       [
+        0,
+        13,
+        -38
+       ],
+       [
+        2,
+        5,
+        -26
+       ]
+      ],
+      "l": [
+       [
+        0,
+        6,
+        10
+       ],
+       [
+        0,
+        5,
+        8
+       ],
+       [
+        0,
+        3,
+        0
+       ]
+      ],
+      "fov": [
+       48,
+       40
+      ],
+      "ease": 0.8
+     },
+     {
+      "t": 5,
+      "p": [
+       [
+        0.652,
+        1.6,
+        -12.34
+       ],
+       [
+        0.898,
+        1.6,
+        -12.713
+       ]
+      ],
+      "l": [
+       2.0,
+       1.7,
+       -15.2
+      ],
+      "fov": 30,
+      "focus": -1,
+      "shake": 0.03
+     },
+     {
+      "t": 11,
+      "p": [
+       [
+        -5.6,
+        0.9,
+        -4.6
+       ],
+       [
+        -4.4,
+        1.2,
+        -4.2
+       ]
+      ],
+      "l": [
+       [
+        0,
+        2.4,
+        1.6
+       ],
+       [
+        0,
+        2.6,
+        1.6
+       ]
+      ],
+      "fov": [
+       36,
+       32
+      ],
+      "focus": -1
+     },
+     {
+      "t": 19,
+      "p": [
+       [
+        13,
+        17,
+        -12
+       ],
+       [
+        8,
+        20,
+        -6
+       ]
+      ],
+      "l": [
+       [
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        1
+       ]
+      ],
+      "fov": [
+       48,
+       44
+      ],
+      "roll": [
+       0,
+       14
+      ]
+     },
+     {
+      "t": 24,
+      "p": [
+       [
+        0.9,
+        2.35,
+        -1.4
+       ],
+       [
+        0.6,
+        2.35,
+        -0.8
+       ]
+      ],
+      "l": [
+       0.0,
+       2.45,
+       1.6
+      ],
+      "fov": [
+       30,
+       27
+      ],
+      "focus": -1,
+      "shake": 0.03
+     },
+     {
+      "t": 34,
+      "p": [
+       [
+        2.7,
+        1.9,
+        -17.2
+       ],
+       [
+        2.5,
+        1.9,
+        -16.6
+       ]
+      ],
+      "l": [
+       [
+        0,
+        2.4,
+        1.6
+       ],
+       [
+        0,
+        2.4,
+        1.6
+       ]
+      ],
+      "fov": [
+       26,
+       23
+      ],
+      "focus": 17
+     },
+     {
+      "t": 38,
+      "p": [
+       [
+        -0.4,
+        2.35,
+        -0.6
+       ],
+       [
+        -0.2,
+        2.35,
+        -0.1
+       ]
+      ],
+      "l": [
+       0.0,
+       2.45,
+       1.6
+      ],
+      "fov": [
+       27,
+       24
+      ],
+      "focus": -1,
+      "shake": 0.03
+     },
+     {
+      "t": 46,
+      "p": [
+       [
+        2.423,
+        1.6,
+        -12.833
+       ],
+       [
+        2.272,
+        1.6,
+        -13.254
+       ]
+      ],
+      "l": [
+       2.0,
+       1.7,
+       -15.2
+      ],
+      "fov": 28,
+      "focus": -1,
+      "shake": 0.03
+     },
+     {
+      "t": 52,
+      "p": [
+       [
+        0,
+        1.5,
+        7.6
+       ],
+       [
+        0,
+        1.9,
+        5.0
+       ]
+      ],
+      "l": [
+       [
+        0.6,
+        2.3,
+        -15
+       ],
+       [
+        0.6,
+        2.4,
+        -15
+       ]
+      ],
+      "fov": [
+       34,
+       30
+      ],
+      "focus": [
+       5.6,
+       3.2
+      ]
+     },
+     {
+      "t": 60,
+      "p": [
+       [
+        0.0,
+        2.5,
+        -0.3
+       ],
+       [
+        0.0,
+        2.5,
+        0.35
+       ]
+      ],
+      "l": [
+       0.0,
+       2.6,
+       1.6
+      ],
+      "fov": [
+       26,
+       20
+      ],
+      "focus": -1,
+      "shake": 0.03,
+      "ease": 0.2
+     },
+     {
+      "t": 66,
+      "p": [
+       [
+        0,
+        1.0,
+        -9
+       ],
+       [
+        0,
+        0.8,
+        -11
+       ],
+       [
+        0,
+        1.4,
+        -17
+       ]
+      ],
+      "l": [
+       [
+        0,
+        3,
+        1
+       ],
+       [
+        0,
+        8,
+        10
+       ],
+       [
+        0,
+        13,
+        24
+       ]
+      ],
+      "fov": [
+       44,
+       62
+      ],
+      "ease": 0.5,
+      "shake": 0.3
+     },
+     {
+      "t": 71,
+      "p": [
+       [
+        -24,
+        9,
+        -13
+       ],
+       [
+        -17,
+        13,
+        -20
+       ]
+      ],
+      "l": [
+       [
+        0,
+        9,
+        14
+       ],
+       [
+        0,
+        9,
+        14
+       ]
+      ],
+      "fov": [
+       58,
+       52
+      ],
+      "shake": 0.2
+     },
+     {
+      "t": 76,
+      "p": [
+       [
+        -1.3,
+        0.95,
+        -3.6
+       ],
+       [
+        -0.8,
+        1.1,
+        -2.6
+       ]
+      ],
+      "l": [
+       [
+        0,
+        2.7,
+        1.6
+       ],
+       [
+        0,
+        3.0,
+        1.6
+       ]
+      ],
+      "fov": [
+       40,
+       34
+      ],
+      "focus": -1
+     },
+     {
+      "t": 80,
+      "p": [
+       [
+        1.6,
+        2.2,
+        -1.6
+       ],
+       [
+        1.0,
+        2.5,
+        -1.0
+       ]
+      ],
+      "l": [
+       [
+        0,
+        3.1,
+        1.6
+       ],
+       [
+        0,
+        3.2,
+        1.6
+       ]
+      ],
+      "fov": [
+       34,
+       28
+      ],
+      "focus": -1
+     },
+     {
+      "t": 86,
+      "p": [
+       [
+        2.4,
+        1.6,
+        -11.0
+       ],
+       [
+        -0.6,
+        1.6,
+        -10.6
+       ]
+      ],
+      "l": [
+       [
+        -4.2,
+        1.7,
+        -16.2
+       ],
+       [
+        -6.4,
+        1.7,
+        -15.2
+       ]
+      ],
+      "fov": [
+       38,
+       34
+      ],
+      "focus": -1
+     },
+     {
+      "t": 93,
+      "p": [
+       [
+        1.196,
+        1.3,
+        -12.677
+       ],
+       [
+        1.565,
+        1.3,
+        -13.238
+       ]
+      ],
+      "l": [
+       2.0,
+       1.7,
+       -15.2
+      ],
+      "fov": [
+       32,
+       28
+      ],
+      "focus": -1,
+      "shake": 0.12
+     },
+     {
+      "t": 99,
+      "p": [
+       [
+        0,
+        2.2,
+        -13
+       ],
+       [
+        0,
+        1.8,
+        -8
+       ]
+      ],
+      "l": [
+       [
+        0,
+        7.5,
+        24
+       ],
+       [
+        0,
+        9.5,
+        24
+       ]
+      ],
+      "fov": [
+       46,
+       40
+      ],
+      "ease": 0.4,
+      "shake": 0.1
+     },
+     {
+      "t": 108,
+      "p": [
+       [
+        11,
+        2.0,
+        -27
+       ],
+       [
+        6,
+        9,
+        -34
+       ],
+       [
+        0,
+        18,
+        -44
+       ]
+      ],
+      "l": [
+       [
+        0,
+        7,
+        12
+       ],
+       [
+        0,
+        9,
+        12
+       ],
+       [
+        0,
+        11,
+        12
+       ]
+      ],
+      "fov": [
+       50,
+       56
+      ],
+      "ease": 0.6,
+      "shake": 0.1
+     }
+    ],
+    "tracks": {
+     "black": [
+      [
+       0,
+       1
+      ],
+      [
+       3,
+       0
+      ],
+      [
+       115,
+       0
+      ],
+      [
+       116.8,
+       1
+      ]
+     ],
+     "look.fog": [
+      [
+       0,
+       120
+      ]
+     ],
+     "look.bloom": [
+      [
+       0,
+       0.42
+      ]
+     ],
+     "look.con": [
+      [
+       0,
+       20
+      ]
+     ],
+     "look.vig": [
+      [
+       0,
+       0.36
+      ]
+     ],
+     "sun.power": [
+      [
+       0,
+       1.2
+      ]
+     ],
+     "sun.yaw": [
+      [
+       0,
+       140
+      ]
+     ],
+     "sun.high": [
+      [
+       0,
+       30
+      ]
+     ],
+     "look.sky": [
+      [
+       0,
+       -3
+      ]
+     ],
+     "look.ev": [
+      [
+       0,
+       5.4
+      ],
+      [
+       66,
+       5.0
+      ],
+      [
+       67.6,
+       7.4
+      ],
+      [
+       70.6,
+       6.6
+      ],
+      [
+       114,
+       6.9
+      ]
+     ],
+     "look.fogcolor": [
+      [
+       0,
+       0.86,
+       0.9,
+       1
+      ],
+      [
+       67.6,
+       0.86,
+       0.9,
+       1
+      ],
+      [
+       68.6,
+       1,
+       0.52,
+       0.4
+      ]
+     ],
+     "look.sat": [
+      [
+       0,
+       -14
+      ],
+      [
+       66,
+       -18
+      ],
+      [
+       68.1,
+       12
+      ]
+     ],
+     "look.ambient": [
+      [
+       0,
+       0.22
+      ],
+      [
+       67.6,
+       0.22
+      ],
+      [
+       68.6,
+       0.4
+      ]
+     ],
+     "look.chroma": [
+      [
+       0,
+       0
+      ],
+      [
+       67.6,
+       0
+      ],
+      [
+       67.69999999999999,
+       0.8
+      ],
+      [
+       71.6,
+       0.15
+      ]
+     ],
+     "basin.moon.power": [
+      [
+       0,
+       210000
+      ],
+      [
+       66,
+       210000
+      ],
+      [
+       67.6,
+       30000
+      ]
+     ],
+     "basin.moon2.power": [
+      [
+       0,
+       90000
+      ],
+      [
+       67.6,
+       60000
+      ],
+      [
+       68.6,
+       18000
+      ]
+     ],
+     "basin.okey.power": [
+      [
+       0,
+       2600
+      ],
+      [
+       66,
+       2600
+      ],
+      [
+       67.6,
+       0
+      ]
+     ],
+     "basin.vkey.power": [
+      [
+       0,
+       2600
+      ],
+      [
+       67.6,
+       2200
+      ],
+      [
+       68.6,
+       5200
+      ]
+     ],
+     "basin.vkey.color": [
+      [
+       0,
+       1.0,
+       0.72,
+       0.38
+      ],
+      [
+       67.6,
+       1.0,
+       0.72,
+       0.38
+      ],
+      [
+       68.1,
+       1,
+       0.36,
+       0.14
+      ]
+     ],
+     "basin.vrim.power": [
+      [
+       0,
+       3000
+      ],
+      [
+       114,
+       6000
+      ]
+     ],
+     "basin.seal.glass": [
+      [
+       0,
+       0.08
+      ],
+      [
+       25,
+       0.4
+      ],
+      [
+       52,
+       1.4
+      ],
+      [
+       66,
+       2.4
+      ],
+      [
+       67.6,
+       9
+      ],
+      [
+       71.6,
+       5
+      ]
+     ],
+     "basin.up.power": [
+      [
+       0,
+       0
+      ],
+      [
+       25,
+       300
+      ],
+      [
+       52,
+       2600
+      ],
+      [
+       67.5,
+       5000
+      ],
+      [
+       67.6,
+       190000
+      ],
+      [
+       70.6,
+       70000
+      ]
+     ],
+     "basin.core.power": [
+      [
+       0,
+       0
+      ],
+      [
+       52,
+       900
+      ],
+      [
+       67.6,
+       60000
+      ],
+      [
+       70.6,
+       17000
+      ]
+     ],
+     "basin.eye.power": [
+      [
+       0,
+       0
+      ],
+      [
+       67.6,
+       0
+      ],
+      [
+       68.6,
+       4
+      ]
+     ],
+     "basin.beam.power": [
+      [
+       0,
+       0
+      ],
+      [
+       67.5,
+       0
+      ],
+      [
+       67.6,
+       7
+      ],
+      [
+       72.6,
+       5
+      ],
+      [
+       76.6,
+       0
+      ]
+     ],
+     "basin.gatelight.power": [
+      [
+       0,
+       0
+      ],
+      [
+       68.39999999999999,
+       0
+      ],
+      [
+       69.0,
+       900000
+      ],
+      [
+       71.6,
+       420000
+      ],
+      [
+       99,
+       520000
+      ]
+     ],
+     "basin.rift.power": [
+      [
+       0,
+       0
+      ],
+      [
+       68.39999999999999,
+       0
+      ],
+      [
+       69.0,
+       1.6
+      ],
+      [
+       71.6,
+       1
+      ]
+     ],
+     "basin.bolts.power": [
+      [
+       0,
+       0
+      ],
+      [
+       67.6,
+       0
+      ],
+      [
+       67.69999999999999,
+       1
+      ]
+     ],
+     "basin.sparks.power": [
+      [
+       0,
+       0
+      ],
+      [
+       52,
+       0.15
+      ],
+      [
+       67.6,
+       0.3
+      ],
+      [
+       68.6,
+       1
+      ]
+     ],
+     "basin.ash.power": [
+      [
+       0,
+       0
+      ],
+      [
+       69.6,
+       0
+      ],
+      [
+       73.6,
+       1
+      ]
+     ],
+     "basin.smoke.power": [
+      [
+       0,
+       0
+      ],
+      [
+       69.6,
+       0
+      ],
+      [
+       72.6,
+       1
+      ]
+     ],
+     "basin.ob0.glass": [
+      [
+       0,
+       0
+      ],
+      [
+       52,
+       0
+      ],
+      [
+       52.5,
+       2
+      ],
+      [
+       67.6,
+       3
+      ],
+      [
+       68.1,
+       8
+      ]
+     ],
+     "basin.ob1.glass": [
+      [
+       0,
+       0
+      ],
+      [
+       53,
+       0
+      ],
+      [
+       53.5,
+       2
+      ],
+      [
+       67.6,
+       3
+      ],
+      [
+       68.1,
+       8
+      ]
+     ],
+     "basin.ob2.glass": [
+      [
+       0,
+       0
+      ],
+      [
+       54,
+       0
+      ],
+      [
+       54.5,
+       2
+      ],
+      [
+       67.6,
+       3
+      ],
+      [
+       68.1,
+       8
+      ]
+     ],
+     "basin.ob3.glass": [
+      [
+       0,
+       0
+      ],
+      [
+       55,
+       0
+      ],
+      [
+       55.5,
+       2
+      ],
+      [
+       67.6,
+       3
+      ],
+      [
+       68.1,
+       8
+      ]
+     ],
+     "basin.ob4.glass": [
+      [
+       0,
+       0
+      ],
+      [
+       56,
+       0
+      ],
+      [
+       56.5,
+       2
+      ],
+      [
+       67.6,
+       3
+      ],
+      [
+       68.1,
+       8
+      ]
+     ],
+     "basin.ob5.glass": [
+      [
+       0,
+       0
+      ],
+      [
+       57,
+       0
+      ],
+      [
+       57.5,
+       2
+      ],
+      [
+       67.6,
+       3
+      ],
+      [
+       68.1,
+       8
+      ]
+     ],
+     "basin.ob6.glass": [
+      [
+       0,
+       0
+      ],
+      [
+       58,
+       0
+      ],
+      [
+       58.5,
+       2
+      ],
+      [
+       67.6,
+       3
+      ],
+      [
+       68.1,
+       8
+      ]
+     ],
+     "basin.ob7.glass": [
+      [
+       0,
+       0
+      ],
+      [
+       59,
+       0
+      ],
+      [
+       59.5,
+       2
+      ],
+      [
+       67.6,
+       3
+      ],
+      [
+       68.1,
+       8
+      ]
+     ],
+     "basin.fl50.power": [
+      [
+       0,
+       0
+      ],
+      [
+       68.6,
+       0
+      ],
+      [
+       69.1,
+       1.4
+      ],
+      [
+       114,
+       1
+      ]
+     ],
+     "basin.fl50_l.power": [
+      [
+       0,
+       0
+      ],
+      [
+       68.6,
+       0
+      ],
+      [
+       69.1,
+       6000
+      ]
+     ],
+     "basin.fl130.power": [
+      [
+       0,
+       0
+      ],
+      [
+       68.6,
+       0
+      ],
+      [
+       69.1,
+       1.4
+      ],
+      [
+       114,
+       1
+      ]
+     ],
+     "basin.fl130_l.power": [
+      [
+       0,
+       0
+      ],
+      [
+       68.6,
+       0
+      ],
+      [
+       69.1,
+       6000
+      ]
+     ],
+     "basin.fl230.power": [
+      [
+       0,
+       0
+      ],
+      [
+       68.6,
+       0
+      ],
+      [
+       69.1,
+       1.4
+      ],
+      [
+       114,
+       1
+      ]
+     ],
+     "basin.fl230_l.power": [
+      [
+       0,
+       0
+      ],
+      [
+       68.6,
+       0
+      ],
+      [
+       69.1,
+       6000
+      ]
+     ],
+     "basin.fl310.power": [
+      [
+       0,
+       0
+      ],
+      [
+       68.6,
+       0
+      ],
+      [
+       69.1,
+       1.4
+      ],
+      [
+       114,
+       1
+      ]
+     ],
+     "basin.fl310_l.power": [
+      [
+       0,
+       0
+      ],
+      [
+       68.6,
+       0
+      ],
+      [
+       69.1,
+       6000
+      ]
+     ],
+     "basin.ossian.scale": [
+      [
+       0,
+       1
+      ],
+      [
+       70.99,
+       1
+      ],
+      [
+       71,
+       0.001
+      ]
+     ],
+     "basin.fallen.scale": [
+      [
+       0,
+       0.001
+      ],
+      [
+       70.99,
+       0.001
+      ],
+      [
+       71,
+       1
+      ]
+     ],
+     "basin.choir.scale": [
+      [
+       0,
+       0.001
+      ],
+      [
+       69.99,
+       0.001
+      ],
+      [
+       70,
+       1
+      ]
+     ],
+     "basin.host.scale": [
+      [
+       0,
+       0.001
+      ],
+      [
+       69.99,
+       0.001
+      ],
+      [
+       70,
+       1
+      ]
+     ],
+     "basin.letters.scale": [
+      [
+       0,
+       0.001
+      ],
+      [
+       98.49,
+       0.001
+      ],
+      [
+       98.5,
+       1
+      ]
+     ],
+     "basin.fallen.y": [
+      [
+       0,
+       0
+      ],
+      [
+       79,
+       0
+      ],
+      [
+       84,
+       1.1
+      ]
+     ],
+     "basin.thirster.scale": [
+      [
+       0,
+       0.001
+      ],
+      [
+       92.99,
+       0.001
+      ],
+      [
+       93,
+       0.8
+      ],
+      [
+       103,
+       1
+      ]
+     ],
+     "basin.thirster.y": [
+      [
+       0,
+       -9
+      ],
+      [
+       93,
+       -9
+      ],
+      [
+       104,
+       0
+      ]
+     ],
+     "basin.thirster.z": [
+      [
+       0,
+       6
+      ],
+      [
+       93,
+       6
+      ],
+      [
+       104,
+       0
+      ]
+     ],
+     "basin.lost0.scale": [
+      [
+       0,
+       1
+      ],
+      [
+       86.99,
+       1
+      ],
+      [
+       87.0,
+       0.001
+      ]
+     ],
+     "basin.turned0.scale": [
+      [
+       0,
+       0.001
+      ],
+      [
+       86.99,
+       0.001
+      ],
+      [
+       87.0,
+       1
+      ]
+     ],
+     "basin.turned1.scale": [
+      [
+       0,
+       0.001
+      ]
+     ],
+     "basin.turned2.scale": [
+      [
+       0,
+       0.001
+      ]
+     ]
+    },
+    "clips": [
+     [
+      104,
+      "basin.thirster",
+      "melee_1",
+      0.8,
+      0
+     ]
+    ],
+    "presets": [
+     [
+      0,
+      "Night"
+     ]
+    ],
+    "hits": [
+     [
+      87.0,
+      0.25,
+      0.3
+     ],
+     [
+      67.6,
+      1.6,
+      1.6
+     ],
+     [
+      70,
+      0.7,
+      0.8
+     ],
+     [
+      104.4,
+      1.1,
+      1.0
+     ]
+    ],
+    "length": 117
+   },
+   "lines": [
+    [
+     null,
+     "",
+     5
+    ],
+    [
+     "speaker_companymaster",
+     "That is the last one.",
+     4
+    ],
+    [
+     null,
+     "",
+     2
+    ],
+    [
+     "speaker_chaplain",
+     "Yes. It is smaller than I had imagined. They always are.",
+     6
+    ],
+    [
+     null,
+     "",
+     1
+    ],
+    [
+     "speaker_companymaster",
+     "Seal it, Chaplain. Then we go home.",
+     4
+    ],
+    [
+     null,
+     "",
+     3
+    ],
+    [
+     "speaker_chaplain",
+     "On the first morning I asked you for one hour in which I found no rot in anyone. Do you remember? You gave it to me.",
+     12
+    ],
+    [
+     null,
+     "",
+     1
+    ],
+    [
+     "speaker_chaplain",
+     "I have been trying to get back into that hour ever since.",
+     6
+    ],
+    [
+     null,
+     "",
+     2
+    ],
+    [
+     "speaker_companymaster",
+     "Ossian. Come away from the stone.",
+     4
+    ],
+    [
+     null,
+     "",
+     2
+    ],
+    [
+     "speaker_chaplain",
+     "I counted us again on the way down. There is still one too many. I looked at every face, brother. And then I thought: who holds the lamp?",
+     13
+    ],
+    [
+     null,
+     "",
+     1
+    ],
+    [
+     "speaker_companymaster",
+     "Ossian!",
+     2
+    ],
+    [
+     null,
+     "",
+     2
+    ],
+    [
+     "speaker_voices",
+     "...four...",
+     4
+    ],
+    [
+     null,
+     "",
+     5
+    ],
+    [
+     "speaker_chaplain",
+     "Oh. It is so quiet.",
+     4
+    ],
+    [
+     null,
+     "",
+     2
+    ],
+    [
+     "speaker_chaplain",
+     "One gift, Captain. One of them is mine.",
+     5
+    ],
+    [
+     null,
+     "",
+     3
+    ],
+    [
+     "speaker_companymaster",
+     "Blood Ravens! That is not our brother! To me!",
+     5
+    ],
+    [
+     null,
+     "",
+     1
+    ],
+    [
+     "speaker_chaplain",
+     "Come in, then. The gate is open. It was only ever barred from this side.",
+     8
+    ],
+    [
+     null,
+     "",
+     7
+    ]
+   ],
+   "stay": false,
+   "calls": []
+  },
+  "fell2": {
+   "film": {
+    "sets": [
+     "basin"
+    ],
+    "shots": [
+     {
+      "t": 0,
+      "p": [
+       [
+        0,
+        22,
+        -52
+       ],
+       [
+        0,
+        13,
+        -38
+       ],
+       [
+        2,
+        5,
+        -26
+       ]
+      ],
+      "l": [
+       [
+        0,
+        6,
+        10
+       ],
+       [
+        0,
+        5,
+        8
+       ],
+       [
+        0,
+        3,
+        0
+       ]
+      ],
+      "fov": [
+       48,
+       40
+      ],
+      "ease": 0.8
+     },
+     {
+      "t": 5,
+      "p": [
+       [
+        0.652,
+        1.6,
+        -12.34
+       ],
+       [
+        0.898,
+        1.6,
+        -12.713
+       ]
+      ],
+      "l": [
+       2.0,
+       1.7,
+       -15.2
+      ],
+      "fov": 30,
+      "focus": -1,
+      "shake": 0.03
+     },
+     {
+      "t": 11,
+      "p": [
+       [
+        -5.6,
+        0.9,
+        -4.6
+       ],
+       [
+        -4.4,
+        1.2,
+        -4.2
+       ]
+      ],
+      "l": [
+       [
+        0,
+        2.4,
+        1.6
+       ],
+       [
+        0,
+        2.6,
+        1.6
+       ]
+      ],
+      "fov": [
+       36,
+       32
+      ],
+      "focus": -1
+     },
+     {
+      "t": 19,
+      "p": [
+       [
+        13,
+        17,
+        -12
+       ],
+       [
+        8,
+        20,
+        -6
+       ]
+      ],
+      "l": [
+       [
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        1
+       ]
+      ],
+      "fov": [
+       48,
+       44
+      ],
+      "roll": [
+       0,
+       14
+      ]
+     },
+     {
+      "t": 24,
+      "p": [
+       [
+        0.9,
+        2.35,
+        -1.4
+       ],
+       [
+        0.6,
+        2.35,
+        -0.8
+       ]
+      ],
+      "l": [
+       0.0,
+       2.45,
+       1.6
+      ],
+      "fov": [
+       30,
+       27
+      ],
+      "focus": -1,
+      "shake": 0.03
+     },
+     {
+      "t": 34,
+      "p": [
+       [
+        2.7,
+        1.9,
+        -17.2
+       ],
+       [
+        2.5,
+        1.9,
+        -16.6
+       ]
+      ],
+      "l": [
+       [
+        0,
+        2.4,
+        1.6
+       ],
+       [
+        0,
+        2.4,
+        1.6
+       ]
+      ],
+      "fov": [
+       26,
+       23
+      ],
+      "focus": 17
+     },
+     {
+      "t": 38,
+      "p": [
+       [
+        -0.4,
+        2.35,
+        -0.6
+       ],
+       [
+        -0.2,
+        2.35,
+        -0.1
+       ]
+      ],
+      "l": [
+       0.0,
+       2.45,
+       1.6
+      ],
+      "fov": [
+       27,
+       24
+      ],
+      "focus": -1,
+      "shake": 0.03
+     },
+     {
+      "t": 46,
+      "p": [
+       [
+        2.423,
+        1.6,
+        -12.833
+       ],
+       [
+        2.272,
+        1.6,
+        -13.254
+       ]
+      ],
+      "l": [
+       2.0,
+       1.7,
+       -15.2
+      ],
+      "fov": 28,
+      "focus": -1,
+      "shake": 0.03
+     },
+     {
+      "t": 52,
+      "p": [
+       [
+        0,
+        1.5,
+        7.6
+       ],
+       [
+        0,
+        1.9,
+        5.0
+       ]
+      ],
+      "l": [
+       [
+        0.6,
+        2.3,
+        -15
+       ],
+       [
+        0.6,
+        2.4,
+        -15
+       ]
+      ],
+      "fov": [
+       34,
+       30
+      ],
+      "focus": [
+       5.6,
+       3.2
+      ]
+     },
+     {
+      "t": 60,
+      "p": [
+       [
+        0.0,
+        2.5,
+        -0.3
+       ],
+       [
+        0.0,
+        2.5,
+        0.35
+       ]
+      ],
+      "l": [
+       0.0,
+       2.6,
+       1.6
+      ],
+      "fov": [
+       26,
+       20
+      ],
+      "focus": -1,
+      "shake": 0.03,
+      "ease": 0.2
+     },
+     {
+      "t": 66,
+      "p": [
+       [
+        0,
+        1.0,
+        -9
+       ],
+       [
+        0,
+        0.8,
+        -11
+       ],
+       [
+        0,
+        1.4,
+        -17
+       ]
+      ],
+      "l": [
+       [
+        0,
+        3,
+        1
+       ],
+       [
+        0,
+        8,
+        10
+       ],
+       [
+        0,
+        13,
+        24
+       ]
+      ],
+      "fov": [
+       44,
+       62
+      ],
+      "ease": 0.5,
+      "shake": 0.3
+     },
+     {
+      "t": 71,
+      "p": [
+       [
+        -24,
+        9,
+        -13
+       ],
+       [
+        -17,
+        13,
+        -20
+       ]
+      ],
+      "l": [
+       [
+        0,
+        9,
+        14
+       ],
+       [
+        0,
+        9,
+        14
+       ]
+      ],
+      "fov": [
+       58,
+       52
+      ],
+      "shake": 0.2
+     },
+     {
+      "t": 76,
+      "p": [
+       [
+        -1.3,
+        0.95,
+        -3.6
+       ],
+       [
+        -0.8,
+        1.1,
+        -2.6
+       ]
+      ],
+      "l": [
+       [
+        0,
+        2.7,
+        1.6
+       ],
+       [
+        0,
+        3.0,
+        1.6
+       ]
+      ],
+      "fov": [
+       40,
+       34
+      ],
+      "focus": -1
+     },
+     {
+      "t": 80,
+      "p": [
+       [
+        1.6,
+        2.2,
+        -1.6
+       ],
+       [
+        1.0,
+        2.5,
+        -1.0
+       ]
+      ],
+      "l": [
+       [
+        0,
+        3.1,
+        1.6
+       ],
+       [
+        0,
+        3.2,
+        1.6
+       ]
+      ],
+      "fov": [
+       34,
+       28
+      ],
+      "focus": -1
+     },
+     {
+      "t": 86,
+      "p": [
+       [
+        2.4,
+        1.6,
+        -11.0
+       ],
+       [
+        -0.6,
+        1.6,
+        -10.6
+       ]
+      ],
+      "l": [
+       [
+        -4.2,
+        1.7,
+        -16.2
+       ],
+       [
+        -6.4,
+        1.7,
+        -15.2
+       ]
+      ],
+      "fov": [
+       38,
+       34
+      ],
+      "focus": -1
+     },
+     {
+      "t": 98,
+      "p": [
+       [
+        1.196,
+        1.3,
+        -12.677
+       ],
+       [
+        1.565,
+        1.3,
+        -13.238
+       ]
+      ],
+      "l": [
+       2.0,
+       1.7,
+       -15.2
+      ],
+      "fov": [
+       32,
+       28
+      ],
+      "focus": -1,
+      "shake": 0.12
+     },
+     {
+      "t": 104,
+      "p": [
+       [
+        0,
+        2.2,
+        -13
+       ],
+       [
+        0,
+        1.8,
+        -8
+       ]
+      ],
+      "l": [
+       [
+        0,
+        7.5,
+        24
+       ],
+       [
+        0,
+        9.5,
+        24
+       ]
+      ],
+      "fov": [
+       46,
+       40
+      ],
+      "ease": 0.4,
+      "shake": 0.1
+     },
+     {
+      "t": 113,
+      "p": [
+       [
+        11,
+        2.0,
+        -27
+       ],
+       [
+        6,
+        9,
+        -34
+       ],
+       [
+        0,
+        18,
+        -44
+       ]
+      ],
+      "l": [
+       [
+        0,
+        7,
+        12
+       ],
+       [
+        0,
+        9,
+        12
+       ],
+       [
+        0,
+        11,
+        12
+       ]
+      ],
+      "fov": [
+       50,
+       56
+      ],
+      "ease": 0.6,
+      "shake": 0.1
+     }
+    ],
+    "tracks": {
+     "black": [
+      [
+       0,
+       1
+      ],
+      [
+       3,
+       0
+      ],
+      [
+       120,
+       0
+      ],
+      [
+       121.8,
+       1
+      ]
+     ],
+     "look.fog": [
+      [
+       0,
+       120
+      ]
+     ],
+     "look.bloom": [
+      [
+       0,
+       0.42
+      ]
+     ],
+     "look.con": [
+      [
+       0,
+       20
+      ]
+     ],
+     "look.vig": [
+      [
+       0,
+       0.36
+      ]
+     ],
+     "sun.power": [
+      [
+       0,
+       1.2
+      ]
+     ],
+     "sun.yaw": [
+      [
+       0,
+       140
+      ]
+     ],
+     "sun.high": [
+      [
+       0,
+       30
+      ]
+     ],
+     "look.sky": [
+      [
+       0,
+       -3
+      ]
+     ],
+     "look.ev": [
+      [
+       0,
+       5.4
+      ],
+      [
+       66,
+       5.0
+      ],
+      [
+       67.6,
+       7.4
+      ],
+      [
+       70.6,
+       6.6
+      ],
+      [
+       119,
+       6.9
+      ]
+     ],
+     "look.fogcolor": [
+      [
+       0,
+       0.86,
+       0.9,
+       1
+      ],
+      [
+       67.6,
+       0.86,
+       0.9,
+       1
+      ],
+      [
+       68.6,
+       1,
+       0.52,
+       0.4
+      ]
+     ],
+     "look.sat": [
+      [
+       0,
+       -14
+      ],
+      [
+       66,
+       -18
+      ],
+      [
+       68.1,
+       12
+      ]
+     ],
+     "look.ambient": [
+      [
+       0,
+       0.22
+      ],
+      [
+       67.6,
+       0.22
+      ],
+      [
+       68.6,
+       0.4
+      ]
+     ],
+     "look.chroma": [
+      [
+       0,
+       0
+      ],
+      [
+       67.6,
+       0
+      ],
+      [
+       67.69999999999999,
+       0.8
+      ],
+      [
+       71.6,
+       0.15
+      ]
+     ],
+     "basin.moon.power": [
+      [
+       0,
+       210000
+      ],
+      [
+       66,
+       210000
+      ],
+      [
+       67.6,
+       30000
+      ]
+     ],
+     "basin.moon2.power": [
+      [
+       0,
+       90000
+      ],
+      [
+       67.6,
+       60000
+      ],
+      [
+       68.6,
+       18000
+      ]
+     ],
+     "basin.okey.power": [
+      [
+       0,
+       2600
+      ],
+      [
+       66,
+       2600
+      ],
+      [
+       67.6,
+       0
+      ]
+     ],
+     "basin.vkey.power": [
+      [
+       0,
+       2600
+      ],
+      [
+       67.6,
+       2200
+      ],
+      [
+       68.6,
+       5200
+      ]
+     ],
+     "basin.vkey.color": [
+      [
+       0,
+       1.0,
+       0.72,
+       0.38
+      ],
+      [
+       67.6,
+       1.0,
+       0.72,
+       0.38
+      ],
+      [
+       68.1,
+       1,
+       0.36,
+       0.14
+      ]
+     ],
+     "basin.vrim.power": [
+      [
+       0,
+       3000
+      ],
+      [
+       119,
+       6000
+      ]
+     ],
+     "basin.seal.glass": [
+      [
+       0,
+       0.08
+      ],
+      [
+       25,
+       0.4
+      ],
+      [
+       52,
+       1.4
+      ],
+      [
+       66,
+       2.4
+      ],
+      [
+       67.6,
+       9
+      ],
+      [
+       71.6,
+       5
+      ]
+     ],
+     "basin.up.power": [
+      [
+       0,
+       0
+      ],
+      [
+       25,
+       300
+      ],
+      [
+       52,
+       2600
+      ],
+      [
+       67.5,
+       5000
+      ],
+      [
+       67.6,
+       190000
+      ],
+      [
+       70.6,
+       70000
+      ]
+     ],
+     "basin.core.power": [
+      [
+       0,
+       0
+      ],
+      [
+       52,
+       900
+      ],
+      [
+       67.6,
+       60000
+      ],
+      [
+       70.6,
+       17000
+      ]
+     ],
+     "basin.eye.power": [
+      [
+       0,
+       0
+      ],
+      [
+       67.6,
+       0
+      ],
+      [
+       68.6,
+       4
+      ]
+     ],
+     "basin.beam.power": [
+      [
+       0,
+       0
+      ],
+      [
+       67.5,
+       0
+      ],
+      [
+       67.6,
+       7
+      ],
+      [
+       72.6,
+       5
+      ],
+      [
+       76.6,
+       0
+      ]
+     ],
+     "basin.gatelight.power": [
+      [
+       0,
+       0
+      ],
+      [
+       68.39999999999999,
+       0
+      ],
+      [
+       69.0,
+       900000
+      ],
+      [
+       71.6,
+       420000
+      ],
+      [
+       104,
+       520000
+      ]
+     ],
+     "basin.rift.power": [
+      [
+       0,
+       0
+      ],
+      [
+       68.39999999999999,
+       0
+      ],
+      [
+       69.0,
+       1.6
+      ],
+      [
+       71.6,
+       1
+      ]
+     ],
+     "basin.bolts.power": [
+      [
+       0,
+       0
+      ],
+      [
+       67.6,
+       0
+      ],
+      [
+       67.69999999999999,
+       1
+      ]
+     ],
+     "basin.sparks.power": [
+      [
+       0,
+       0
+      ],
+      [
+       52,
+       0.15
+      ],
+      [
+       67.6,
+       0.3
+      ],
+      [
+       68.6,
+       1
+      ]
+     ],
+     "basin.ash.power": [
+      [
+       0,
+       0
+      ],
+      [
+       69.6,
+       0
+      ],
+      [
+       73.6,
+       1
+      ]
+     ],
+     "basin.smoke.power": [
+      [
+       0,
+       0
+      ],
+      [
+       69.6,
+       0
+      ],
+      [
+       72.6,
+       1
+      ]
+     ],
+     "basin.ob0.glass": [
+      [
+       0,
+       0
+      ],
+      [
+       52,
+       0
+      ],
+      [
+       52.5,
+       2
+      ],
+      [
+       67.6,
+       3
+      ],
+      [
+       68.1,
+       8
+      ]
+     ],
+     "basin.ob1.glass": [
+      [
+       0,
+       0
+      ],
+      [
+       53,
+       0
+      ],
+      [
+       53.5,
+       2
+      ],
+      [
+       67.6,
+       3
+      ],
+      [
+       68.1,
+       8
+      ]
+     ],
+     "basin.ob2.glass": [
+      [
+       0,
+       0
+      ],
+      [
+       54,
+       0
+      ],
+      [
+       54.5,
+       2
+      ],
+      [
+       67.6,
+       3
+      ],
+      [
+       68.1,
+       8
+      ]
+     ],
+     "basin.ob3.glass": [
+      [
+       0,
+       0
+      ],
+      [
+       55,
+       0
+      ],
+      [
+       55.5,
+       2
+      ],
+      [
+       67.6,
+       3
+      ],
+      [
+       68.1,
+       8
+      ]
+     ],
+     "basin.ob4.glass": [
+      [
+       0,
+       0
+      ],
+      [
+       56,
+       0
+      ],
+      [
+       56.5,
+       2
+      ],
+      [
+       67.6,
+       3
+      ],
+      [
+       68.1,
+       8
+      ]
+     ],
+     "basin.ob5.glass": [
+      [
+       0,
+       0
+      ],
+      [
+       57,
+       0
+      ],
+      [
+       57.5,
+       2
+      ],
+      [
+       67.6,
+       3
+      ],
+      [
+       68.1,
+       8
+      ]
+     ],
+     "basin.ob6.glass": [
+      [
+       0,
+       0
+      ],
+      [
+       58,
+       0
+      ],
+      [
+       58.5,
+       2
+      ],
+      [
+       67.6,
+       3
+      ],
+      [
+       68.1,
+       8
+      ]
+     ],
+     "basin.ob7.glass": [
+      [
+       0,
+       0
+      ],
+      [
+       59,
+       0
+      ],
+      [
+       59.5,
+       2
+      ],
+      [
+       67.6,
+       3
+      ],
+      [
+       68.1,
+       8
+      ]
+     ],
+     "basin.fl50.power": [
+      [
+       0,
+       0
+      ],
+      [
+       68.6,
+       0
+      ],
+      [
+       69.1,
+       1.4
+      ],
+      [
+       119,
+       1
+      ]
+     ],
+     "basin.fl50_l.power": [
+      [
+       0,
+       0
+      ],
+      [
+       68.6,
+       0
+      ],
+      [
+       69.1,
+       6000
+      ]
+     ],
+     "basin.fl130.power": [
+      [
+       0,
+       0
+      ],
+      [
+       68.6,
+       0
+      ],
+      [
+       69.1,
+       1.4
+      ],
+      [
+       119,
+       1
+      ]
+     ],
+     "basin.fl130_l.power": [
+      [
+       0,
+       0
+      ],
+      [
+       68.6,
+       0
+      ],
+      [
+       69.1,
+       6000
+      ]
+     ],
+     "basin.fl230.power": [
+      [
+       0,
+       0
+      ],
+      [
+       68.6,
+       0
+      ],
+      [
+       69.1,
+       1.4
+      ],
+      [
+       119,
+       1
+      ]
+     ],
+     "basin.fl230_l.power": [
+      [
+       0,
+       0
+      ],
+      [
+       68.6,
+       0
+      ],
+      [
+       69.1,
+       6000
+      ]
+     ],
+     "basin.fl310.power": [
+      [
+       0,
+       0
+      ],
+      [
+       68.6,
+       0
+      ],
+      [
+       69.1,
+       1.4
+      ],
+      [
+       119,
+       1
+      ]
+     ],
+     "basin.fl310_l.power": [
+      [
+       0,
+       0
+      ],
+      [
+       68.6,
+       0
+      ],
+      [
+       69.1,
+       6000
+      ]
+     ],
+     "basin.ossian.scale": [
+      [
+       0,
+       1
+      ],
+      [
+       70.99,
+       1
+      ],
+      [
+       71,
+       0.001
+      ]
+     ],
+     "basin.fallen.scale": [
+      [
+       0,
+       0.001
+      ],
+      [
+       70.99,
+       0.001
+      ],
+      [
+       71,
+       1
+      ]
+     ],
+     "basin.choir.scale": [
+      [
+       0,
+       0.001
+      ],
+      [
+       69.99,
+       0.001
+      ],
+      [
+       70,
+       1
+      ]
+     ],
+     "basin.host.scale": [
+      [
+       0,
+       0.001
+      ],
+      [
+       69.99,
+       0.001
+      ],
+      [
+       70,
+       1
+      ]
+     ],
+     "basin.letters.scale": [
+      [
+       0,
+       0.001
+      ],
+      [
+       103.49,
+       0.001
+      ],
+      [
+       103.5,
+       1
+      ]
+     ],
+     "basin.fallen.y": [
+      [
+       0,
+       0
+      ],
+      [
+       79,
+       0
+      ],
+      [
+       84,
+       1.1
+      ]
+     ],
+     "basin.thirster.scale": [
+      [
+       0,
+       0.001
+      ],
+      [
+       97.99,
+       0.001
+      ],
+      [
+       98,
+       0.8
+      ],
+      [
+       108,
+       1
+      ]
+     ],
+     "basin.thirster.y": [
+      [
+       0,
+       -9
+      ],
+      [
+       98,
+       -9
+      ],
+      [
+       109,
+       0
+      ]
+     ],
+     "basin.thirster.z": [
+      [
+       0,
+       6
+      ],
+      [
+       98,
+       6
+      ],
+      [
+       109,
+       0
+      ]
+     ],
+     "basin.lost0.scale": [
+      [
+       0,
+       1
+      ],
+      [
+       86.99,
+       1
+      ],
+      [
+       87.0,
+       0.001
+      ]
+     ],
+     "basin.turned0.scale": [
+      [
+       0,
+       0.001
+      ],
+      [
+       86.99,
+       0.001
+      ],
+      [
+       87.0,
+       1
+      ]
+     ],
+     "basin.lost1.scale": [
+      [
+       0,
+       1
+      ],
+      [
+       88.08999999999999,
+       1
+      ],
+      [
+       88.1,
+       0.001
+      ]
+     ],
+     "basin.turned1.scale": [
+      [
+       0,
+       0.001
+      ],
+      [
+       88.08999999999999,
+       0.001
+      ],
+      [
+       88.1,
+       1
+      ]
+     ],
+     "basin.turned2.scale": [
+      [
+       0,
+       0.001
+      ]
+     ]
+    },
+    "clips": [
+     [
+      109,
+      "basin.thirster",
+      "melee_1",
+      0.8,
+      0
+     ]
+    ],
+    "presets": [
+     [
+      0,
+      "Night"
+     ]
+    ],
+    "hits": [
+     [
+      87.0,
+      0.25,
+      0.3
+     ],
+     [
+      88.1,
+      0.25,
+      0.3
+     ],
+     [
+      67.6,
+      1.6,
+      1.6
+     ],
+     [
+      70,
+      0.7,
+      0.8
+     ],
+     [
+      109.4,
+      1.1,
+      1.0
+     ]
+    ],
+    "length": 122
+   },
+   "lines": [
+    [
+     null,
+     "",
+     5
+    ],
+    [
+     "speaker_companymaster",
+     "That is the last one.",
+     4
+    ],
+    [
+     null,
+     "",
+     2
+    ],
+    [
+     "speaker_chaplain",
+     "Yes. It is smaller than I had imagined. They always are.",
+     6
+    ],
+    [
+     null,
+     "",
+     1
+    ],
+    [
+     "speaker_companymaster",
+     "Seal it, Chaplain. Then we go home.",
+     4
+    ],
+    [
+     null,
+     "",
+     3
+    ],
+    [
+     "speaker_chaplain",
+     "On the first morning I asked you for one hour in which I found no rot in anyone. Do you remember? You gave it to me.",
+     12
+    ],
+    [
+     null,
+     "",
+     1
+    ],
+    [
+     "speaker_chaplain",
+     "I have been trying to get back into that hour ever since.",
+     6
+    ],
+    [
+     null,
+     "",
+     2
+    ],
+    [
+     "speaker_companymaster",
+     "Ossian. Come away from the stone.",
+     4
+    ],
+    [
+     null,
+     "",
+     2
+    ],
+    [
+     "speaker_chaplain",
+     "I counted us again on the way down. There is still one too many. I looked at every face, brother. And then I thought: who holds the lamp?",
+     13
+    ],
+    [
+     null,
+     "",
+     1
+    ],
+    [
+     "speaker_companymaster",
+     "Ossian!",
+     2
+    ],
+    [
+     null,
+     "",
+     2
+    ],
+    [
+     "speaker_voices",
+     "...four...",
+     4
+    ],
+    [
+     null,
+     "",
+     5
+    ],
+    [
+     "speaker_chaplain",
+     "Oh. It is so quiet.",
+     4
+    ],
+    [
+     null,
+     "",
+     2
+    ],
+    [
+     "speaker_chaplain",
+     "Two gifts, Captain. Two of your squads were paid for with them. Did you think that it kept no books?",
+     10
+    ],
+    [
+     null,
+     "",
+     3
+    ],
+    [
+     "speaker_companymaster",
+     "Blood Ravens! That is not our brother! To me!",
+     5
+    ],
+    [
+     null,
+     "",
+     1
+    ],
+    [
+     "speaker_chaplain",
+     "Come in, then. The gate is open. It was only ever barred from this side.",
+     8
+    ],
+    [
+     null,
+     "",
+     7
+    ]
+   ],
+   "stay": false,
+   "calls": []
+  },
+  "fell3": {
+   "film": {
+    "sets": [
+     "basin"
+    ],
+    "shots": [
+     {
+      "t": 0,
+      "p": [
+       [
+        0,
+        22,
+        -52
+       ],
+       [
+        0,
+        13,
+        -38
+       ],
+       [
+        2,
+        5,
+        -26
+       ]
+      ],
+      "l": [
+       [
+        0,
+        6,
+        10
+       ],
+       [
+        0,
+        5,
+        8
+       ],
+       [
+        0,
+        3,
+        0
+       ]
+      ],
+      "fov": [
+       48,
+       40
+      ],
+      "ease": 0.8
+     },
+     {
+      "t": 5,
+      "p": [
+       [
+        0.652,
+        1.6,
+        -12.34
+       ],
+       [
+        0.898,
+        1.6,
+        -12.713
+       ]
+      ],
+      "l": [
+       2.0,
+       1.7,
+       -15.2
+      ],
+      "fov": 30,
+      "focus": -1,
+      "shake": 0.03
+     },
+     {
+      "t": 11,
+      "p": [
+       [
+        -5.6,
+        0.9,
+        -4.6
+       ],
+       [
+        -4.4,
+        1.2,
+        -4.2
+       ]
+      ],
+      "l": [
+       [
+        0,
+        2.4,
+        1.6
+       ],
+       [
+        0,
+        2.6,
+        1.6
+       ]
+      ],
+      "fov": [
+       36,
+       32
+      ],
+      "focus": -1
+     },
+     {
+      "t": 19,
+      "p": [
+       [
+        13,
+        17,
+        -12
+       ],
+       [
+        8,
+        20,
+        -6
+       ]
+      ],
+      "l": [
+       [
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        1
+       ]
+      ],
+      "fov": [
+       48,
+       44
+      ],
+      "roll": [
+       0,
+       14
+      ]
+     },
+     {
+      "t": 24,
+      "p": [
+       [
+        0.9,
+        2.35,
+        -1.4
+       ],
+       [
+        0.6,
+        2.35,
+        -0.8
+       ]
+      ],
+      "l": [
+       0.0,
+       2.45,
+       1.6
+      ],
+      "fov": [
+       30,
+       27
+      ],
+      "focus": -1,
+      "shake": 0.03
+     },
+     {
+      "t": 34,
+      "p": [
+       [
+        2.7,
+        1.9,
+        -17.2
+       ],
+       [
+        2.5,
+        1.9,
+        -16.6
+       ]
+      ],
+      "l": [
+       [
+        0,
+        2.4,
+        1.6
+       ],
+       [
+        0,
+        2.4,
+        1.6
+       ]
+      ],
+      "fov": [
+       26,
+       23
+      ],
+      "focus": 17
+     },
+     {
+      "t": 38,
+      "p": [
+       [
+        -0.4,
+        2.35,
+        -0.6
+       ],
+       [
+        -0.2,
+        2.35,
+        -0.1
+       ]
+      ],
+      "l": [
+       0.0,
+       2.45,
+       1.6
+      ],
+      "fov": [
+       27,
+       24
+      ],
+      "focus": -1,
+      "shake": 0.03
+     },
+     {
+      "t": 46,
+      "p": [
+       [
+        2.423,
+        1.6,
+        -12.833
+       ],
+       [
+        2.272,
+        1.6,
+        -13.254
+       ]
+      ],
+      "l": [
+       2.0,
+       1.7,
+       -15.2
+      ],
+      "fov": 28,
+      "focus": -1,
+      "shake": 0.03
+     },
+     {
+      "t": 52,
+      "p": [
+       [
+        0,
+        1.5,
+        7.6
+       ],
+       [
+        0,
+        1.9,
+        5.0
+       ]
+      ],
+      "l": [
+       [
+        0.6,
+        2.3,
+        -15
+       ],
+       [
+        0.6,
+        2.4,
+        -15
+       ]
+      ],
+      "fov": [
+       34,
+       30
+      ],
+      "focus": [
+       5.6,
+       3.2
+      ]
+     },
+     {
+      "t": 60,
+      "p": [
+       [
+        0.0,
+        2.5,
+        -0.3
+       ],
+       [
+        0.0,
+        2.5,
+        0.35
+       ]
+      ],
+      "l": [
+       0.0,
+       2.6,
+       1.6
+      ],
+      "fov": [
+       26,
+       20
+      ],
+      "focus": -1,
+      "shake": 0.03,
+      "ease": 0.2
+     },
+     {
+      "t": 66,
+      "p": [
+       [
+        0,
+        1.0,
+        -9
+       ],
+       [
+        0,
+        0.8,
+        -11
+       ],
+       [
+        0,
+        1.4,
+        -17
+       ]
+      ],
+      "l": [
+       [
+        0,
+        3,
+        1
+       ],
+       [
+        0,
+        8,
+        10
+       ],
+       [
+        0,
+        13,
+        24
+       ]
+      ],
+      "fov": [
+       44,
+       62
+      ],
+      "ease": 0.5,
+      "shake": 0.3
+     },
+     {
+      "t": 71,
+      "p": [
+       [
+        -24,
+        9,
+        -13
+       ],
+       [
+        -17,
+        13,
+        -20
+       ]
+      ],
+      "l": [
+       [
+        0,
+        9,
+        14
+       ],
+       [
+        0,
+        9,
+        14
+       ]
+      ],
+      "fov": [
+       58,
+       52
+      ],
+      "shake": 0.2
+     },
+     {
+      "t": 76,
+      "p": [
+       [
+        -1.3,
+        0.95,
+        -3.6
+       ],
+       [
+        -0.8,
+        1.1,
+        -2.6
+       ]
+      ],
+      "l": [
+       [
+        0,
+        2.7,
+        1.6
+       ],
+       [
+        0,
+        3.0,
+        1.6
+       ]
+      ],
+      "fov": [
+       40,
+       34
+      ],
+      "focus": -1
+     },
+     {
+      "t": 80,
+      "p": [
+       [
+        1.6,
+        2.2,
+        -1.6
+       ],
+       [
+        1.0,
+        2.5,
+        -1.0
+       ]
+      ],
+      "l": [
+       [
+        0,
+        3.1,
+        1.6
+       ],
+       [
+        0,
+        3.2,
+        1.6
+       ]
+      ],
+      "fov": [
+       34,
+       28
+      ],
+      "focus": -1
+     },
+     {
+      "t": 86,
+      "p": [
+       [
+        2.4,
+        1.6,
+        -11.0
+       ],
+       [
+        -0.6,
+        1.6,
+        -10.6
+       ]
+      ],
+      "l": [
+       [
+        -4.2,
+        1.7,
+        -16.2
+       ],
+       [
+        -6.4,
+        1.7,
+        -15.2
+       ]
+      ],
+      "fov": [
+       38,
+       34
+      ],
+      "focus": -1
+     },
+     {
+      "t": 98,
+      "p": [
+       [
+        1.196,
+        1.3,
+        -12.677
+       ],
+       [
+        1.565,
+        1.3,
+        -13.238
+       ]
+      ],
+      "l": [
+       2.0,
+       1.7,
+       -15.2
+      ],
+      "fov": [
+       32,
+       28
+      ],
+      "focus": -1,
+      "shake": 0.12
+     },
+     {
+      "t": 104,
+      "p": [
+       [
+        0,
+        2.2,
+        -13
+       ],
+       [
+        0,
+        1.8,
+        -8
+       ]
+      ],
+      "l": [
+       [
+        0,
+        7.5,
+        24
+       ],
+       [
+        0,
+        9.5,
+        24
+       ]
+      ],
+      "fov": [
+       46,
+       40
+      ],
+      "ease": 0.4,
+      "shake": 0.1
+     },
+     {
+      "t": 113,
+      "p": [
+       [
+        11,
+        2.0,
+        -27
+       ],
+       [
+        6,
+        9,
+        -34
+       ],
+       [
+        0,
+        18,
+        -44
+       ]
+      ],
+      "l": [
+       [
+        0,
+        7,
+        12
+       ],
+       [
+        0,
+        9,
+        12
+       ],
+       [
+        0,
+        11,
+        12
+       ]
+      ],
+      "fov": [
+       50,
+       56
+      ],
+      "ease": 0.6,
+      "shake": 0.1
+     }
+    ],
+    "tracks": {
+     "black": [
+      [
+       0,
+       1
+      ],
+      [
+       3,
+       0
+      ],
+      [
+       120,
+       0
+      ],
+      [
+       121.8,
+       1
+      ]
+     ],
+     "look.fog": [
+      [
+       0,
+       120
+      ]
+     ],
+     "look.bloom": [
+      [
+       0,
+       0.42
+      ]
+     ],
+     "look.con": [
+      [
+       0,
+       20
+      ]
+     ],
+     "look.vig": [
+      [
+       0,
+       0.36
+      ]
+     ],
+     "sun.power": [
+      [
+       0,
+       1.2
+      ]
+     ],
+     "sun.yaw": [
+      [
+       0,
+       140
+      ]
+     ],
+     "sun.high": [
+      [
+       0,
+       30
+      ]
+     ],
+     "look.sky": [
+      [
+       0,
+       -3
+      ]
+     ],
+     "look.ev": [
+      [
+       0,
+       5.4
+      ],
+      [
+       66,
+       5.0
+      ],
+      [
+       67.6,
+       7.4
+      ],
+      [
+       70.6,
+       6.6
+      ],
+      [
+       119,
+       6.9
+      ]
+     ],
+     "look.fogcolor": [
+      [
+       0,
+       0.86,
+       0.9,
+       1
+      ],
+      [
+       67.6,
+       0.86,
+       0.9,
+       1
+      ],
+      [
+       68.6,
+       1,
+       0.52,
+       0.4
+      ]
+     ],
+     "look.sat": [
+      [
+       0,
+       -14
+      ],
+      [
+       66,
+       -18
+      ],
+      [
+       68.1,
+       12
+      ]
+     ],
+     "look.ambient": [
+      [
+       0,
+       0.22
+      ],
+      [
+       67.6,
+       0.22
+      ],
+      [
+       68.6,
+       0.4
+      ]
+     ],
+     "look.chroma": [
+      [
+       0,
+       0
+      ],
+      [
+       67.6,
+       0
+      ],
+      [
+       67.69999999999999,
+       0.8
+      ],
+      [
+       71.6,
+       0.15
+      ]
+     ],
+     "basin.moon.power": [
+      [
+       0,
+       210000
+      ],
+      [
+       66,
+       210000
+      ],
+      [
+       67.6,
+       30000
+      ]
+     ],
+     "basin.moon2.power": [
+      [
+       0,
+       90000
+      ],
+      [
+       67.6,
+       60000
+      ],
+      [
+       68.6,
+       18000
+      ]
+     ],
+     "basin.okey.power": [
+      [
+       0,
+       2600
+      ],
+      [
+       66,
+       2600
+      ],
+      [
+       67.6,
+       0
+      ]
+     ],
+     "basin.vkey.power": [
+      [
+       0,
+       2600
+      ],
+      [
+       67.6,
+       2200
+      ],
+      [
+       68.6,
+       5200
+      ]
+     ],
+     "basin.vkey.color": [
+      [
+       0,
+       1.0,
+       0.72,
+       0.38
+      ],
+      [
+       67.6,
+       1.0,
+       0.72,
+       0.38
+      ],
+      [
+       68.1,
+       1,
+       0.36,
+       0.14
+      ]
+     ],
+     "basin.vrim.power": [
+      [
+       0,
+       3000
+      ],
+      [
+       119,
+       6000
+      ]
+     ],
+     "basin.seal.glass": [
+      [
+       0,
+       0.08
+      ],
+      [
+       25,
+       0.4
+      ],
+      [
+       52,
+       1.4
+      ],
+      [
+       66,
+       2.4
+      ],
+      [
+       67.6,
+       9
+      ],
+      [
+       71.6,
+       5
+      ]
+     ],
+     "basin.up.power": [
+      [
+       0,
+       0
+      ],
+      [
+       25,
+       300
+      ],
+      [
+       52,
+       2600
+      ],
+      [
+       67.5,
+       5000
+      ],
+      [
+       67.6,
+       190000
+      ],
+      [
+       70.6,
+       70000
+      ]
+     ],
+     "basin.core.power": [
+      [
+       0,
+       0
+      ],
+      [
+       52,
+       900
+      ],
+      [
+       67.6,
+       60000
+      ],
+      [
+       70.6,
+       17000
+      ]
+     ],
+     "basin.eye.power": [
+      [
+       0,
+       0
+      ],
+      [
+       67.6,
+       0
+      ],
+      [
+       68.6,
+       4
+      ]
+     ],
+     "basin.beam.power": [
+      [
+       0,
+       0
+      ],
+      [
+       67.5,
+       0
+      ],
+      [
+       67.6,
+       7
+      ],
+      [
+       72.6,
+       5
+      ],
+      [
+       76.6,
+       0
+      ]
+     ],
+     "basin.gatelight.power": [
+      [
+       0,
+       0
+      ],
+      [
+       68.39999999999999,
+       0
+      ],
+      [
+       69.0,
+       900000
+      ],
+      [
+       71.6,
+       420000
+      ],
+      [
+       104,
+       520000
+      ]
+     ],
+     "basin.rift.power": [
+      [
+       0,
+       0
+      ],
+      [
+       68.39999999999999,
+       0
+      ],
+      [
+       69.0,
+       1.6
+      ],
+      [
+       71.6,
+       1
+      ]
+     ],
+     "basin.bolts.power": [
+      [
+       0,
+       0
+      ],
+      [
+       67.6,
+       0
+      ],
+      [
+       67.69999999999999,
+       1
+      ]
+     ],
+     "basin.sparks.power": [
+      [
+       0,
+       0
+      ],
+      [
+       52,
+       0.15
+      ],
+      [
+       67.6,
+       0.3
+      ],
+      [
+       68.6,
+       1
+      ]
+     ],
+     "basin.ash.power": [
+      [
+       0,
+       0
+      ],
+      [
+       69.6,
+       0
+      ],
+      [
+       73.6,
+       1
+      ]
+     ],
+     "basin.smoke.power": [
+      [
+       0,
+       0
+      ],
+      [
+       69.6,
+       0
+      ],
+      [
+       72.6,
+       1
+      ]
+     ],
+     "basin.ob0.glass": [
+      [
+       0,
+       0
+      ],
+      [
+       52,
+       0
+      ],
+      [
+       52.5,
+       2
+      ],
+      [
+       67.6,
+       3
+      ],
+      [
+       68.1,
+       8
+      ]
+     ],
+     "basin.ob1.glass": [
+      [
+       0,
+       0
+      ],
+      [
+       53,
+       0
+      ],
+      [
+       53.5,
+       2
+      ],
+      [
+       67.6,
+       3
+      ],
+      [
+       68.1,
+       8
+      ]
+     ],
+     "basin.ob2.glass": [
+      [
+       0,
+       0
+      ],
+      [
+       54,
+       0
+      ],
+      [
+       54.5,
+       2
+      ],
+      [
+       67.6,
+       3
+      ],
+      [
+       68.1,
+       8
+      ]
+     ],
+     "basin.ob3.glass": [
+      [
+       0,
+       0
+      ],
+      [
+       55,
+       0
+      ],
+      [
+       55.5,
+       2
+      ],
+      [
+       67.6,
+       3
+      ],
+      [
+       68.1,
+       8
+      ]
+     ],
+     "basin.ob4.glass": [
+      [
+       0,
+       0
+      ],
+      [
+       56,
+       0
+      ],
+      [
+       56.5,
+       2
+      ],
+      [
+       67.6,
+       3
+      ],
+      [
+       68.1,
+       8
+      ]
+     ],
+     "basin.ob5.glass": [
+      [
+       0,
+       0
+      ],
+      [
+       57,
+       0
+      ],
+      [
+       57.5,
+       2
+      ],
+      [
+       67.6,
+       3
+      ],
+      [
+       68.1,
+       8
+      ]
+     ],
+     "basin.ob6.glass": [
+      [
+       0,
+       0
+      ],
+      [
+       58,
+       0
+      ],
+      [
+       58.5,
+       2
+      ],
+      [
+       67.6,
+       3
+      ],
+      [
+       68.1,
+       8
+      ]
+     ],
+     "basin.ob7.glass": [
+      [
+       0,
+       0
+      ],
+      [
+       59,
+       0
+      ],
+      [
+       59.5,
+       2
+      ],
+      [
+       67.6,
+       3
+      ],
+      [
+       68.1,
+       8
+      ]
+     ],
+     "basin.fl50.power": [
+      [
+       0,
+       0
+      ],
+      [
+       68.6,
+       0
+      ],
+      [
+       69.1,
+       1.4
+      ],
+      [
+       119,
+       1
+      ]
+     ],
+     "basin.fl50_l.power": [
+      [
+       0,
+       0
+      ],
+      [
+       68.6,
+       0
+      ],
+      [
+       69.1,
+       6000
+      ]
+     ],
+     "basin.fl130.power": [
+      [
+       0,
+       0
+      ],
+      [
+       68.6,
+       0
+      ],
+      [
+       69.1,
+       1.4
+      ],
+      [
+       119,
+       1
+      ]
+     ],
+     "basin.fl130_l.power": [
+      [
+       0,
+       0
+      ],
+      [
+       68.6,
+       0
+      ],
+      [
+       69.1,
+       6000
+      ]
+     ],
+     "basin.fl230.power": [
+      [
+       0,
+       0
+      ],
+      [
+       68.6,
+       0
+      ],
+      [
+       69.1,
+       1.4
+      ],
+      [
+       119,
+       1
+      ]
+     ],
+     "basin.fl230_l.power": [
+      [
+       0,
+       0
+      ],
+      [
+       68.6,
+       0
+      ],
+      [
+       69.1,
+       6000
+      ]
+     ],
+     "basin.fl310.power": [
+      [
+       0,
+       0
+      ],
+      [
+       68.6,
+       0
+      ],
+      [
+       69.1,
+       1.4
+      ],
+      [
+       119,
+       1
+      ]
+     ],
+     "basin.fl310_l.power": [
+      [
+       0,
+       0
+      ],
+      [
+       68.6,
+       0
+      ],
+      [
+       69.1,
+       6000
+      ]
+     ],
+     "basin.ossian.scale": [
+      [
+       0,
+       1
+      ],
+      [
+       70.99,
+       1
+      ],
+      [
+       71,
+       0.001
+      ]
+     ],
+     "basin.fallen.scale": [
+      [
+       0,
+       0.001
+      ],
+      [
+       70.99,
+       0.001
+      ],
+      [
+       71,
+       1
+      ]
+     ],
+     "basin.choir.scale": [
+      [
+       0,
+       0.001
+      ],
+      [
+       69.99,
+       0.001
+      ],
+      [
+       70,
+       1
+      ]
+     ],
+     "basin.host.scale": [
+      [
+       0,
+       0.001
+      ],
+      [
+       69.99,
+       0.001
+      ],
+      [
+       70,
+       1
+      ]
+     ],
+     "basin.letters.scale": [
+      [
+       0,
+       0.001
+      ],
+      [
+       103.49,
+       0.001
+      ],
+      [
+       103.5,
+       1
+      ]
+     ],
+     "basin.fallen.y": [
+      [
+       0,
+       0
+      ],
+      [
+       79,
+       0
+      ],
+      [
+       84,
+       1.1
+      ]
+     ],
+     "basin.thirster.scale": [
+      [
+       0,
+       0.001
+      ],
+      [
+       97.99,
+       0.001
+      ],
+      [
+       98,
+       0.8
+      ],
+      [
+       108,
+       1
+      ]
+     ],
+     "basin.thirster.y": [
+      [
+       0,
+       -9
+      ],
+      [
+       98,
+       -9
+      ],
+      [
+       109,
+       0
+      ]
+     ],
+     "basin.thirster.z": [
+      [
+       0,
+       6
+      ],
+      [
+       98,
+       6
+      ],
+      [
+       109,
+       0
+      ]
+     ],
+     "basin.lost0.scale": [
+      [
+       0,
+       1
+      ],
+      [
+       86.99,
+       1
+      ],
+      [
+       87.0,
+       0.001
+      ]
+     ],
+     "basin.turned0.scale": [
+      [
+       0,
+       0.001
+      ],
+      [
+       86.99,
+       0.001
+      ],
+      [
+       87.0,
+       1
+      ]
+     ],
+     "basin.lost1.scale": [
+      [
+       0,
+       1
+      ],
+      [
+       88.08999999999999,
+       1
+      ],
+      [
+       88.1,
+       0.001
+      ]
+     ],
+     "basin.turned1.scale": [
+      [
+       0,
+       0.001
+      ],
+      [
+       88.08999999999999,
+       0.001
+      ],
+      [
+       88.1,
+       1
+      ]
+     ],
+     "basin.lost2.scale": [
+      [
+       0,
+       1
+      ],
+      [
+       89.19,
+       1
+      ],
+      [
+       89.2,
+       0.001
+      ]
+     ],
+     "basin.turned2.scale": [
+      [
+       0,
+       0.001
+      ],
+      [
+       89.19,
+       0.001
+      ],
+      [
+       89.2,
+       1
+      ]
+     ]
+    },
+    "clips": [
+     [
+      109,
+      "basin.thirster",
+      "melee_1",
+      0.8,
+      0
+     ]
+    ],
+    "presets": [
+     [
+      0,
+      "Night"
+     ]
+    ],
+    "hits": [
+     [
+      87.0,
+      0.25,
+      0.3
+     ],
+     [
+      88.1,
+      0.25,
+      0.3
+     ],
+     [
+      89.2,
+      0.25,
+      0.3
+     ],
+     [
+      67.6,
+      1.6,
+      1.6
+     ],
+     [
+      70,
+      0.7,
+      0.8
+     ],
+     [
+      109.4,
+      1.1,
+      1.0
+     ]
+    ],
+    "length": 122
+   },
+   "lines": [
+    [
+     null,
+     "",
+     5
+    ],
+    [
+     "speaker_companymaster",
+     "That is the last one.",
+     4
+    ],
+    [
+     null,
+     "",
+     2
+    ],
+    [
+     "speaker_chaplain",
+     "Yes. It is smaller than I had imagined. They always are.",
+     6
+    ],
+    [
+     null,
+     "",
+     1
+    ],
+    [
+     "speaker_companymaster",
+     "Seal it, Chaplain. Then we go home.",
+     4
+    ],
+    [
+     null,
+     "",
+     3
+    ],
+    [
+     "speaker_chaplain",
+     "On the first morning I asked you for one hour in which I found no rot in anyone. Do you remember? You gave it to me.",
+     12
+    ],
+    [
+     null,
+     "",
+     1
+    ],
+    [
+     "speaker_chaplain",
+     "I have been trying to get back into that hour ever since.",
+     6
+    ],
+    [
+     null,
+     "",
+     2
+    ],
+    [
+     "speaker_companymaster",
+     "Ossian. Come away from the stone.",
+     4
+    ],
+    [
+     null,
+     "",
+     2
+    ],
+    [
+     "speaker_chaplain",
+     "I counted us again on the way down. There is still one too many. I looked at every face, brother. And then I thought: who holds the lamp?",
+     13
+    ],
+    [
+     null,
+     "",
+     1
+    ],
+    [
+     "speaker_companymaster",
+     "Ossian!",
+     2
+    ],
+    [
+     null,
+     "",
+     2
+    ],
+    [
+     "speaker_voices",
+     "...four...",
+     4
+    ],
+    [
+     null,
+     "",
+     5
+    ],
+    [
+     "speaker_chaplain",
+     "Oh. It is so quiet.",
+     4
+    ],
+    [
+     null,
+     "",
+     2
+    ],
+    [
+     "speaker_chaplain",
+     "Three gifts, Captain. Three of your squads were paid for with them. Did you think that it kept no books?",
+     10
+    ],
+    [
+     null,
+     "",
+     3
+    ],
+    [
+     "speaker_companymaster",
+     "Blood Ravens! That is not our brother! To me!",
+     5
+    ],
+    [
+     null,
+     "",
+     1
+    ],
+    [
+     "speaker_chaplain",
+     "Come in, then. The gate is open. It was only ever barred from this side.",
+     8
+    ],
+    [
+     null,
+     "",
+     7
+    ]
+   ],
+   "stay": false,
+   "calls": []
+  },
+  "order": {
+   "film": {
+    "sets": [
+     "basin"
+    ],
+    "shots": [
+     {
+      "t": 0,
+      "p": [
+       [
+        -20,
+        19,
+        -30
+       ],
+       [
+        -9,
+        12,
+        -24
+       ]
+      ],
+      "l": [
+       [
+        0,
+        1,
+        0
+       ],
+       [
+        0,
+        1,
+        0
+       ]
+      ],
+      "fov": [
+       44,
+       38
+      ],
+      "ease": 0.8
+     },
+     {
+      "t": 6,
+      "p": [
+       [
+        -2.3,
+        0.5,
+        -3.6
+       ],
+       [
+        -1.9,
+        0.6,
+        -3.2
+       ]
+      ],
+      "l": [
+       [
+        0.2,
+        0.9,
+        0.6
+       ],
+       [
+        0.3,
+        1.0,
+        0.8
+       ]
+      ],
+      "fov": [
+       36,
+       33
+      ],
+      "focus": -1
+     },
+     {
+      "t": 10,
+      "p": [
+       [
+        1.965,
+        1.3,
+        -1.755
+       ],
+       [
+        1.997,
+        1.3,
+        -2.201
+       ]
+      ],
+      "l": [
+       2.6,
+       1.7,
+       -4.4
+      ],
+      "fov": 30,
+      "focus": -1,
+      "shake": 0.03
+     },
+     {
+      "t": 16,
+      "p": [
+       [
+        4.4,
+        2.6,
+        -6.6
+       ],
+       [
+        4.0,
+        2.5,
+        -6.2
+       ]
+      ],
+      "l": [
+       [
+        0,
+        0.8,
+        0.8
+       ],
+       [
+        0,
+        0.8,
+        0.8
+       ]
+      ],
+      "fov": [
+       34,
+       31
+      ],
+      "focus": -1
+     },
+     {
+      "t": 26,
+      "p": [
+       [
+        -3.4,
+        1.1,
+        0.4
+       ],
+       [
+        -2.6,
+        1.3,
+        -0.4
+       ]
+      ],
+      "l": [
+       [
+        2.4,
+        1.9,
+        -4.4
+       ],
+       [
+        2.4,
+        1.9,
+        -4.4
+       ]
+      ],
+      "fov": [
+       32,
+       28
+      ],
+      "focus": -1
+     },
+     {
+      "t": 33,
+      "p": [
+       [
+        0,
+        3,
+        -14
+       ],
+       [
+        0,
+        5,
+        -18
+       ]
+      ],
+      "l": [
+       [
+        0,
+        9,
+        24
+       ],
+       [
+        0,
+        13,
+        24
+       ]
+      ],
+      "fov": [
+       40,
+       46
+      ],
+      "ease": 0.7
+     },
+     {
+      "t": 43,
+      "p": [
+       [
+        5.6,
+        1.5,
+        -8.6
+       ],
+       [
+        5.0,
+        1.6,
+        -8.2
+       ]
+      ],
+      "l": [
+       [
+        2.6,
+        1.9,
+        -4.4
+       ],
+       [
+        2.6,
+        2.0,
+        -4.4
+       ]
+      ],
+      "fov": [
+       32,
+       29
+      ],
+      "focus": -1
+     },
+     {
+      "t": 57,
+      "p": [
+       [
+        15,
+        1.0,
+        -21
+       ],
+       [
+        12,
+        1.4,
+        -19
+       ]
+      ],
+      "l": [
+       [
+        2.4,
+        1.8,
+        -4.4
+       ],
+       [
+        2.4,
+        1.8,
+        -4.4
+       ]
+      ],
+      "fov": [
+       28,
+       25
+      ],
+      "focus": -1
+     },
+     {
+      "t": 69,
+      "p": [
+       [
+        2.6,
+        1.6,
+        0.6
+       ],
+       [
+        2.6,
+        1.7,
+        -0.4
+       ]
+      ],
+      "l": [
+       [
+        2.6,
+        1.85,
+        -4.4
+       ],
+       [
+        2.6,
+        1.85,
+        -4.4
+       ]
+      ],
+      "fov": [
+       28,
+       25
+      ],
+      "focus": -1
+     },
+     {
+      "t": 76,
+      "p": [
+       [
+        2.6,
+        24,
+        -5
+       ],
+       [
+        2.6,
+        17,
+        -4.6
+       ]
+      ],
+      "l": [
+       [
+        2.6,
+        0,
+        -4.3
+       ],
+       [
+        2.6,
+        0,
+        -4.3
+       ]
+      ],
+      "fov": [
+       46,
+       40
+      ],
+      "roll": [
+       0,
+       10
+      ]
+     },
+     {
+      "t": 86,
+      "p": [
+       [
+        2.2,
+        1.7,
+        -1.6
+       ],
+       [
+        2.5,
+        1.82,
+        -2.55
+       ]
+      ],
+      "l": [
+       [
+        2.6,
+        1.8,
+        -4.4
+       ],
+       [
+        2.6,
+        1.84,
+        -4.4
+       ]
+      ],
+      "fov": [
+       28,
+       20
+      ],
+      "focus": -1,
+      "ease": 0.2
+     }
+    ],
+    "tracks": {
+     "black": [
+      [
+       0,
+       1
+      ],
+      [
+       4,
+       0
+      ],
+      [
+       93,
+       0
+      ],
+      [
+       93.1,
+       1
+      ]
+     ],
+     "look.fog": [
+      [
+       0,
+       85
+      ]
+     ],
+     "look.fogcolor": [
+      [
+       0,
+       1,
+       0.86,
+       0.82
+      ]
+     ],
+     "look.sky": [
+      [
+       0,
+       -3
+      ]
+     ],
+     "look.ambient": [
+      [
+       0,
+       0.2
+      ]
+     ],
+     "look.vig": [
+      [
+       0,
+       0.42
+      ]
+     ],
+     "look.con": [
+      [
+       0,
+       18
+      ]
+     ],
+     "look.sat": [
+      [
+       0,
+       -18
+      ]
+     ],
+     "sun.power": [
+      [
+       0,
+       1.2
+      ]
+     ],
+     "sun.yaw": [
+      [
+       0,
+       140
+      ]
+     ],
+     "look.ev": [
+      [
+       0,
+       5.2
+      ],
+      [
+       86,
+       4.9
+      ],
+      [
+       101,
+       5.6
+      ]
+     ],
+     "basin.moon.power": [
+      [
+       0,
+       150000
+      ],
+      [
+       90,
+       90000
+      ]
+     ],
+     "basin.moon2.power": [
+      [
+       0,
+       60000
+      ]
+     ],
+     "basin.vrim.power": [
+      [
+       0,
+       0
+      ]
+     ],
+     "basin.seal.glass": [
+      [
+       0,
+       0.35
+      ],
+      [
+       26,
+       0.06
+      ],
+      [
+       89,
+       0.06
+      ],
+      [
+       90,
+       0.3
+      ]
+     ],
+     "basin.core.power": [
+      [
+       0,
+       700
+      ],
+      [
+       26,
+       200
+      ],
+      [
+       89,
+       200
+      ],
+      [
+       90,
+       300
+      ]
+     ],
+     "basin.gatelight.power": [
+      [
+       0,
+       26000
+      ],
+      [
+       38,
+       9000
+      ]
+     ],
+     "basin.okey.power": [
+      [
+       0,
+       900
+      ],
+      [
+       26,
+       300
+      ],
+      [
+       101,
+       300
+      ]
+     ],
+     "basin.okey.az": [
+      [
+       0,
+       -5
+      ]
+     ],
+     "basin.okey.ax": [
+      [
+       0,
+       1.4
+      ]
+     ],
+     "basin.ash.power": [
+      [
+       0,
+       0.8
+      ]
+     ],
+     "basin.smoke.power": [
+      [
+       0,
+       0.5
+      ]
+     ],
+     "basin.sparks.power": [
+      [
+       0,
+       0.12
+      ]
+     ],
+     "basin.ossian.scale": [
+      [
+       0,
+       0.001
+      ]
+     ],
+     "basin.lost0.scale": [
+      [
+       0,
+       0.001
+      ]
+     ],
+     "basin.lost1.scale": [
+      [
+       0,
+       0.001
+      ]
+     ],
+     "basin.lost2.scale": [
+      [
+       0,
+       0.001
+      ]
+     ],
+     "basin.turned0.scale": [
+      [
+       0,
+       0.001
+      ]
+     ],
+     "basin.turned1.scale": [
+      [
+       0,
+       0.001
+      ]
+     ],
+     "basin.turned2.scale": [
+      [
+       0,
+       0.001
+      ]
+     ],
+     "basin.choir.scale": [
+      [
+       0,
+       0.001
+      ]
+     ],
+     "basin.host.scale": [
+      [
+       0,
+       0.001
+      ]
+     ],
+     "basin.letters.scale": [
+      [
+       0,
+       0.001
+      ]
+     ],
+     "basin.thirster.scale": [
+      [
+       0,
+       0.001
+      ]
+     ],
+     "basin.fallen.pitch": [
+      [
+       0,
+       0
+      ]
+     ],
+     "basin.fallen.x": [
+      [
+       0,
+       0
+      ]
+     ],
+     "basin.vael.x": [
+      [
+       0,
+       0.6000000000000001
+      ]
+     ],
+     "basin.vael.z": [
+      [
+       0,
+       10.799999999999999
+      ]
+     ],
+     "basin.vael.yaw": [
+      [
+       0,
+       -23.8
+      ],
+      [
+       34,
+       -23.8
+      ],
+      [
+       36,
+       6.8
+      ]
+     ],
+     "basin.fl50.power": [
+      [
+       0,
+       0.5
+      ]
+     ],
+     "basin.fl50_l.power": [
+      [
+       0,
+       1700
+      ]
+     ],
+     "basin.fl130.power": [
+      [
+       0,
+       0.5
+      ]
+     ],
+     "basin.fl130_l.power": [
+      [
+       0,
+       1700
+      ]
+     ],
+     "basin.fl230.power": [
+      [
+       0,
+       0.5
+      ]
+     ],
+     "basin.fl230_l.power": [
+      [
+       0,
+       1700
+      ]
+     ],
+     "basin.fl310.power": [
+      [
+       0,
+       0.5
+      ]
+     ],
+     "basin.fl310_l.power": [
+      [
+       0,
+       1700
+      ]
+     ]
+    },
+    "clips": [
+     [
+      0,
+      "basin.fallen",
+      "die_1",
+      3,
+      0
+     ]
+    ],
+    "presets": [
+     [
+      0,
+      "Night"
+     ]
+    ],
+    "length": 101
+   },
+   "lines": [
+    [
+     null,
+     "",
+     5
+    ],
+    [
+     "speaker_chaplain",
+     "Captain? Is it morning?",
+     3
+    ],
+    [
+     null,
+     "",
+     2
+    ],
+    [
+     "speaker_companymaster",
+     "Not yet.",
+     3
+    ],
+    [
+     null,
+     "",
+     2
+    ],
+    [
+     "speaker_chaplain",
+     "I barred the gate. I think I did. Will you look? I cannot turn my head.",
+     8
+    ],
+    [
+     null,
+     "",
+     3
+    ],
+    [
+     "speaker_companymaster",
+     "It is barred, Ossian. You did well. There are a hundred.",
+     6
+    ],
+    [
+     null,
+     "",
+     6
+    ],
+    [
+     "speaker_lieutenant",
+     "Captain, this is the fleet. The thing has gone out of the basin and into the city. It is in the wells. It is in the bells. What are your orders?",
+     14
+    ],
+    [
+     null,
+     "",
+     3
+    ],
+    [
+     "speaker_companymaster",
+     "How many are still on the surface?",
+     4
+    ],
+    [
+     null,
+     "",
+     2
+    ],
+    [
+     "speaker_lieutenant",
+     "Thirty-nine million, my lord. We can lift perhaps six thousand.",
+     6
+    ],
+    [
+     null,
+     "",
+     4
+    ],
+    [
+     "speaker_companymaster",
+     "Then lift six thousand.",
+     3
+    ],
+    [
+     null,
+     "",
+     2
+    ],
+    [
+     "speaker_lieutenant",
+     "And after that, my lord? I need the word. It has to be said aloud, for the record.",
+     9
+    ],
+    [
+     null,
+     "",
+     5
+    ],
+    [
+     "speaker_companymaster",
+     "Exterminatus.",
+     4
+    ],
+    [
+     null,
+     "",
+     4
+    ]
+   ],
+   "stay": true,
+   "calls": []
+  },
+  "order_gift": {
+   "film": {
+    "sets": [
+     "basin"
+    ],
+    "shots": [
+     {
+      "t": 0,
+      "p": [
+       [
+        -20,
+        19,
+        -30
+       ],
+       [
+        -9,
+        12,
+        -24
+       ]
+      ],
+      "l": [
+       [
+        0,
+        1,
+        0
+       ],
+       [
+        0,
+        1,
+        0
+       ]
+      ],
+      "fov": [
+       44,
+       38
+      ],
+      "ease": 0.8
+     },
+     {
+      "t": 6,
+      "p": [
+       [
+        -2.3,
+        0.5,
+        -3.6
+       ],
+       [
+        -1.9,
+        0.6,
+        -3.2
+       ]
+      ],
+      "l": [
+       [
+        0.2,
+        0.9,
+        0.6
+       ],
+       [
+        0.3,
+        1.0,
+        0.8
+       ]
+      ],
+      "fov": [
+       36,
+       33
+      ],
+      "focus": -1
+     },
+     {
+      "t": 15,
+      "p": [
+       [
+        1.965,
+        1.3,
+        -1.755
+       ],
+       [
+        1.997,
+        1.3,
+        -2.201
+       ]
+      ],
+      "l": [
+       2.6,
+       1.7,
+       -4.4
+      ],
+      "fov": 30,
+      "focus": -1,
+      "shake": 0.03
+     },
+     {
+      "t": 23,
+      "p": [
+       [
+        4.4,
+        2.6,
+        -6.6
+       ],
+       [
+        4.0,
+        2.5,
+        -6.2
+       ]
+      ],
+      "l": [
+       [
+        0,
+        0.8,
+        0.8
+       ],
+       [
+        0,
+        0.8,
+        0.8
+       ]
+      ],
+      "fov": [
+       34,
+       31
+      ],
+      "focus": -1
+     },
+     {
+      "t": 31,
+      "p": [
+       [
+        -3.4,
+        1.1,
+        0.4
+       ],
+       [
+        -2.6,
+        1.3,
+        -0.4
+       ]
+      ],
+      "l": [
+       [
+        2.4,
+        1.9,
+        -4.4
+       ],
+       [
+        2.4,
+        1.9,
+        -4.4
+       ]
+      ],
+      "fov": [
+       32,
+       28
+      ],
+      "focus": -1
+     },
+     {
+      "t": 37,
+      "p": [
+       [
+        0,
+        3,
+        -14
+       ],
+       [
+        0,
+        5,
+        -18
+       ]
+      ],
+      "l": [
+       [
+        0,
+        9,
+        24
+       ],
+       [
+        0,
+        13,
+        24
+       ]
+      ],
+      "fov": [
+       40,
+       46
+      ],
+      "ease": 0.7
+     },
+     {
+      "t": 47,
+      "p": [
+       [
+        5.6,
+        1.5,
+        -8.6
+       ],
+       [
+        5.0,
+        1.6,
+        -8.2
+       ]
+      ],
+      "l": [
+       [
+        2.6,
+        1.9,
+        -4.4
+       ],
+       [
+        2.6,
+        2.0,
+        -4.4
+       ]
+      ],
+      "fov": [
+       32,
+       29
+      ],
+      "focus": -1
+     },
+     {
+      "t": 61,
+      "p": [
+       [
+        15,
+        1.0,
+        -21
+       ],
+       [
+        12,
+        1.4,
+        -19
+       ]
+      ],
+      "l": [
+       [
+        2.4,
+        1.8,
+        -4.4
+       ],
+       [
+        2.4,
+        1.8,
+        -4.4
+       ]
+      ],
+      "fov": [
+       28,
+       25
+      ],
+      "focus": -1
+     },
+     {
+      "t": 73,
+      "p": [
+       [
+        2.6,
+        1.6,
+        0.6
+       ],
+       [
+        2.6,
+        1.7,
+        -0.4
+       ]
+      ],
+      "l": [
+       [
+        2.6,
+        1.85,
+        -4.4
+       ],
+       [
+        2.6,
+        1.85,
+        -4.4
+       ]
+      ],
+      "fov": [
+       28,
+       25
+      ],
+      "focus": -1
+     },
+     {
+      "t": 80,
+      "p": [
+       [
+        2.6,
+        24,
+        -5
+       ],
+       [
+        2.6,
+        17,
+        -4.6
+       ]
+      ],
+      "l": [
+       [
+        2.6,
+        0,
+        -4.3
+       ],
+       [
+        2.6,
+        0,
+        -4.3
+       ]
+      ],
+      "fov": [
+       46,
+       40
+      ],
+      "roll": [
+       0,
+       10
+      ]
+     },
+     {
+      "t": 90,
+      "p": [
+       [
+        2.2,
+        1.7,
+        -1.6
+       ],
+       [
+        2.5,
+        1.82,
+        -2.55
+       ]
+      ],
+      "l": [
+       [
+        2.6,
+        1.8,
+        -4.4
+       ],
+       [
+        2.6,
+        1.84,
+        -4.4
+       ]
+      ],
+      "fov": [
+       28,
+       20
+      ],
+      "focus": -1,
+      "ease": 0.2
+     }
+    ],
+    "tracks": {
+     "black": [
+      [
+       0,
+       1
+      ],
+      [
+       4,
+       0
+      ],
+      [
+       107.8,
+       0
+      ],
+      [
+       108.8,
+       1
+      ]
+     ],
+     "look.fog": [
+      [
+       0,
+       85
+      ]
+     ],
+     "look.fogcolor": [
+      [
+       0,
+       1,
+       0.86,
+       0.82
+      ]
+     ],
+     "look.sky": [
+      [
+       0,
+       -3
+      ]
+     ],
+     "look.ambient": [
+      [
+       0,
+       0.2
+      ]
+     ],
+     "look.vig": [
+      [
+       0,
+       0.42
+      ]
+     ],
+     "look.con": [
+      [
+       0,
+       18
+      ]
+     ],
+     "look.sat": [
+      [
+       0,
+       -18
+      ]
+     ],
+     "sun.power": [
+      [
+       0,
+       1.2
+      ]
+     ],
+     "sun.yaw": [
+      [
+       0,
+       140
+      ]
+     ],
+     "look.ev": [
+      [
+       0,
+       5.2
+      ],
+      [
+       90,
+       4.9
+      ],
+      [
+       109,
+       5.6
+      ]
+     ],
+     "basin.moon.power": [
+      [
+       0,
+       150000
+      ],
+      [
+       94,
+       90000
+      ]
+     ],
+     "basin.moon2.power": [
+      [
+       0,
+       60000
+      ]
+     ],
+     "basin.vrim.power": [
+      [
+       0,
+       0
+      ]
+     ],
+     "basin.seal.glass": [
+      [
+       0,
+       0.35
+      ],
+      [
+       31,
+       0.06
+      ],
+      [
+       93,
+       0.06
+      ],
+      [
+       94,
+       2.6
+      ]
+     ],
+     "basin.core.power": [
+      [
+       0,
+       700
+      ],
+      [
+       31,
+       200
+      ],
+      [
+       93,
+       200
+      ],
+      [
+       94,
+       5200
+      ]
+     ],
+     "basin.gatelight.power": [
+      [
+       0,
+       26000
+      ],
+      [
+       42,
+       9000
+      ]
+     ],
+     "basin.okey.power": [
+      [
+       0,
+       900
+      ],
+      [
+       31,
+       300
+      ],
+      [
+       109,
+       300
+      ]
+     ],
+     "basin.okey.az": [
+      [
+       0,
+       -5
+      ]
+     ],
+     "basin.okey.ax": [
+      [
+       0,
+       1.4
+      ]
+     ],
+     "basin.ash.power": [
+      [
+       0,
+       0.8
+      ]
+     ],
+     "basin.smoke.power": [
+      [
+       0,
+       0.5
+      ]
+     ],
+     "basin.sparks.power": [
+      [
+       0,
+       0.12
+      ]
+     ],
+     "basin.ossian.scale": [
+      [
+       0,
+       0.001
+      ]
+     ],
+     "basin.lost0.scale": [
+      [
+       0,
+       0.001
+      ]
+     ],
+     "basin.lost1.scale": [
+      [
+       0,
+       0.001
+      ]
+     ],
+     "basin.lost2.scale": [
+      [
+       0,
+       0.001
+      ]
+     ],
+     "basin.turned0.scale": [
+      [
+       0,
+       0.001
+      ]
+     ],
+     "basin.turned1.scale": [
+      [
+       0,
+       0.001
+      ]
+     ],
+     "basin.turned2.scale": [
+      [
+       0,
+       0.001
+      ]
+     ],
+     "basin.choir.scale": [
+      [
+       0,
+       0.001
+      ]
+     ],
+     "basin.host.scale": [
+      [
+       0,
+       0.001
+      ]
+     ],
+     "basin.letters.scale": [
+      [
+       0,
+       0.001
+      ]
+     ],
+     "basin.thirster.scale": [
+      [
+       0,
+       0.001
+      ]
+     ],
+     "basin.fallen.pitch": [
+      [
+       0,
+       0
+      ]
+     ],
+     "basin.fallen.x": [
+      [
+       0,
+       0
+      ]
+     ],
+     "basin.vael.x": [
+      [
+       0,
+       0.6000000000000001
+      ]
+     ],
+     "basin.vael.z": [
+      [
+       0,
+       10.799999999999999
+      ]
+     ],
+     "basin.vael.yaw": [
+      [
+       0,
+       -23.8
+      ],
+      [
+       38,
+       -23.8
+      ],
+      [
+       40,
+       6.8
+      ]
+     ],
+     "basin.fl50.power": [
+      [
+       0,
+       0.5
+      ]
+     ],
+     "basin.fl50_l.power": [
+      [
+       0,
+       1700
+      ]
+     ],
+     "basin.fl130.power": [
+      [
+       0,
+       0.5
+      ]
+     ],
+     "basin.fl130_l.power": [
+      [
+       0,
+       1700
+      ]
+     ],
+     "basin.fl230.power": [
+      [
+       0,
+       0.5
+      ]
+     ],
+     "basin.fl230_l.power": [
+      [
+       0,
+       1700
+      ]
+     ],
+     "basin.fl310.power": [
+      [
+       0,
+       0.5
+      ]
+     ],
+     "basin.fl310_l.power": [
+      [
+       0,
+       1700
+      ]
+     ]
+    },
+    "clips": [
+     [
+      0,
+      "basin.fallen",
+      "die_1",
+      3,
+      0
+     ]
+    ],
+    "presets": [
+     [
+      0,
+      "Night"
+     ]
+    ],
+    "length": 109
+   },
+   "lines": [
+    [
+     null,
+     "",
+     5
+    ],
+    [
+     "speaker_chaplain",
+     "You took my hand. I knew you would. You could never leave a man on the ground.",
+     8
+    ],
+    [
+     null,
+     "",
+     2
+    ],
+    [
+     "speaker_companymaster",
+     "They stopped. All of them. I only wanted it to stop.",
+     6
+    ],
+    [
+     null,
+     "",
+     1
+    ],
+    [
+     "speaker_chaplain",
+     "It has, brother. Listen. When did you last hear nothing at all?",
+     6
+    ],
+    [
+     null,
+     "",
+     3
+    ],
+    [
+     "speaker_companymaster",
+     "Sleep now, Ossian. I will count them for you.",
+     5
+    ],
+    [
+     null,
+     "",
+     6
+    ],
+    [
+     "speaker_lieutenant",
+     "Captain, this is the fleet. The thing has gone out of the basin and into the city. It is in the wells. It is in the bells. What are your orders?",
+     14
+    ],
+    [
+     null,
+     "",
+     3
+    ],
+    [
+     "speaker_companymaster",
+     "How many are still on the surface?",
+     4
+    ],
+    [
+     null,
+     "",
+     2
+    ],
+    [
+     "speaker_lieutenant",
+     "Thirty-nine million, my lord. We can lift perhaps six thousand.",
+     6
+    ],
+    [
+     null,
+     "",
+     4
+    ],
+    [
+     "speaker_companymaster",
+     "Then lift six thousand.",
+     3
+    ],
+    [
+     null,
+     "",
+     2
+    ],
+    [
+     "speaker_lieutenant",
+     "And after that, my lord? I need the word. It has to be said aloud, for the record.",
+     9
+    ],
+    [
+     null,
+     "",
+     5
+    ],
+    [
+     "speaker_companymaster",
+     "Exterminatus.",
+     4
+    ],
+    [
+     null,
+     "",
+     1
+    ],
+    [
+     "speaker_voices",
+     "...yes...",
+     3
+    ],
+    [
+     null,
+     "",
+     4
+    ]
+   ],
+   "stay": true,
+   "calls": []
+  },
+  "walk1": {
+   "lines": [
+    [
+     "speaker_chaplain",
+     "A hundred and four. A hundred and four. Good.",
+     4
+    ],
+    [
+     "speaker_companymaster",
+     "What are you counting?",
+     3
+    ],
+    [
+     "speaker_chaplain",
+     "Habit.",
+     3
+    ]
+   ]
+  },
+  "walk2": {
+   "lines": [
+    [
+     "speaker_chaplain",
+     "They step aside for me. Have you noticed? They come at you and at the men, and they step aside for me.",
+     6
+    ],
+    [
+     "speaker_companymaster",
+     "They are afraid of you.",
+     3
+    ],
+    [
+     "speaker_chaplain",
+     "Yes. That must be it.",
+     4
+    ]
+   ]
+  },
+  "walk3": {
+   "lines": [
+    [
+     "speaker_companymaster",
+     "Those are Astartes. Those were Astartes.",
+     4
+    ],
+    [
+     "speaker_chaplain",
+     "They have such a restful look. I had expected them to be angry.",
+     5
+    ]
+   ]
+  },
+  "hand": {
+   "lines": [
+    [
+     "speaker_chaplain",
+     "They are dying, Captain. Yours and mine. You could end it now. Come here to me, and take my hand. It asks for nothing. It has never asked for anything.",
+     9
+    ]
+   ]
+  },
+  "taken": {
+   "lines": [
+    [
+     "speaker_voices",
+     "...four. And one.",
+     4
+    ],
+    [
+     "speaker_chaplain",
+     "There. There. That is all it ever was.",
+     5
+    ]
+   ]
+  },
+  "after": {
+   "lines": [
+    [
+     "speaker_companymaster",
+     "The gate is shut. The ones who served it are in the east. No prisoners. No speeches.",
+     6
+    ]
+   ]
+  }
+ },
+ "testPlay": [
+  {
+   "id": "t1",
+   "when": {
+    "said": "fold"
+   },
+   "do": [
+    {
+     "spawn": [
+      [
+       "unit_spm_dreadnoughtrdm_onsgatling_default",
+       -478,
+       330
+      ],
+      [
+       "unit_spm_dreadnoughtrdm_onsgatling_default",
+       -470,
+       326
+      ],
+      [
+       "unit_spm_eradic_meltarifle_default",
+       -486,
+       326
+      ],
+      [
+       "unit_spm_dreadnoughtrdm_onsgatling_default",
+       -474,
+       316
+      ],
+      [
+       "unit_spm_dreadnoughtrdm_onsgatling_default",
+       -482,
+       316
+      ]
+     ],
+     "slot": 1,
+     "group": "tp",
+     "attack": [
+      -440,
+      110
+     ]
+    },
+    {
+     "wait": 60
+    },
+    {
+     "spawn": [
+      [
+       "unit_spm_dreadnoughtrdm_onsgatling_default",
+       -470,
+       -40
+      ],
+      [
+       "unit_spm_dreadnoughtrdm_onsgatling_default",
+       -480,
+       -44
+      ],
+      [
+       "unit_spm_eradic_meltarifle_default",
+       -490,
+       -40
+      ]
+     ],
+     "slot": 1,
+     "group": "tq",
+     "attack": [
+      -496,
+      -80
+     ]
+    },
+    {
+     "wait": 30
+    },
+    {
+     "march": "ossian",
+     "to": [
+      -478,
+      210
+     ]
+    },
+    {
+     "wait": 20
+    },
+    {
+     "spawn": [
+      [
+       "unit_spm_chaplainuniq_default",
+       -486,
+       -190
+      ]
+     ],
+     "slot": 1,
+     "group": "ossian"
+    },
+    {
+     "march": "ossian",
+     "to": [
+      -478,
+      -236
+     ]
+    }
+   ]
+  },
+  {
+   "id": "t5",
+   "when": {
+    "every": 25
+   },
+   "do": [
+    {
+     "spawn": [
+      [
+       "unit_spm_dreadnoughtrdm_onsgatling_default",
+       -470,
+       -170
+      ],
+      [
+       "unit_spm_dreadnoughtrdm_onsgatling_default",
+       -486,
+       -168
+      ],
+      [
+       "unit_spm_eradic_meltarifle_default",
+       -478,
+       -164
+      ]
+     ],
+     "slot": 1,
+     "group": "tr",
+     "attack": [
+      -478,
+      -236
+     ]
+    }
+   ],
+   "on": false
+  },
+  {
+   "id": "t6",
+   "when": {
+    "said": "hand"
+   },
+   "do": [
+    {
+     "on": "t5"
+    },
+    {
+     "wait": 60
+    },
+    {
+     "on": "t4"
+    }
+   ]
+  },
+  {
+   "id": "t4",
+   "when": {
+    "every": 30
+   },
+   "on": false,
+   "do": [
+    {
+     "spawn": [
+      [
+       "unit_spm_dreadnoughtrdm_onsgatling_default",
+       -150,
+       -390
+      ],
+      [
+       "unit_spm_dreadnoughtrdm_onsgatling_default",
+       -140,
+       -396
+      ],
+      [
+       "unit_spm_eradic_meltarifle_default",
+       -146,
+       -380
+      ]
+     ],
+     "slot": 1,
+     "group": "ts",
+     "attack": [
+      -99,
+      -383
+     ]
+    }
+   ]
+  }
+ ]
+}

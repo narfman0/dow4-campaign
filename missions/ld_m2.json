@@ -1,0 +1,4993 @@
+{
+ "id": "DesertWasteland_DesertIndustries_LastDawn_m2",
+ "canvas": "DesertWasteland_DesertIndustries_c04m10_Anomaly",
+ "title": "The Last Dawn II: The Dig",
+ "description": "A forge that dug for ore has turned its shaft eleven degrees and found Nothing.",
+ "keepUnits": {
+  "1": false,
+  "2": true,
+  "3": false
+ },
+ "light": "Morning",
+ "sun": 205,
+ "startsWithCutscene": true,
+ "nudge": 30,
+ "testAt": 200,
+ "removeActions": [
+  19733,
+  19734,
+  19735,
+  19736,
+  23565,
+  23567,
+  23818
+ ],
+ "resources": {
+  "Requisition": 900.0,
+  "Power": 200.0
+ },
+ "sets": {
+  "dig": {
+   "at": [
+    112,
+    410
+   ],
+   "yaw": 0,
+   "items": [
+    {
+     "shape": "pit",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "yaw": 0,
+     "id": "pit",
+     "radius": 19,
+     "height": 4.2,
+     "steps": 3,
+     "stone": "lime"
+    },
+    {
+     "shape": "seal",
+     "at": [
+      0,
+      0.2,
+      0
+     ],
+     "yaw": 0,
+     "id": "seal",
+     "radius": 9,
+     "glass": 0,
+     "color": [
+      1.0,
+      0.235,
+      0.055
+     ],
+     "stone": "basalt"
+    },
+    {
+     "shape": "obelisk",
+     "at": [
+      3.675,
+      0.0,
+      13.716
+     ],
+     "yaw": 15,
+     "id": "ob15",
+     "height": 11,
+     "glass": 0,
+     "color": [
+      1.0,
+      0.235,
+      0.055
+     ],
+     "stone": "obsidian"
+    },
+    {
+     "shape": "obelisk",
+     "at": [
+      13.716,
+      0.0,
+      3.675
+     ],
+     "yaw": 75,
+     "id": "ob75",
+     "height": 15,
+     "glass": 0,
+     "color": [
+      1.0,
+      0.235,
+      0.055
+     ],
+     "stone": "obsidian"
+    },
+    {
+     "shape": "obelisk",
+     "at": [
+      10.041,
+      0.0,
+      -10.041
+     ],
+     "yaw": 135,
+     "id": "ob135",
+     "height": 12,
+     "glass": 0,
+     "color": [
+      1.0,
+      0.235,
+      0.055
+     ],
+     "stone": "obsidian"
+    },
+    {
+     "shape": "obelisk",
+     "at": [
+      -3.675,
+      0.0,
+      -13.716
+     ],
+     "yaw": 195,
+     "id": "ob195",
+     "height": 16,
+     "glass": 0,
+     "color": [
+      1.0,
+      0.235,
+      0.055
+     ],
+     "stone": "obsidian"
+    },
+    {
+     "shape": "obelisk",
+     "at": [
+      -13.716,
+      0.0,
+      -3.675
+     ],
+     "yaw": 255,
+     "id": "ob255",
+     "height": 13,
+     "glass": 0,
+     "color": [
+      1.0,
+      0.235,
+      0.055
+     ],
+     "stone": "obsidian"
+    },
+    {
+     "shape": "obelisk",
+     "at": [
+      -10.041,
+      0.0,
+      10.041
+     ],
+     "yaw": 315,
+     "id": "ob315",
+     "height": 10,
+     "glass": 0,
+     "color": [
+      1.0,
+      0.235,
+      0.055
+     ],
+     "stone": "obsidian"
+    },
+    {
+     "shape": "gantry",
+     "at": [
+      0,
+      0,
+      3
+     ],
+     "yaw": 0,
+     "id": "crane",
+     "width": 26,
+     "height": 20,
+     "depth": 9
+    },
+    {
+     "shape": "gantry",
+     "at": [
+      -24,
+      0,
+      20
+     ],
+     "yaw": 50,
+     "id": "crane2",
+     "width": 14,
+     "height": 15,
+     "depth": 7
+    },
+    {
+     "shape": "dais",
+     "at": [
+      0,
+      0,
+      -11
+     ],
+     "yaw": 0,
+     "id": "deck",
+     "radius": 5,
+     "steps": 2,
+     "rise": 0.4,
+     "stone": "iron"
+    },
+    {
+     "id": "shrine",
+     "model": "inq/bld_machine_shrine",
+     "at": [
+      3,
+      0,
+      33
+     ],
+     "yaw": 180,
+     "scale": 1.35
+    },
+    {
+     "shape": "rubble",
+     "at": [
+      -13,
+      0,
+      -7
+     ],
+     "yaw": 0,
+     "id": "spoil",
+     "radius": 6,
+     "count": 80,
+     "size": 1.2,
+     "seed": 11,
+     "stone": "basalt"
+    },
+    {
+     "shape": "rubble",
+     "at": [
+      15,
+      0,
+      -9
+     ],
+     "yaw": 0,
+     "id": "spoil2",
+     "radius": 5,
+     "count": 60,
+     "size": 1.0,
+     "seed": 12,
+     "stone": "basalt"
+    },
+    {
+     "shape": "barricade",
+     "at": [
+      -9,
+      0,
+      -20
+     ],
+     "yaw": 200,
+     "id": "b1",
+     "width": 12,
+     "seed": 3
+    },
+    {
+     "shape": "barricade",
+     "at": [
+      9,
+      0,
+      -21
+     ],
+     "yaw": 165,
+     "id": "b2",
+     "width": 10,
+     "seed": 4
+    },
+    {
+     "id": "ossian",
+     "model": "inq/chaplain",
+     "at": [
+      2.2,
+      1.0,
+      -9.6
+     ],
+     "yaw": 0,
+     "clip": "idle_4_sword"
+    },
+    {
+     "id": "vael",
+     "model": "inq/justicar",
+     "at": [
+      -1.6,
+      1.0,
+      -11.2
+     ],
+     "yaw": 20,
+     "clip": "idle_justicar_3",
+     "tint": [
+      0.42,
+      0.05,
+      0.045,
+      0.8
+     ]
+    },
+    {
+     "id": "squad",
+     "model": "inq/grey_knight",
+     "at": [
+      0,
+      0,
+      -19
+     ],
+     "yaw": 0,
+     "clip": "idle_2",
+     "count": 6,
+     "cols": 3,
+     "gap": 2.6,
+     "tint": [
+      0.42,
+      0.05,
+      0.045,
+      0.8
+     ],
+     "loose": 0.4
+    },
+    {
+     "id": "mast0",
+     "light": "spot",
+     "at": [
+      10.0,
+      15,
+      17.321
+     ],
+     "aim": [
+      -1.026,
+      0.5,
+      -2.819
+     ],
+     "power": 0,
+     "color": [
+      1,
+      0.86,
+      0.62
+     ],
+     "angle": 17,
+     "range": 80,
+     "shadow": 1024,
+     "vol": 4,
+     "radius": 0.05
+    },
+    {
+     "id": "mast1",
+     "light": "spot",
+     "at": [
+      20.0,
+      15,
+      0.0
+     ],
+     "aim": [
+      -2.954,
+      0.5,
+      -0.521
+     ],
+     "power": 0,
+     "color": [
+      1,
+      0.86,
+      0.62
+     ],
+     "angle": 17,
+     "range": 80,
+     "shadow": 0,
+     "vol": 4,
+     "radius": 0.05
+    },
+    {
+     "id": "mast2",
+     "light": "spot",
+     "at": [
+      10.0,
+      15,
+      -17.321
+     ],
+     "aim": [
+      -1.928,
+      0.5,
+      2.298
+     ],
+     "power": 0,
+     "color": [
+      1,
+      0.86,
+      0.62
+     ],
+     "angle": 17,
+     "range": 80,
+     "shadow": 1024,
+     "vol": 4,
+     "radius": 0.05
+    },
+    {
+     "id": "mast3",
+     "light": "spot",
+     "at": [
+      -10.0,
+      15,
+      -17.321
+     ],
+     "aim": [
+      1.026,
+      0.5,
+      2.819
+     ],
+     "power": 0,
+     "color": [
+      1,
+      0.86,
+      0.62
+     ],
+     "angle": 17,
+     "range": 80,
+     "shadow": 0,
+     "vol": 4,
+     "radius": 0.05
+    },
+    {
+     "id": "mast4",
+     "light": "spot",
+     "at": [
+      -20.0,
+      15,
+      -0.0
+     ],
+     "aim": [
+      2.954,
+      0.5,
+      0.521
+     ],
+     "power": 0,
+     "color": [
+      1,
+      0.86,
+      0.62
+     ],
+     "angle": 17,
+     "range": 80,
+     "shadow": 1024,
+     "vol": 4,
+     "radius": 0.05
+    },
+    {
+     "id": "mast5",
+     "light": "spot",
+     "at": [
+      -10.0,
+      15,
+      17.321
+     ],
+     "aim": [
+      1.928,
+      0.5,
+      -2.298
+     ],
+     "power": 0,
+     "color": [
+      1,
+      0.86,
+      0.62
+     ],
+     "angle": 17,
+     "range": 80,
+     "shadow": 0,
+     "vol": 4,
+     "radius": 0.05
+    },
+    {
+     "id": "key",
+     "light": "spot",
+     "at": [
+      -3,
+      6,
+      -4
+     ],
+     "aim": [
+      1,
+      2.4,
+      -10
+     ],
+     "power": 0,
+     "color": [
+      1.0,
+      0.72,
+      0.38
+     ],
+     "angle": 40,
+     "range": 30,
+     "shadow": 1024,
+     "vol": 0.2
+    },
+    {
+     "id": "rim",
+     "light": "spot",
+     "at": [
+      6,
+      8,
+      -18
+     ],
+     "aim": [
+      0,
+      2.4,
+      -10.4
+     ],
+     "power": 0,
+     "color": [
+      1,
+      0.6,
+      0.3
+     ],
+     "angle": 40,
+     "range": 40,
+     "vol": 0.2
+    },
+    {
+     "id": "up",
+     "light": "spot",
+     "at": [
+      0,
+      0.8,
+      0
+     ],
+     "aim": [
+      0,
+      14,
+      0
+     ],
+     "power": 0,
+     "color": [
+      1.0,
+      0.235,
+      0.055
+     ],
+     "angle": 110,
+     "range": 60,
+     "vol": 3
+    },
+    {
+     "id": "under",
+     "light": "point",
+     "at": [
+      0,
+      2.2,
+      0
+     ],
+     "power": 0,
+     "color": [
+      1.0,
+      0.235,
+      0.055
+     ],
+     "range": 40
+    },
+    {
+     "id": "dustbank",
+     "fog": [
+      90,
+      14,
+      90
+     ],
+     "at": [
+      0,
+      5,
+      0
+     ],
+     "mfp": 26,
+     "color": [
+      1,
+      0.82,
+      0.6
+     ],
+     "power": 1,
+     "tile": [
+      4,
+      0.8,
+      4
+     ],
+     "drift": [
+      0.02,
+      0,
+      -0.03
+     ]
+    },
+    {
+     "id": "grit",
+     "fx": "dust",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "size": [
+      50,
+      14,
+      50
+     ],
+     "count": 900,
+     "grain": 0.05,
+     "color": [
+      1,
+      0.75,
+      0.45
+     ],
+     "power": 1,
+     "speed": 1.4
+    },
+    {
+     "id": "sparks",
+     "fx": "embers",
+     "at": [
+      0,
+      0.5,
+      0
+     ],
+     "size": [
+      16,
+      12,
+      16
+     ],
+     "count": 380,
+     "grain": 0.06,
+     "color": [
+      1.0,
+      0.235,
+      0.055
+     ],
+     "power": 0
+    },
+    {
+     "id": "bolts",
+     "fx": "bolts",
+     "at": [
+      0,
+      0.6,
+      0
+     ],
+     "size": [
+      24,
+      12,
+      24
+     ],
+     "count": 5,
+     "color": [
+      1,
+      0.45,
+      0.3
+     ],
+     "power": 0
+    },
+    {
+     "id": "eye",
+     "fx": "disc",
+     "at": [
+      0,
+      0.85,
+      0
+     ],
+     "size": [
+      14,
+      0,
+      14
+     ],
+     "tex": "vortex1",
+     "color": [
+      1.0,
+      0.235,
+      0.055
+     ],
+     "power": 0,
+     "spin": 14
+    }
+   ]
+  },
+  "sleepers": {
+   "at": [
+    -120,
+    268
+   ],
+   "yaw": 90,
+   "items": [
+    {
+     "shape": "arch",
+     "at": [
+      0,
+      0,
+      -12
+     ],
+     "yaw": 0,
+     "id": "bay-12",
+     "width": 15,
+     "height": 13,
+     "depth": 2.4,
+     "stone": "iron"
+    },
+    {
+     "shape": "arch",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "yaw": 0,
+     "id": "bay0",
+     "width": 15,
+     "height": 13,
+     "depth": 2.4,
+     "stone": "iron"
+    },
+    {
+     "shape": "arch",
+     "at": [
+      0,
+      0,
+      12
+     ],
+     "yaw": 0,
+     "id": "bay12",
+     "width": 15,
+     "height": 13,
+     "depth": 2.4,
+     "stone": "iron"
+    },
+    {
+     "shape": "arch",
+     "at": [
+      0,
+      0,
+      24
+     ],
+     "yaw": 0,
+     "id": "bay24",
+     "width": 15,
+     "height": 13,
+     "depth": 2.4,
+     "stone": "iron"
+    },
+    {
+     "shape": "arch",
+     "at": [
+      0,
+      0,
+      36
+     ],
+     "yaw": 0,
+     "id": "bay36",
+     "width": 15,
+     "height": 13,
+     "depth": 2.4,
+     "stone": "iron"
+    },
+    {
+     "id": "engine0",
+     "model": "inq/dreadnought",
+     "at": [
+      -5,
+      0,
+      0
+     ],
+     "yaw": 90
+    },
+    {
+     "id": "engine1",
+     "model": "inq/dreadnought",
+     "at": [
+      5,
+      0,
+      0
+     ],
+     "yaw": -90
+    },
+    {
+     "id": "engine2",
+     "model": "inq/dreadnought",
+     "at": [
+      -5,
+      0,
+      12
+     ],
+     "yaw": 90
+    },
+    {
+     "id": "engine3",
+     "model": "inq/dreadnought",
+     "at": [
+      5,
+      0,
+      12
+     ],
+     "yaw": -90
+    },
+    {
+     "id": "engine4",
+     "model": "inq/dreadnought",
+     "at": [
+      -5,
+      0,
+      24
+     ],
+     "yaw": 90
+    },
+    {
+     "id": "engine5",
+     "model": "inq/dreadnought",
+     "at": [
+      5,
+      0,
+      24
+     ],
+     "yaw": -90
+    },
+    {
+     "id": "ossian",
+     "model": "inq/chaplain",
+     "at": [
+      0,
+      0,
+      7
+     ],
+     "yaw": 180,
+     "clip": "idle_1_sword"
+    },
+    {
+     "id": "vael",
+     "model": "inq/justicar",
+     "at": [
+      1.2,
+      0,
+      2.6
+     ],
+     "yaw": 0,
+     "clip": "idle_justicar_1",
+     "tint": [
+      0.42,
+      0.05,
+      0.045,
+      0.8
+     ]
+    },
+    {
+     "id": "eye0",
+     "light": "point",
+     "at": [
+      -3.1,
+      2.5,
+      0
+     ],
+     "power": 0,
+     "color": [
+      1.0,
+      0.235,
+      0.055
+     ],
+     "range": 12
+    },
+    {
+     "id": "eye1",
+     "light": "point",
+     "at": [
+      3.1,
+      2.5,
+      0
+     ],
+     "power": 0,
+     "color": [
+      1.0,
+      0.235,
+      0.055
+     ],
+     "range": 12
+    },
+    {
+     "id": "eye2",
+     "light": "point",
+     "at": [
+      -3.1,
+      2.5,
+      12
+     ],
+     "power": 0,
+     "color": [
+      1.0,
+      0.235,
+      0.055
+     ],
+     "range": 12
+    },
+    {
+     "id": "eye3",
+     "light": "point",
+     "at": [
+      3.1,
+      2.5,
+      12
+     ],
+     "power": 0,
+     "color": [
+      1.0,
+      0.235,
+      0.055
+     ],
+     "range": 12
+    },
+    {
+     "id": "eye4",
+     "light": "point",
+     "at": [
+      -3.1,
+      2.5,
+      24
+     ],
+     "power": 0,
+     "color": [
+      1.0,
+      0.235,
+      0.055
+     ],
+     "range": 12
+    },
+    {
+     "id": "eye5",
+     "light": "point",
+     "at": [
+      3.1,
+      2.5,
+      24
+     ],
+     "power": 0,
+     "color": [
+      1.0,
+      0.235,
+      0.055
+     ],
+     "range": 12
+    },
+    {
+     "id": "roof0",
+     "light": "spot",
+     "at": [
+      0,
+      13,
+      0
+     ],
+     "aim": [
+      0,
+      0,
+      1
+     ],
+     "power": 0,
+     "color": [
+      0.78,
+      0.86,
+      1.0
+     ],
+     "angle": 26,
+     "range": 30,
+     "shadow": 1024,
+     "vol": 4
+    },
+    {
+     "id": "roof12",
+     "light": "spot",
+     "at": [
+      0,
+      13,
+      12
+     ],
+     "aim": [
+      0,
+      0,
+      13
+     ],
+     "power": 0,
+     "color": [
+      0.78,
+      0.86,
+      1.0
+     ],
+     "angle": 26,
+     "range": 30,
+     "shadow": 1024,
+     "vol": 4
+    },
+    {
+     "id": "roof24",
+     "light": "spot",
+     "at": [
+      0,
+      13,
+      24
+     ],
+     "aim": [
+      0,
+      0,
+      25
+     ],
+     "power": 0,
+     "color": [
+      0.78,
+      0.86,
+      1.0
+     ],
+     "angle": 26,
+     "range": 30,
+     "shadow": 1024,
+     "vol": 4
+    },
+    {
+     "id": "key",
+     "light": "spot",
+     "at": [
+      -2.4,
+      3.4,
+      3.6
+     ],
+     "aim": [
+      0,
+      1.8,
+      7
+     ],
+     "power": 0,
+     "color": [
+      1.0,
+      0.72,
+      0.38
+     ],
+     "angle": 36,
+     "range": 16,
+     "shadow": 1024,
+     "vol": 0.2
+    },
+    {
+     "id": "hand",
+     "light": "point",
+     "at": [
+      -0.35,
+      1.5,
+      6.3
+     ],
+     "power": 0,
+     "color": [
+      1.0,
+      0.235,
+      0.055
+     ],
+     "range": 9,
+     "shadow": 512
+    },
+    {
+     "id": "steam",
+     "fog": [
+      26,
+      8,
+      60
+     ],
+     "at": [
+      0,
+      3,
+      12
+     ],
+     "mfp": 18,
+     "color": [
+      0.9,
+      0.92,
+      1
+     ],
+     "power": 1
+    },
+    {
+     "id": "motes",
+     "fx": "embers",
+     "at": [
+      0,
+      0,
+      8
+     ],
+     "size": [
+      8,
+      6,
+      26
+     ],
+     "count": 200,
+     "grain": 0.04,
+     "color": [
+      1.0,
+      0.235,
+      0.055
+     ],
+     "power": 0
+    }
+   ]
+  }
+ },
+ "start": {
+  "hold": {
+   "look.fog": 420,
+   "look.fogcolor": [
+    1,
+    0.9,
+    0.74
+   ],
+   "sun.yaw": 205,
+   "sun.high": 26,
+   "sun.temp": 4800
+  }
+ },
+ "cues": {
+  "noon": {
+   "light": "Afternoon",
+   "hold": {
+    "sun.yaw": 262,
+    "sun.high": 52,
+    "sun.temp": 5600
+   },
+   "seconds": 420
+  },
+  "late": {
+   "hold": {
+    "sun.yaw": 300,
+    "sun.high": 17,
+    "sun.temp": 3500,
+    "look.fog": 300,
+    "look.fogcolor": [
+     1,
+     0.8,
+     0.55
+    ]
+   },
+   "seconds": 260
+  },
+  "dusk": {
+   "light": "Dusk",
+   "hold": {
+    "sun.yaw": 180,
+    "sun.high": 9,
+    "sun.temp": 2900,
+    "look.fog": 220
+   },
+   "seconds": 1
+  }
+ },
+ "objectives": [
+  {
+   "id": "gate",
+   "text": "Break into the forge with Tal's cohort",
+   "start": true,
+   "at": [
+    -270,
+    272
+   ],
+   "done": {
+    "groupDead": "gate"
+   }
+  },
+  {
+   "id": "engines",
+   "text": "Destroy the engines in the passage",
+   "start": false,
+   "at": [
+    -120,
+    268
+   ],
+   "done": {
+    "flag": "passage"
+   }
+  },
+  {
+   "id": "quiet",
+   "text": "Or let Ossian quiet them: bring him to the engines",
+   "level": "secondary",
+   "start": false,
+   "at": [
+    -190,
+    270
+   ],
+   "done": {
+    "flag": "quieted"
+   }
+  },
+  {
+   "id": "shaft",
+   "text": "Close the excavation",
+   "start": false,
+   "at": [
+    112,
+    330
+   ],
+   "done": {
+    "groupDead": "shaft"
+   }
+  },
+  {
+   "id": "forge",
+   "text": "Destroy the rogue forge",
+   "start": false,
+   "win": true,
+   "at": [
+    -94,
+    505
+   ],
+   "done": {
+    "flag": "won"
+   }
+  }
+ ],
+ "events": [
+  {
+   "id": "base",
+   "when": {
+    "at": 0
+   },
+   "do": [
+    {
+     "build": [
+      [
+       "bdg_spm_hq_s1",
+       -520,
+       425
+      ],
+      [
+       "bdg_spm_production1_s1",
+       -540,
+       385
+      ]
+     ],
+     "slot": 1
+    },
+    {
+     "ai": false,
+     "slot": 2
+    },
+    {
+     "spawn": [
+      [
+       "unit_spm_chaplainuniq_default",
+       -490,
+       392
+      ]
+     ],
+     "slot": 1,
+     "group": "ossian"
+    },
+    {
+     "spawn": [
+      [
+       "unit_spm_termcptuniq_default",
+       -495,
+       400
+      ],
+      [
+       "unit_spm_intercessor_boltrifle_default",
+       -500,
+       372
+      ],
+      [
+       "unit_spm_asintercessor_chainswd_default",
+       -510,
+       360
+      ],
+      [
+       "unit_spm_eradic_meltarifle_default",
+       -492,
+       365
+      ]
+     ],
+     "slot": 1,
+     "group": "first"
+    },
+    {
+     "spawn": [
+      [
+       "unit_adm_skivanguard_radium_default",
+       -470,
+       330
+      ],
+      [
+       "unit_adm_skiranger_galvrifle_default",
+       -478,
+       322
+      ]
+     ],
+     "slot": 3,
+     "group": "tal1"
+    },
+    {
+     "spawn": [
+      [
+       "unit_adm_skivanguard_radium_default",
+       -486,
+       330
+      ],
+      [
+       "unit_adm_sicarian_blades_default",
+       -492,
+       320
+      ]
+     ],
+     "slot": 3,
+     "group": "tal2"
+    },
+    {
+     "spawn": [
+      [
+       "unit_adm_katabreach_hvyarcrifle_default",
+       -476,
+       312
+      ],
+      [
+       "unit_adm_dunecrawler_eradicbeamer_default",
+       -486,
+       308
+      ]
+     ],
+     "slot": 3,
+     "group": "tal3"
+    },
+    {
+     "spawn": [
+      [
+       "unit_adm_skivanguard_radium_default",
+       -270,
+       285
+      ],
+      [
+       "unit_adm_skiranger_galvrifle_default",
+       -262,
+       262
+      ],
+      [
+       "unit_adm_katabreach_hvyarcrifle_default",
+       -285,
+       270
+      ],
+      [
+       "unit_adm_electropriest_gauntlets_default",
+       -275,
+       255
+      ]
+     ],
+     "slot": 2,
+     "group": "gate"
+    },
+    {
+     "spawn": [
+      [
+       "unit_adm_katadestroy_gravcannon_default",
+       125,
+       340
+      ],
+      [
+       "unit_adm_katabreach_hvyarcrifle_default",
+       100,
+       345
+      ],
+      [
+       "unit_adm_skivanguard_radium_default",
+       135,
+       320
+      ],
+      [
+       "unit_adm_skiranger_galvrifle_default",
+       110,
+       350
+      ],
+      [
+       "unit_adm_dunecrawler_eradicbeamer_default",
+       150,
+       300
+      ]
+     ],
+     "slot": 2,
+     "group": "shaft"
+    },
+    {
+     "say": "dig"
+    }
+   ]
+  },
+  {
+   "id": "begin",
+   "when": {
+    "said": "dig"
+   },
+   "do": [
+    {
+     "cue": "noon"
+    },
+    {
+     "order": "tal1",
+     "attack": [
+      -280,
+      272
+     ]
+    },
+    {
+     "order": "tal2",
+     "attack": [
+      -280,
+      280
+     ]
+    },
+    {
+     "order": "tal3",
+     "attack": [
+      -290,
+      270
+     ]
+    },
+    {
+     "on": "gate_dead"
+    },
+    {
+     "wait": 60
+    },
+    {
+     "on": "drones"
+    }
+   ]
+  },
+  {
+   "id": "drones",
+   "when": {
+    "every": 100
+   },
+   "on": false,
+   "do": [
+    {
+     "ping": [
+      -230,
+      272
+     ]
+    },
+    {
+     "spawn": [
+      [
+       "unit_adm_skivanguard_radium_default",
+       -215,
+       275
+      ],
+      [
+       "unit_adm_electropriest_gauntlets_default",
+       -222,
+       268
+      ]
+     ],
+     "slot": 2,
+     "group": "drone",
+     "attack": [
+      -480,
+      300
+     ]
+    }
+   ]
+  },
+  {
+   "id": "gate_dead",
+   "when": {
+    "groupDead": "gate"
+   },
+   "on": false,
+   "do": [
+    {
+     "spawn": [
+      [
+       "unit_adm_kastelan_hvyphosphor",
+       -120,
+       280
+      ],
+      [
+       "unit_adm_kastelan_incencomb_default",
+       -110,
+       258
+      ],
+      [
+       "unit_adm_kastelan_hvyphosphor",
+       -132,
+       256
+      ],
+      [
+       "unit_adm_kastelan_incencomb_default",
+       -100,
+       276
+      ],
+      [
+       "unit_adm_kastelan_hvyphosphor",
+       -145,
+       272
+      ],
+      [
+       "unit_adm_kastelan_incencomb_default",
+       -90,
+       262
+      ]
+     ],
+     "slot": 2,
+     "group": "engines"
+    },
+    {
+     "wait": 4
+    },
+    {
+     "say": "first_turn"
+    },
+    {
+     "wait": 5
+    },
+    {
+     "possess": "tal1",
+     "slot": 2
+    },
+    {
+     "wait": 14
+    },
+    {
+     "say": "quiet"
+    }
+   ]
+  },
+  {
+   "id": "offered",
+   "when": {
+    "said": "quiet"
+   },
+   "do": [
+    {
+     "objective": "engines"
+    },
+    {
+     "objective": "quiet"
+    },
+    {
+     "on": "calm"
+    },
+    {
+     "on": "engines_dead"
+    },
+    {
+     "cue": "late"
+    }
+   ]
+  },
+  {
+   "id": "calm",
+   "when": {
+    "near": [
+     -190,
+     270
+    ],
+    "radius": 14,
+    "by": "ossian"
+   },
+   "on": false,
+   "do": [
+    {
+     "set": "quieted"
+    },
+    {
+     "campaignFlag": "gift2"
+    },
+    {
+     "off": "engines_dead"
+    },
+    {
+     "shake": 0.4,
+     "seconds": 2
+    },
+    {
+     "possess": "engines",
+     "slot": 1
+    },
+    {
+     "say": "quieted"
+    },
+    {
+     "set": "passage"
+    },
+    {
+     "wait": 3
+    },
+    {
+     "call": "onward"
+    }
+   ]
+  },
+  {
+   "id": "engines_dead",
+   "when": {
+    "groupDead": "engines"
+   },
+   "on": false,
+   "do": [
+    {
+     "off": "calm"
+    },
+    {
+     "set": "passage"
+    },
+    {
+     "wait": 2
+    },
+    {
+     "call": "onward"
+    }
+   ]
+  },
+  {
+   "id": "onward",
+   "when": {
+    "called": true
+   },
+   "do": [
+    {
+     "objective": "shaft"
+    },
+    {
+     "on": "shaft_dead"
+    },
+    {
+     "give": "Requisition",
+     "amount": 500
+    },
+    {
+     "give": "Power",
+     "amount": 250
+    },
+    {
+     "spawn": [
+      [
+       "unit_spm_dreadnoughtrdm_onsgatling_default",
+       -480,
+       330
+      ],
+      [
+       "unit_spm_eradic_meltarifle_default",
+       -486,
+       320
+      ]
+     ],
+     "slot": 1,
+     "group": "second"
+    },
+    {
+     "wait": 40
+    },
+    {
+     "say": "second_turn"
+    },
+    {
+     "wait": 4
+    },
+    {
+     "possess": "tal2",
+     "slot": 2
+    }
+   ]
+  },
+  {
+   "id": "shaft_dead",
+   "when": {
+    "groupDead": "shaft"
+   },
+   "on": false,
+   "do": [
+    {
+     "objective": "forge"
+    },
+    {
+     "bombard": [
+      [
+       104,
+       330
+      ],
+      [
+       120,
+       345
+      ],
+      [
+       96,
+       350
+      ],
+      [
+       130,
+       325
+      ]
+     ],
+     "every": 1,
+     "as": "laser",
+     "shake": 0.5
+    },
+    {
+     "say": "tal_stays"
+    },
+    {
+     "ai": true,
+     "slot": 2
+    }
+   ]
+  },
+  {
+   "id": "forge_dead",
+   "when": {
+    "hqLost": 2
+   },
+   "do": [
+    {
+     "off": "drones"
+    },
+    {
+     "wait": 3
+    },
+    {
+     "call": "end_a"
+    },
+    {
+     "call": "end_b"
+    }
+   ]
+  },
+  {
+   "id": "end_a",
+   "when": {
+    "called": true
+   },
+   "if": [
+    {
+     "flag": "quieted",
+     "is": false
+    }
+   ],
+   "do": [
+    {
+     "cue": "dusk"
+    },
+    {
+     "say": "under"
+    }
+   ]
+  },
+  {
+   "id": "end_b",
+   "when": {
+    "called": true
+   },
+   "if": [
+    {
+     "flag": "quieted"
+    }
+   ],
+   "do": [
+    {
+     "cue": "dusk"
+    },
+    {
+     "say": "under_gift"
+    }
+   ]
+  },
+  {
+   "id": "fin",
+   "when": {
+    "said": "under"
+   },
+   "do": [
+    {
+     "set": "won"
+    }
+   ]
+  },
+  {
+   "id": "fin2",
+   "when": {
+    "said": "under_gift"
+   },
+   "do": [
+    {
+     "set": "won"
+    }
+   ]
+  }
+ ],
+ "dialogs": {
+  "dig": {
+   "film": {
+    "sets": [
+     "dig"
+    ],
+    "shots": [
+     {
+      "t": 0,
+      "p": [
+       [
+        -46,
+        24,
+        -40
+       ],
+       [
+        -30,
+        17,
+        -44
+       ],
+       [
+        -12,
+        12,
+        -40
+       ]
+      ],
+      "l": [
+       [
+        0,
+        5,
+        4
+       ],
+       [
+        0,
+        5,
+        2
+       ],
+       [
+        0,
+        5,
+        0
+       ]
+      ],
+      "fov": [
+       46,
+       40
+      ],
+      "ease": 0.8
+     },
+     {
+      "t": 8,
+      "p": [
+       [
+        6.5,
+        1.1,
+        -17
+       ],
+       [
+        3.5,
+        1.4,
+        -17.5
+       ]
+      ],
+      "l": [
+       [
+        -3,
+        11,
+        6
+       ],
+       [
+        -2,
+        9,
+        6
+       ]
+      ],
+      "fov": [
+       52,
+       46
+      ]
+     },
+     {
+      "t": 14,
+      "p": [
+       [
+        3,
+        18.5,
+        3
+       ],
+       [
+        1,
+        17.5,
+        2
+       ]
+      ],
+      "l": [
+       [
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0
+       ]
+      ],
+      "fov": [
+       62,
+       50
+      ],
+      "roll": [
+       0,
+       24
+      ],
+      "ease": 0.4
+     },
+     {
+      "t": 25,
+      "p": [
+       [
+        0.109,
+        2.6,
+        -8.842
+       ],
+       [
+        -0.215,
+        2.6,
+        -9.15
+       ]
+      ],
+      "l": [
+       -1.6,
+       2.7,
+       -11.2
+      ],
+      "fov": 30,
+      "focus": -1,
+      "shake": 0.03
+     },
+     {
+      "t": 28,
+      "p": [
+       [
+        12,
+        2.6,
+        -13
+       ],
+       [
+        7.5,
+        2.8,
+        -15
+       ]
+      ],
+      "l": [
+       [
+        0,
+        2.4,
+        -9
+       ],
+       [
+        -0.4,
+        2.3,
+        -10
+       ]
+      ],
+      "fov": [
+       42,
+       36
+      ],
+      "focus": -1
+     },
+     {
+      "t": 36,
+      "p": [
+       [
+        -7,
+        0.9,
+        -5
+       ],
+       [
+        -5,
+        1.0,
+        -4
+       ]
+      ],
+      "l": [
+       [
+        0,
+        1,
+        2
+       ],
+       [
+        0,
+        1.5,
+        3
+       ]
+      ],
+      "fov": [
+       40,
+       36
+      ]
+     },
+     {
+      "t": 41,
+      "p": [
+       [
+        1.6,
+        2.6,
+        -7.0
+       ],
+       [
+        1.9,
+        2.6,
+        -7.7
+       ]
+      ],
+      "l": [
+       2.2,
+       2.7,
+       -9.6
+      ],
+      "fov": [
+       29,
+       25
+      ],
+      "focus": -1,
+      "shake": 0.03
+     },
+     {
+      "t": 47,
+      "p": [
+       [
+        -5,
+        2.2,
+        9
+       ],
+       [
+        -3.5,
+        2.4,
+        11
+       ]
+      ],
+      "l": [
+       [
+        3,
+        11,
+        33
+       ],
+       [
+        3,
+        15,
+        33
+       ]
+      ],
+      "fov": [
+       46,
+       40
+      ],
+      "shake": 0.02
+     },
+     {
+      "t": 54,
+      "p": [
+       [
+        -3.385,
+        3.0,
+        -11.084
+       ],
+       [
+        -3.062,
+        3.0,
+        -10.948
+       ]
+      ],
+      "l": [
+       2.2,
+       2.65,
+       -9.6
+      ],
+      "fov": 34,
+      "focus": -1,
+      "shake": 0.03
+     },
+     {
+      "t": 58,
+      "p": [
+       [
+        -1,
+        3.0,
+        -7
+       ],
+       [
+        -1.2,
+        2.8,
+        -8.2
+       ]
+      ],
+      "l": [
+       [
+        -1.6,
+        2.65,
+        -11.2
+       ],
+       [
+        -1.6,
+        2.7,
+        -11.2
+       ]
+      ],
+      "fov": [
+       32,
+       22
+      ],
+      "focus": -1,
+      "ease": 0.3
+     },
+     {
+      "t": 67,
+      "p": [
+       [
+        -3.8,
+        2.0,
+        -31
+       ],
+       [
+        -3.8,
+        6.5,
+        -26
+       ]
+      ],
+      "l": [
+       [
+        0,
+        5,
+        0
+       ],
+       [
+        0,
+        3,
+        0
+       ]
+      ],
+      "fov": [
+       42,
+       46
+      ],
+      "ease": 0.7
+     }
+    ],
+    "tracks": {
+     "black": [
+      [
+       0,
+       1
+      ],
+      [
+       3,
+       0
+      ],
+      [
+       77,
+       0
+      ],
+      [
+       78.8,
+       1
+      ]
+     ],
+     "look.ev": [
+      [
+       0,
+       8.7
+      ]
+     ],
+     "look.fog": [
+      [
+       0,
+       170
+      ]
+     ],
+     "look.fogcolor": [
+      [
+       0,
+       1,
+       0.86,
+       0.66
+      ]
+     ],
+     "look.sky": [
+      [
+       0,
+       -0.4
+      ]
+     ],
+     "look.ambient": [
+      [
+       0,
+       0.6
+      ]
+     ],
+     "look.bloom": [
+      [
+       0,
+       0.3
+      ]
+     ],
+     "look.sat": [
+      [
+       0,
+       2
+      ]
+     ],
+     "look.con": [
+      [
+       0,
+       16
+      ]
+     ],
+     "sun.power": [
+      [
+       0,
+       8200
+      ]
+     ],
+     "sun.temp": [
+      [
+       0,
+       4200
+      ]
+     ],
+     "sun.vol": [
+      [
+       0,
+       1.5
+      ]
+     ],
+     "sun.yaw": {
+      "lin": [
+       [
+        0,
+        205
+       ],
+       [
+        76,
+        236
+       ]
+      ]
+     },
+     "sun.high": {
+      "lin": [
+       [
+        0,
+        22
+       ],
+       [
+        76,
+        36
+       ]
+      ]
+     },
+     "dig.key.power": [
+      [
+       0,
+       14000
+      ]
+     ],
+     "dig.rim.power": [
+      [
+       0,
+       26000
+      ]
+     ],
+     "dig.dustbank.power": [
+      [
+       0,
+       1
+      ]
+     ],
+     "dig.seal.glass": [
+      [
+       0,
+       0
+      ],
+      [
+       42,
+       0
+      ],
+      [
+       44,
+       1.4
+      ],
+      [
+       47,
+       0.3
+      ],
+      [
+       58,
+       0.4
+      ],
+      [
+       59,
+       3
+      ],
+      [
+       67,
+       0.6
+      ]
+     ],
+     "dig.crane.y": [
+      [
+       0,
+       0
+      ]
+     ],
+     "dig.sparks.power": [
+      [
+       0,
+       0
+      ],
+      [
+       42,
+       0
+      ],
+      [
+       44,
+       0.8
+      ],
+      [
+       47,
+       0.2
+      ],
+      [
+       59,
+       1
+      ]
+     ]
+    },
+    "presets": [
+     [
+      0,
+      "Morning"
+     ]
+    ],
+    "length": 79
+   },
+   "lines": [
+    [
+     null,
+     "",
+     4
+    ],
+    [
+     "speaker_techpriest",
+     "Captain Vael. I am Enginseer Tal, of the part of this forge that still answers to its name.",
+     9
+    ],
+    [
+     null,
+     "",
+     1
+    ],
+    [
+     "speaker_techpriest",
+     "Kappa-Six dug for ore. Then, on the day your ships left dock, the shaft turned eleven degrees and they dug for nothing.",
+     10
+    ],
+    [
+     null,
+     "",
+     1
+    ],
+    [
+     "speaker_companymaster",
+     "They found nothing?",
+     3
+    ],
+    [
+     "speaker_techpriest",
+     "You misunderstand. It is what the reports say. One hundred and six pages. Depth: nothing. Mass: nothing. Object recovered: Nothing. With a capital letter, Captain.",
+     12
+    ],
+    [
+     null,
+     "",
+     2
+    ],
+    [
+     "speaker_chaplain",
+     "It is a name.",
+     3
+    ],
+    [
+     null,
+     "",
+     2
+    ],
+    [
+     "speaker_magosboss",
+     "Captain. We were instructed to lift it out. We are almost finished being instructed.",
+     7
+    ],
+    [
+     "speaker_companymaster",
+     "By whom, Magos?",
+     3
+    ],
+    [
+     null,
+     "",
+     1
+    ],
+    [
+     "speaker_magosboss",
+     "By you. The order carries your seal. It is dated tomorrow.",
+     6
+    ],
+    [
+     null,
+     "",
+     3
+    ],
+    [
+     "speaker_companymaster",
+     "Close the shaft. All of it. Bring the walls down if you have to.",
+     7
+    ],
+    [
+     null,
+     "",
+     2
+    ]
+   ],
+   "stay": false,
+   "calls": []
+  },
+  "quiet": {
+   "film": {
+    "sets": [
+     "sleepers"
+    ],
+    "shots": [
+     {
+      "t": 0,
+      "p": [
+       [
+        0,
+        7.5,
+        -20
+       ],
+       [
+        0,
+        3.4,
+        -11
+       ]
+      ],
+      "l": [
+       [
+        0,
+        3,
+        12
+       ],
+       [
+        0,
+        2.4,
+        14
+       ]
+      ],
+      "fov": [
+       40,
+       36
+      ],
+      "ease": 0.8
+     },
+     {
+      "t": 5,
+      "p": [
+       [
+        -1.6,
+        1.0,
+        20
+       ],
+       [
+        -1.0,
+        1.1,
+        17
+       ]
+      ],
+      "l": [
+       [
+        -4.6,
+        3.0,
+        12
+       ],
+       [
+        -4.4,
+        3.2,
+        12
+       ]
+      ],
+      "fov": [
+       48,
+       44
+      ]
+     },
+     {
+      "t": 12,
+      "p": [
+       [
+        -0.9,
+        1.6,
+        4.0
+       ],
+       [
+        -0.6,
+        1.6,
+        4.6
+       ]
+      ],
+      "l": [
+       0.0,
+       1.7,
+       7.0
+      ],
+      "fov": 30,
+      "focus": -1,
+      "shake": 0.03
+     },
+     {
+      "t": 18,
+      "p": [
+       [
+        -1.5,
+        1.3,
+        4.2
+       ],
+       [
+        -1.1,
+        1.4,
+        4.7
+       ]
+      ],
+      "l": [
+       [
+        -0.3,
+        1.35,
+        6.6
+       ],
+       [
+        -0.1,
+        1.6,
+        7
+       ]
+      ],
+      "fov": [
+       30,
+       27
+      ],
+      "focus": -1
+     },
+     {
+      "t": 29,
+      "p": [
+       [
+        0.5,
+        1.6,
+        5.2
+       ],
+       [
+        0.7,
+        1.6,
+        4.8
+       ]
+      ],
+      "l": [
+       1.2,
+       1.7,
+       2.6
+      ],
+      "fov": 30,
+      "focus": -1,
+      "shake": 0.03
+     },
+     {
+      "t": 33,
+      "p": [
+       [
+        0.5,
+        1.6,
+        4.6
+       ],
+       [
+        0.1,
+        1.6,
+        5.4
+       ]
+      ],
+      "l": [
+       0.0,
+       1.7,
+       7.0
+      ],
+      "fov": [
+       29,
+       25
+      ],
+      "focus": -1,
+      "shake": 0.03,
+      "ease": 0.3
+     },
+     {
+      "t": 45,
+      "p": [
+       [
+        0,
+        2.0,
+        27
+       ],
+       [
+        0,
+        2.4,
+        22
+       ]
+      ],
+      "l": [
+       [
+        0,
+        2.2,
+        7
+       ],
+       [
+        0,
+        2.2,
+        7
+       ]
+      ],
+      "fov": [
+       46,
+       40
+      ]
+     },
+     {
+      "t": 49,
+      "p": [
+       [
+        2.445,
+        2.0,
+        1.074
+       ],
+       [
+        2.353,
+        2.0,
+        1.412
+       ]
+      ],
+      "l": [
+       0,
+       1.65,
+       7
+      ],
+      "fov": 34,
+      "focus": -1,
+      "shake": 0.03
+     }
+    ],
+    "tracks": {
+     "black": [
+      [
+       0,
+       1
+      ],
+      [
+       2,
+       0
+      ],
+      [
+       62,
+       0
+      ],
+      [
+       63.8,
+       1
+      ]
+     ],
+     "look.ev": [
+      [
+       0,
+       5.2
+      ]
+     ],
+     "look.fog": [
+      [
+       0,
+       90
+      ]
+     ],
+     "look.fogcolor": [
+      [
+       0,
+       0.9,
+       0.92,
+       1
+      ]
+     ],
+     "look.sky": [
+      [
+       0,
+       -3
+      ]
+     ],
+     "look.ambient": [
+      [
+       0,
+       0.25
+      ]
+     ],
+     "look.vig": [
+      [
+       0,
+       0.36
+      ]
+     ],
+     "sun.power": [
+      [
+       0,
+       0
+      ]
+     ],
+     "sleepers.roof0.power": [
+      [
+       0,
+       26000
+      ],
+      [
+       45,
+       26000
+      ],
+      [
+       45.5,
+       5000
+      ],
+      [
+       49,
+       14000
+      ]
+     ],
+     "sleepers.roof12.power": [
+      [
+       0,
+       26000
+      ],
+      [
+       45,
+       26000
+      ],
+      [
+       45.5,
+       5000
+      ],
+      [
+       49,
+       14000
+      ]
+     ],
+     "sleepers.roof24.power": [
+      [
+       0,
+       26000
+      ],
+      [
+       45,
+       26000
+      ],
+      [
+       45.5,
+       5000
+      ],
+      [
+       49,
+       14000
+      ]
+     ],
+     "sleepers.eye0.power": [
+      [
+       0,
+       0
+      ],
+      [
+       45.2,
+       0
+      ],
+      [
+       45.5,
+       2600
+      ],
+      [
+       55,
+       900
+      ]
+     ],
+     "sleepers.eye1.power": [
+      [
+       0,
+       0
+      ],
+      [
+       45.45,
+       0
+      ],
+      [
+       45.75,
+       2600
+      ],
+      [
+       55,
+       900
+      ]
+     ],
+     "sleepers.eye2.power": [
+      [
+       0,
+       0
+      ],
+      [
+       45.7,
+       0
+      ],
+      [
+       46.0,
+       2600
+      ],
+      [
+       55,
+       900
+      ]
+     ],
+     "sleepers.eye3.power": [
+      [
+       0,
+       0
+      ],
+      [
+       45.95,
+       0
+      ],
+      [
+       46.25,
+       2600
+      ],
+      [
+       55,
+       900
+      ]
+     ],
+     "sleepers.eye4.power": [
+      [
+       0,
+       0
+      ],
+      [
+       46.2,
+       0
+      ],
+      [
+       46.5,
+       2600
+      ],
+      [
+       55,
+       900
+      ]
+     ],
+     "sleepers.eye5.power": [
+      [
+       0,
+       0
+      ],
+      [
+       46.45,
+       0
+      ],
+      [
+       46.75,
+       2600
+      ],
+      [
+       55,
+       900
+      ]
+     ],
+     "sleepers.key.power": [
+      [
+       0,
+       1700
+      ]
+     ],
+     "sleepers.hand.power": [
+      [
+       0,
+       0
+      ],
+      [
+       18,
+       0
+      ],
+      [
+       20,
+       420
+      ],
+      [
+       45,
+       700
+      ],
+      [
+       45.3,
+       2400
+      ],
+      [
+       49,
+       600
+      ]
+     ],
+     "sleepers.motes.power": [
+      [
+       0,
+       0
+      ],
+      [
+       18,
+       0.2
+      ],
+      [
+       45,
+       1
+      ]
+     ]
+    },
+    "presets": [
+     [
+      0,
+      "Afternoon"
+     ]
+    ],
+    "hits": [
+     [
+      45.2,
+      0.5,
+      0.6
+     ]
+    ],
+    "length": 64
+   },
+   "lines": [
+    [
+     null,
+     "",
+     3
+    ],
+    [
+     "speaker_companymaster",
+     "Six engines. If they wake while we are in this passage, none of us leaves it.",
+     8
+    ],
+    [
+     null,
+     "",
+     1
+    ],
+    [
+     "speaker_chaplain",
+     "They will not wake against us.",
+     4
+    ],
+    [
+     null,
+     "",
+     2
+    ],
+    [
+     "speaker_chaplain",
+     "I took a piece of the stone from the crypt. I meant to tell you. I found I kept meaning to.",
+     10
+    ],
+    [
+     null,
+     "",
+     1
+    ],
+    [
+     "speaker_companymaster",
+     "Put it down, Ossian.",
+     3
+    ],
+    [
+     null,
+     "",
+     1
+    ],
+    [
+     "speaker_chaplain",
+     "It is quiet, Captain. That is all it is. You have not heard quiet since you were a boy. I could give them some.",
+     11
+    ],
+    [
+     null,
+     "",
+     1
+    ],
+    [
+     "speaker_voices",
+     "...two...",
+     3
+    ],
+    [
+     null,
+     "",
+     1
+    ],
+    [
+     "speaker_chaplain",
+     "Say no, and we fight them. I will not argue. I only want you to have been asked.",
+     9
+    ],
+    [
+     null,
+     "",
+     3
+    ]
+   ],
+   "stay": false,
+   "calls": []
+  },
+  "under": {
+   "film": {
+    "sets": [
+     "dig"
+    ],
+    "shots": [
+     {
+      "t": 0,
+      "p": [
+       [
+        -4.4,
+        2.2,
+        -40
+       ],
+       [
+        -4.0,
+        2.6,
+        -29
+       ]
+      ],
+      "l": [
+       [
+        -0.6,
+        8,
+        0
+       ],
+       [
+        -0.4,
+        8.5,
+        4
+       ]
+      ],
+      "fov": [
+       34,
+       32
+      ],
+      "ease": 0.6,
+      "shake": 0.02
+     },
+     {
+      "t": 8,
+      "p": [
+       [
+        -16,
+        5.5,
+        -9
+       ],
+       [
+        -13,
+        6.5,
+        -4
+       ]
+      ],
+      "l": [
+       [
+        2,
+        1,
+        -4
+       ],
+       [
+        2,
+        1,
+        0
+       ]
+      ],
+      "fov": [
+       46,
+       42
+      ]
+     },
+     {
+      "t": 15,
+      "p": [
+       [
+        0.169,
+        2.6,
+        -8.971
+       ],
+       [
+        -0.156,
+        2.6,
+        -9.278
+       ]
+      ],
+      "l": [
+       -1.6,
+       2.7,
+       -11.2
+      ],
+      "fov": 30,
+      "focus": -1,
+      "shake": 0.03
+     },
+     {
+      "t": 20,
+      "p": [
+       [
+        0,
+        1.9,
+        -5.5
+       ],
+       [
+        0,
+        1.5,
+        2
+       ]
+      ],
+      "l": [
+       [
+        0,
+        0.4,
+        2
+       ],
+       [
+        0,
+        0.5,
+        9
+       ]
+      ],
+      "fov": [
+       52,
+       46
+      ],
+      "ease": 0.4
+     },
+     {
+      "t": 31,
+      "p": [
+       [
+        9,
+        14,
+        -14
+       ],
+       [
+        0,
+        19,
+        -2
+       ]
+      ],
+      "l": [
+       [
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0
+       ]
+      ],
+      "fov": [
+       48,
+       56
+      ],
+      "roll": [
+       0,
+       40
+      ],
+      "ease": 0.8
+     },
+     {
+      "t": 40,
+      "p": [
+       [
+        3.0,
+        2.6,
+        -6.7
+       ],
+       [
+        2.6,
+        2.6,
+        -7.5
+       ]
+      ],
+      "l": [
+       2.2,
+       2.7,
+       -9.6
+      ],
+      "fov": [
+       28,
+       25
+      ],
+      "focus": -1,
+      "shake": 0.03
+     },
+     {
+      "t": 49,
+      "p": [
+       [
+        3.854,
+        3.0,
+        -9.663
+       ],
+       [
+        3.532,
+        3.0,
+        -9.799
+       ]
+      ],
+      "l": [
+       -1.6,
+       2.65,
+       -11.2
+      ],
+      "fov": 34,
+      "focus": -1,
+      "shake": 0.03
+     },
+     {
+      "t": 53,
+      "p": [
+       [
+        1.5,
+        2.6,
+        -7.4
+       ],
+       [
+        1.8,
+        2.6,
+        -7.9
+       ]
+      ],
+      "l": [
+       2.2,
+       2.7,
+       -9.6
+      ],
+      "fov": [
+       27,
+       24
+      ],
+      "focus": -1,
+      "shake": 0.03
+     },
+     {
+      "t": 59,
+      "p": [
+       [
+        0,
+        2.4,
+        -16
+       ],
+       [
+        0,
+        2.2,
+        -13
+       ],
+       [
+        0,
+        8,
+        -6
+       ]
+      ],
+      "l": [
+       [
+        0,
+        4,
+        0
+       ],
+       [
+        0,
+        2,
+        0
+       ],
+       [
+        0,
+        0,
+        1
+       ]
+      ],
+      "fov": [
+       40,
+       54
+      ],
+      "ease": 0.9
+     }
+    ],
+    "tracks": {
+     "black": [
+      [
+       0,
+       1
+      ],
+      [
+       3,
+       0
+      ],
+      [
+       69,
+       0
+      ],
+      [
+       71.8,
+       1
+      ]
+     ],
+     "look.fog": [
+      [
+       0,
+       95
+      ]
+     ],
+     "look.fogcolor": [
+      [
+       0,
+       1,
+       0.72,
+       0.45
+      ]
+     ],
+     "look.sky": [
+      [
+       0,
+       -0.6
+      ]
+     ],
+     "look.ambient": [
+      [
+       0,
+       0.45
+      ]
+     ],
+     "look.bloom": [
+      [
+       0,
+       0.36
+      ]
+     ],
+     "look.con": [
+      [
+       0,
+       18
+      ]
+     ],
+     "sun.yaw": [
+      [
+       0,
+       180
+      ]
+     ],
+     "sun.vol": [
+      [
+       0,
+       1.8
+      ]
+     ],
+     "look.ev": [
+      [
+       0,
+       8.6
+      ],
+      [
+       41,
+       7.6
+      ],
+      [
+       61,
+       6.4
+      ]
+     ],
+     "look.sat": [
+      [
+       0,
+       8
+      ],
+      [
+       61,
+       14
+      ]
+     ],
+     "sun.high": {
+      "lin": [
+       [
+        0,
+        9
+       ],
+       [
+        69,
+        1.5
+       ]
+      ]
+     },
+     "sun.power": [
+      [
+       0,
+       7600
+      ],
+      [
+       41,
+       4600
+      ],
+      [
+       61,
+       700
+      ]
+     ],
+     "sun.temp": [
+      [
+       0,
+       2900
+      ],
+      [
+       61,
+       1900
+      ]
+     ],
+     "dig.mast0.power": [
+      [
+       0,
+       0
+      ],
+      [
+       15.0,
+       0
+      ],
+      [
+       15.3,
+       130000
+      ],
+      [
+       60.8,
+       130000
+      ],
+      [
+       61.0,
+       0
+      ]
+     ],
+     "dig.mast1.power": [
+      [
+       0,
+       0
+      ],
+      [
+       15.7,
+       0
+      ],
+      [
+       16.0,
+       130000
+      ],
+      [
+       60.8,
+       130000
+      ],
+      [
+       61.12,
+       0
+      ]
+     ],
+     "dig.mast2.power": [
+      [
+       0,
+       0
+      ],
+      [
+       16.4,
+       0
+      ],
+      [
+       16.7,
+       130000
+      ],
+      [
+       60.8,
+       130000
+      ],
+      [
+       61.24,
+       0
+      ]
+     ],
+     "dig.mast3.power": [
+      [
+       0,
+       0
+      ],
+      [
+       17.1,
+       0
+      ],
+      [
+       17.400000000000002,
+       130000
+      ],
+      [
+       60.8,
+       130000
+      ],
+      [
+       61.36,
+       0
+      ]
+     ],
+     "dig.mast4.power": [
+      [
+       0,
+       0
+      ],
+      [
+       17.8,
+       0
+      ],
+      [
+       18.1,
+       130000
+      ],
+      [
+       60.8,
+       130000
+      ],
+      [
+       61.48,
+       0
+      ]
+     ],
+     "dig.mast5.power": [
+      [
+       0,
+       0
+      ],
+      [
+       18.5,
+       0
+      ],
+      [
+       18.8,
+       130000
+      ],
+      [
+       60.8,
+       130000
+      ],
+      [
+       61.6,
+       0
+      ]
+     ],
+     "dig.key.power": [
+      [
+       0,
+       9000
+      ],
+      [
+       61,
+       3000
+      ]
+     ],
+     "dig.rim.power": [
+      [
+       0,
+       22000
+      ],
+      [
+       61,
+       7000
+      ]
+     ],
+     "dig.seal.glass": [
+      [
+       0,
+       0.1
+      ],
+      [
+       20,
+       0.5
+      ],
+      [
+       31,
+       1.6
+      ],
+      [
+       41,
+       1
+      ],
+      [
+       61,
+       1.4
+      ],
+      [
+       62,
+       7
+      ],
+      [
+       66,
+       4
+      ]
+     ],
+     "dig.eye.power": [
+      [
+       0,
+       0
+      ],
+      [
+       61,
+       0
+      ],
+      [
+       64,
+       3
+      ]
+     ],
+     "dig.up.power": [
+      [
+       0,
+       0
+      ],
+      [
+       61,
+       0
+      ],
+      [
+       62,
+       42000
+      ]
+     ],
+     "dig.under.power": [
+      [
+       0,
+       0
+      ],
+      [
+       31,
+       700
+      ],
+      [
+       61,
+       1200
+      ],
+      [
+       62,
+       9000
+      ]
+     ],
+     "dig.sparks.power": [
+      [
+       0,
+       0
+      ],
+      [
+       31,
+       0.5
+      ],
+      [
+       62,
+       1.4
+      ]
+     ],
+     "dig.bolts.power": [
+      [
+       0,
+       0
+      ],
+      [
+       61,
+       0
+      ],
+      [
+       62,
+       1
+      ]
+     ],
+     "dig.ob15.glass": [
+      [
+       0,
+       0
+      ],
+      [
+       61.5,
+       0
+      ],
+      [
+       61.9,
+       6
+      ]
+     ],
+     "dig.ob75.glass": [
+      [
+       0,
+       0
+      ],
+      [
+       61.9,
+       0
+      ],
+      [
+       62.3,
+       6
+      ]
+     ],
+     "dig.ob135.glass": [
+      [
+       0,
+       0
+      ],
+      [
+       62.3,
+       0
+      ],
+      [
+       62.699999999999996,
+       6
+      ]
+     ],
+     "dig.ob195.glass": [
+      [
+       0,
+       0
+      ],
+      [
+       62.7,
+       0
+      ],
+      [
+       63.1,
+       6
+      ]
+     ],
+     "dig.ob255.glass": [
+      [
+       0,
+       0
+      ],
+      [
+       63.1,
+       0
+      ],
+      [
+       63.5,
+       6
+      ]
+     ],
+     "dig.ob315.glass": [
+      [
+       0,
+       0
+      ],
+      [
+       63.5,
+       0
+      ],
+      [
+       63.9,
+       6
+      ]
+     ]
+    },
+    "presets": [
+     [
+      0,
+      "Dusk"
+     ]
+    ],
+    "hits": [
+     [
+      61.3,
+      0.8,
+      1.2
+     ]
+    ],
+    "length": 72
+   },
+   "lines": [
+    [
+     null,
+     "",
+     4
+    ],
+    [
+     "speaker_techpriest",
+     "The last shaft is closed, Captain. I sent a probe down the side before it fell. I wanted one honest measurement.",
+     10
+    ],
+    [
+     null,
+     "",
+     1
+    ],
+    [
+     "speaker_companymaster",
+     "Tell me it is a tomb.",
+     4
+    ],
+    [
+     null,
+     "",
+     1
+    ],
+    [
+     "speaker_techpriest",
+     "The carving is on the wrong face. The hinges, the wards, the warnings. They are all on the underneath.",
+     9
+    ],
+    [
+     null,
+     "",
+     2
+    ],
+    [
+     "speaker_techpriest",
+     "It is a lid, Captain. But we are not standing on top of it.",
+     7
+    ],
+    [
+     null,
+     "",
+     3
+    ],
+    [
+     "speaker_chaplain",
+     "We are the thing it was meant to keep in.",
+     6
+    ],
+    [
+     null,
+     "",
+     2
+    ],
+    [
+     "speaker_companymaster",
+     "Who told you that?",
+     3
+    ],
+    [
+     null,
+     "",
+     2
+    ],
+    [
+     "speaker_chaplain",
+     "No one. I must have read it.",
+     4
+    ],
+    [
+     null,
+     "",
+     3
+    ],
+    [
+     "speaker_voices",
+     "...soon...",
+     4
+    ],
+    [
+     null,
+     "",
+     4
+    ]
+   ],
+   "stay": true,
+   "calls": []
+  },
+  "under_gift": {
+   "film": {
+    "sets": [
+     "dig"
+    ],
+    "shots": [
+     {
+      "t": 0,
+      "p": [
+       [
+        -4.4,
+        2.2,
+        -40
+       ],
+       [
+        -4.0,
+        2.6,
+        -29
+       ]
+      ],
+      "l": [
+       [
+        -0.6,
+        8,
+        0
+       ],
+       [
+        -0.4,
+        8.5,
+        4
+       ]
+      ],
+      "fov": [
+       34,
+       32
+      ],
+      "ease": 0.6,
+      "shake": 0.02
+     },
+     {
+      "t": 8,
+      "p": [
+       [
+        -16,
+        5.5,
+        -9
+       ],
+       [
+        -13,
+        6.5,
+        -4
+       ]
+      ],
+      "l": [
+       [
+        2,
+        1,
+        -4
+       ],
+       [
+        2,
+        1,
+        0
+       ]
+      ],
+      "fov": [
+       46,
+       42
+      ]
+     },
+     {
+      "t": 15,
+      "p": [
+       [
+        0.169,
+        2.6,
+        -8.971
+       ],
+       [
+        -0.156,
+        2.6,
+        -9.278
+       ]
+      ],
+      "l": [
+       -1.6,
+       2.7,
+       -11.2
+      ],
+      "fov": 30,
+      "focus": -1,
+      "shake": 0.03
+     },
+     {
+      "t": 20,
+      "p": [
+       [
+        0,
+        1.9,
+        -5.5
+       ],
+       [
+        0,
+        1.5,
+        2
+       ]
+      ],
+      "l": [
+       [
+        0,
+        0.4,
+        2
+       ],
+       [
+        0,
+        0.5,
+        9
+       ]
+      ],
+      "fov": [
+       52,
+       46
+      ],
+      "ease": 0.4
+     },
+     {
+      "t": 31,
+      "p": [
+       [
+        9,
+        14,
+        -14
+       ],
+       [
+        0,
+        19,
+        -2
+       ]
+      ],
+      "l": [
+       [
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0
+       ]
+      ],
+      "fov": [
+       48,
+       56
+      ],
+      "roll": [
+       0,
+       40
+      ],
+      "ease": 0.8
+     },
+     {
+      "t": 40,
+      "p": [
+       [
+        3.0,
+        2.6,
+        -6.7
+       ],
+       [
+        2.6,
+        2.6,
+        -7.5
+       ]
+      ],
+      "l": [
+       2.2,
+       2.7,
+       -9.6
+      ],
+      "fov": [
+       28,
+       25
+      ],
+      "focus": -1,
+      "shake": 0.03
+     },
+     {
+      "t": 49,
+      "p": [
+       [
+        3.854,
+        3.0,
+        -9.663
+       ],
+       [
+        3.532,
+        3.0,
+        -9.799
+       ]
+      ],
+      "l": [
+       -1.6,
+       2.65,
+       -11.2
+      ],
+      "fov": 34,
+      "focus": -1,
+      "shake": 0.03
+     },
+     {
+      "t": 53,
+      "p": [
+       [
+        1.5,
+        2.6,
+        -7.4
+       ],
+       [
+        1.8,
+        2.6,
+        -7.9
+       ]
+      ],
+      "l": [
+       2.2,
+       2.7,
+       -9.6
+      ],
+      "fov": [
+       27,
+       24
+      ],
+      "focus": -1,
+      "shake": 0.03
+     },
+     {
+      "t": 62,
+      "p": [
+       [
+        0,
+        2.4,
+        -16
+       ],
+       [
+        0,
+        2.2,
+        -13
+       ],
+       [
+        0,
+        8,
+        -6
+       ]
+      ],
+      "l": [
+       [
+        0,
+        4,
+        0
+       ],
+       [
+        0,
+        2,
+        0
+       ],
+       [
+        0,
+        0,
+        1
+       ]
+      ],
+      "fov": [
+       40,
+       54
+      ],
+      "ease": 0.9
+     }
+    ],
+    "tracks": {
+     "black": [
+      [
+       0,
+       1
+      ],
+      [
+       3,
+       0
+      ],
+      [
+       72,
+       0
+      ],
+      [
+       74.8,
+       1
+      ]
+     ],
+     "look.fog": [
+      [
+       0,
+       95
+      ]
+     ],
+     "look.fogcolor": [
+      [
+       0,
+       1,
+       0.72,
+       0.45
+      ]
+     ],
+     "look.sky": [
+      [
+       0,
+       -0.6
+      ]
+     ],
+     "look.ambient": [
+      [
+       0,
+       0.45
+      ]
+     ],
+     "look.bloom": [
+      [
+       0,
+       0.36
+      ]
+     ],
+     "look.con": [
+      [
+       0,
+       18
+      ]
+     ],
+     "sun.yaw": [
+      [
+       0,
+       180
+      ]
+     ],
+     "sun.vol": [
+      [
+       0,
+       1.8
+      ]
+     ],
+     "look.ev": [
+      [
+       0,
+       8.6
+      ],
+      [
+       41,
+       7.6
+      ],
+      [
+       64,
+       6.4
+      ]
+     ],
+     "look.sat": [
+      [
+       0,
+       8
+      ],
+      [
+       64,
+       14
+      ]
+     ],
+     "sun.high": {
+      "lin": [
+       [
+        0,
+        9
+       ],
+       [
+        72,
+        1.5
+       ]
+      ]
+     },
+     "sun.power": [
+      [
+       0,
+       7600
+      ],
+      [
+       41,
+       4600
+      ],
+      [
+       64,
+       700
+      ]
+     ],
+     "sun.temp": [
+      [
+       0,
+       2900
+      ],
+      [
+       64,
+       1900
+      ]
+     ],
+     "dig.mast0.power": [
+      [
+       0,
+       0
+      ],
+      [
+       15.0,
+       0
+      ],
+      [
+       15.3,
+       130000
+      ],
+      [
+       63.8,
+       130000
+      ],
+      [
+       64.0,
+       0
+      ]
+     ],
+     "dig.mast1.power": [
+      [
+       0,
+       0
+      ],
+      [
+       15.7,
+       0
+      ],
+      [
+       16.0,
+       130000
+      ],
+      [
+       63.8,
+       130000
+      ],
+      [
+       64.12,
+       0
+      ]
+     ],
+     "dig.mast2.power": [
+      [
+       0,
+       0
+      ],
+      [
+       16.4,
+       0
+      ],
+      [
+       16.7,
+       130000
+      ],
+      [
+       63.8,
+       130000
+      ],
+      [
+       64.24,
+       0
+      ]
+     ],
+     "dig.mast3.power": [
+      [
+       0,
+       0
+      ],
+      [
+       17.1,
+       0
+      ],
+      [
+       17.400000000000002,
+       130000
+      ],
+      [
+       63.8,
+       130000
+      ],
+      [
+       64.36,
+       0
+      ]
+     ],
+     "dig.mast4.power": [
+      [
+       0,
+       0
+      ],
+      [
+       17.8,
+       0
+      ],
+      [
+       18.1,
+       130000
+      ],
+      [
+       63.8,
+       130000
+      ],
+      [
+       64.48,
+       0
+      ]
+     ],
+     "dig.mast5.power": [
+      [
+       0,
+       0
+      ],
+      [
+       18.5,
+       0
+      ],
+      [
+       18.8,
+       130000
+      ],
+      [
+       63.8,
+       130000
+      ],
+      [
+       64.6,
+       0
+      ]
+     ],
+     "dig.key.power": [
+      [
+       0,
+       9000
+      ],
+      [
+       64,
+       3000
+      ]
+     ],
+     "dig.rim.power": [
+      [
+       0,
+       22000
+      ],
+      [
+       64,
+       7000
+      ]
+     ],
+     "dig.seal.glass": [
+      [
+       0,
+       0.1
+      ],
+      [
+       20,
+       0.5
+      ],
+      [
+       31,
+       1.6
+      ],
+      [
+       41,
+       1
+      ],
+      [
+       64,
+       1.4
+      ],
+      [
+       65,
+       7
+      ],
+      [
+       69,
+       4
+      ]
+     ],
+     "dig.eye.power": [
+      [
+       0,
+       0
+      ],
+      [
+       64,
+       0
+      ],
+      [
+       67,
+       3
+      ]
+     ],
+     "dig.up.power": [
+      [
+       0,
+       0
+      ],
+      [
+       64,
+       0
+      ],
+      [
+       65,
+       42000
+      ]
+     ],
+     "dig.under.power": [
+      [
+       0,
+       0
+      ],
+      [
+       31,
+       700
+      ],
+      [
+       64,
+       1200
+      ],
+      [
+       65,
+       9000
+      ]
+     ],
+     "dig.sparks.power": [
+      [
+       0,
+       0
+      ],
+      [
+       31,
+       0.5
+      ],
+      [
+       65,
+       1.4
+      ]
+     ],
+     "dig.bolts.power": [
+      [
+       0,
+       0
+      ],
+      [
+       64,
+       0
+      ],
+      [
+       65,
+       1
+      ]
+     ],
+     "dig.ob15.glass": [
+      [
+       0,
+       0
+      ],
+      [
+       64.5,
+       0
+      ],
+      [
+       64.9,
+       6
+      ]
+     ],
+     "dig.ob75.glass": [
+      [
+       0,
+       0
+      ],
+      [
+       64.9,
+       0
+      ],
+      [
+       65.30000000000001,
+       6
+      ]
+     ],
+     "dig.ob135.glass": [
+      [
+       0,
+       0
+      ],
+      [
+       65.3,
+       0
+      ],
+      [
+       65.7,
+       6
+      ]
+     ],
+     "dig.ob195.glass": [
+      [
+       0,
+       0
+      ],
+      [
+       65.7,
+       0
+      ],
+      [
+       66.10000000000001,
+       6
+      ]
+     ],
+     "dig.ob255.glass": [
+      [
+       0,
+       0
+      ],
+      [
+       66.1,
+       0
+      ],
+      [
+       66.5,
+       6
+      ]
+     ],
+     "dig.ob315.glass": [
+      [
+       0,
+       0
+      ],
+      [
+       66.5,
+       0
+      ],
+      [
+       66.9,
+       6
+      ]
+     ]
+    },
+    "presets": [
+     [
+      0,
+      "Dusk"
+     ]
+    ],
+    "hits": [
+     [
+      64.3,
+      0.8,
+      1.2
+     ]
+    ],
+    "length": 75
+   },
+   "lines": [
+    [
+     null,
+     "",
+     4
+    ],
+    [
+     "speaker_techpriest",
+     "The last shaft is closed, Captain. I sent a probe down the side before it fell. I wanted one honest measurement.",
+     10
+    ],
+    [
+     null,
+     "",
+     1
+    ],
+    [
+     "speaker_companymaster",
+     "Tell me it is a tomb.",
+     4
+    ],
+    [
+     null,
+     "",
+     1
+    ],
+    [
+     "speaker_techpriest",
+     "The carving is on the wrong face. The hinges, the wards, the warnings. They are all on the underneath.",
+     9
+    ],
+    [
+     null,
+     "",
+     2
+    ],
+    [
+     "speaker_techpriest",
+     "It is a lid, Captain. But we are not standing on top of it.",
+     7
+    ],
+    [
+     null,
+     "",
+     3
+    ],
+    [
+     "speaker_chaplain",
+     "We are the thing it was meant to keep in.",
+     6
+    ],
+    [
+     null,
+     "",
+     2
+    ],
+    [
+     "speaker_companymaster",
+     "Who told you that?",
+     3
+    ],
+    [
+     null,
+     "",
+     2
+    ],
+    [
+     "speaker_chaplain",
+     "The engines did. They dream, you know. I had no idea that they dreamed.",
+     7
+    ],
+    [
+     null,
+     "",
+     3
+    ],
+    [
+     "speaker_voices",
+     "...soon...",
+     4
+    ],
+    [
+     null,
+     "",
+     4
+    ]
+   ],
+   "stay": true,
+   "calls": []
+  },
+  "first_turn": {
+   "lines": [
+    [
+     "speaker_techpriest",
+     "Maniple Three, hold your line. Maniple Three. Why are you turning round?",
+     5
+    ],
+    [
+     "speaker_magosboss",
+     "They have received a better instruction.",
+     3
+    ]
+   ]
+  },
+  "quieted": {
+   "lines": [
+    [
+     "speaker_voices",
+     "...two...",
+     3
+    ],
+    [
+     "speaker_techpriest",
+     "The engines are reporting to you, Captain. I did not authorise that. I do not know who did.",
+     6
+    ]
+   ]
+  },
+  "second_turn": {
+   "lines": [
+    [
+     "speaker_techpriest",
+     "Captain, I am losing them in order of rank. It is reading the lists from the bottom.",
+     5
+    ],
+    [
+     "speaker_companymaster",
+     "Where are you on the list, Enginseer?",
+     3
+    ],
+    [
+     "speaker_techpriest",
+     "Near the top. It is a great comfort.",
+     4
+    ]
+   ]
+  },
+  "tal_stays": {
+   "lines": [
+    [
+     "speaker_techpriest",
+     "The shaft is closing. I have deleted my name from every list I can reach. Finish the forge, Captain, while I am still nobody.",
+     8
+    ]
+   ]
+  }
+ },
+ "testPlay": [
+  {
+   "id": "t1",
+   "when": {
+    "said": "dig"
+   },
+   "do": [
+    {
+     "spawn": [
+      [
+       "unit_spm_dreadnoughtrdm_onsgatling_default",
+       -470,
+       300
+      ],
+      [
+       "unit_spm_dreadnoughtrdm_onsgatling_default",
+       -476,
+       292
+      ],
+      [
+       "unit_spm_eradic_meltarifle_default",
+       -470,
+       286
+      ],
+      [
+       "unit_spm_dreadnoughtrdm_onsgatling_default",
+       -482,
+       286
+      ],
+      [
+       "unit_spm_dreadnoughtrdm_onsgatling_default",
+       -464,
+       292
+      ]
+     ],
+     "slot": 1,
+     "group": "tp",
+     "attack": [
+      -275,
+      272
+     ]
+    }
+   ]
+  },
+  {
+   "id": "t2",
+   "when": {
+    "said": "quiet"
+   },
+   "do": [
+    {
+     "spawn": [
+      [
+       "unit_spm_dreadnoughtrdm_onsgatling_default",
+       -250,
+       275
+      ],
+      [
+       "unit_spm_dreadnoughtrdm_onsgatling_default",
+       -258,
+       268
+      ],
+      [
+       "unit_spm_eradic_meltarifle_default",
+       -262,
+       275
+      ],
+      [
+       "unit_spm_dreadnoughtrdm_onsgatling_default",
+       -266,
+       268
+      ],
+      [
+       "unit_spm_dreadnoughtrdm_onsgatling_default",
+       -255,
+       285
+      ]
+     ],
+     "slot": 1,
+     "group": "tq",
+     "attack": [
+      -120,
+      268
+     ]
+    },
+    {
+     "wait": 60
+    },
+    {
+     "order": "tq",
+     "attack": [
+      112,
+      330
+     ]
+    },
+    {
+     "order": "tp",
+     "attack": [
+      112,
+      330
+     ]
+    },
+    {
+     "on": "t4"
+    }
+   ]
+  },
+  {
+   "id": "t4",
+   "when": {
+    "every": 45
+   },
+   "on": false,
+   "do": [
+    {
+     "spawn": [
+      [
+       "unit_spm_dreadnoughtrdm_onsgatling_default",
+       60,
+       275
+      ],
+      [
+       "unit_spm_dreadnoughtrdm_onsgatling_default",
+       50,
+       268
+      ],
+      [
+       "unit_spm_eradic_meltarifle_default",
+       40,
+       275
+      ]
+     ],
+     "slot": 1,
+     "group": "tr",
+     "attack": [
+      112,
+      330
+     ]
+    }
+   ]
+  },
+  {
+   "id": "t5",
+   "when": {
+    "said": "tal_stays"
+   },
+   "do": [
+    {
+     "off": "t4"
+    },
+    {
+     "order": "tr",
+     "attack": [
+      -94,
+      505
+     ]
+    },
+    {
+     "order": "tq",
+     "attack": [
+      -94,
+      505
+     ]
+    },
+    {
+     "on": "t6"
+    }
+   ]
+  },
+  {
+   "id": "t6",
+   "when": {
+    "every": 40
+   },
+   "on": false,
+   "do": [
+    {
+     "spawn": [
+      [
+       "unit_spm_dreadnoughtrdm_onsgatling_default",
+       40,
+       465
+      ],
+      [
+       "unit_spm_dreadnoughtrdm_onsgatling_default",
+       50,
+       470
+      ],
+      [
+       "unit_spm_eradic_meltarifle_default",
+       45,
+       460
+      ]
+     ],
+     "slot": 1,
+     "group": "ts",
+     "attack": [
+      -94,
+      505
+     ]
+    }
+   ]
+  }
+ ]
+}

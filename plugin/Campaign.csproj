@@ -36,6 +36,7 @@
     <Reference Include="$(RefDir)/interop/Dow4.Application.Interface.dll" Private="false" />
     <Reference Include="$(RefDir)/interop/UnityEngine.CoreModule.dll" Private="false" />
     <Reference Include="$(RefDir)/interop/Dow4.Lighting.dll" Private="false" />
+    <Reference Include="$(RefDir)/interop/KingArt.RTSCamera.Public.dll" Private="false" />
     <Reference Include="$(RefDir)/interop/KingArt.Lights.Public.dll" Private="false" />
     <Reference Include="$(RefDir)/interop/Unity.RenderPipelines.Core.Runtime.dll" Private="false" />
     <Reference Include="$(RefDir)/interop/Unity.RenderPipelines.HighDefinition.Runtime.dll" Private="false" />
