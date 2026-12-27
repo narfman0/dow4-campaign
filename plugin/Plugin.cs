@@ -28,13 +28,15 @@ namespace DoW4Campaign
             L = Log;
             var home = Path.GetDirectoryName(typeof(Plugin).Assembly.Location);
             Campaigns.Read(Path.Combine(home, "campaigns"));
+            var h = new Harmony("narfman0.dow4.campaign");
+            Stage.Read(Path.Combine(Paths.PluginPath, "DoW4CustomMaps", "maps"));
+            Stage.Arm(h);
             if (Campaigns.All.Count == 0)
             {
-                L.LogInfo("No campaigns found; nothing to do.");
+                L.LogInfo("No campaigns found.");
                 return;
             }
 
-            var h = new Harmony("narfman0.dow4.campaign");
             // the manager calls this at the end of its start-up, with the game's campaigns loaded and none restored yet
             h.Patch(AccessTools.Method(typeof(CampaignManager), "RestoreLatestCampaignState"),
                 prefix: new HarmonyMethod(typeof(Campaigns), nameof(Campaigns.Add)));

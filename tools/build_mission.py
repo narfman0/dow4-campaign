@@ -15,6 +15,7 @@ Spec:
   id, canvas, title, description
   keepUnits      keep the canvas's starting units: {"1": true, "2": false}
   removeActions  SUIDs of starting actions of the canvas to leave out
+  clearSlots     [3]: players of the canvas that start with nothing at all
   groups         {name: [SUIDs of starting actions of the canvas]}: buildings or units to watch or order
   resources      {"Requisition": n, ...} overrides of the starting resources
   objectives     [{id, text, level: primary|secondary, start: bool, win: bool, at: [x, y] (map marker), done: condition}]
@@ -30,10 +31,23 @@ Spec:
                  | {"call": event} | {"message": text, "seconds": s} | {"ping": [x, y]} | {"ai": bool, "slot": n}
                  | {"give": "Requisition"|"Power", "amount": n, "slot": 1} | {"end": "win"|"lose"} | {"camera": "home"}
                  | {"killAll": "structures"|"units", "slot": n} | {"wait": s} (what follows comes s seconds later)
+                 | {"cue": name} | {"possess": g, "slot": n} (the group's units go over to that player as they are)
+                 | {"turn": g, "into": [unit, ...], "slot": n, "group": g2, "attack": [x, y]} (the group is taken away and these
+                   stand where it stood: a squad that falls to Chaos)
+                 | {"bombard": [[x, y], ...], "every": s, "as": plasma|laser|doomsday|void|barrel, "shake": 0-1} (one blast per s seconds)
+                 | {"stratagem": id, "at": [x, y], "slot": n} | {"shake": power, "seconds": s} | {"fade": "out"|"in", "seconds": s}
+                 | {"area": [[x, y], ...]} (the playable area from now on) | {"fog": bool}
+                 | {"build": [[structure, x, y], ...], "slot": n, "group": g}
   dialogs        {id: {lines: [[speaker, text, seconds], ...] (speaker null = a pause), cutscene: bool, stay: bool,
                  shots: [{at: [x, y], to: [x, y], rot: [a, b], zoom: [a, b], tilt: [a, b], seconds: n}, ...],
                  calls: [[second, event], ...]}}
                  stay = the camera does not return to the player (last scene of a mission)
+  slotPacks      {"2": "dae"}: slots that play a faction pack of DoW4 Factions (their faction must be the pack's donor;
+                 units and buildings are named by the donor's ids and become the pack's)
+  cues           {name: {light: Dawn|Morning|Noon|Afternoon|Dusk|Night, sun: degrees, seconds: n}}, in story order. Played by the
+                 campaign plugin (plugin/Stage.cs) when an event says {"cue": name}; other plugins can listen for the name
+  light, sun     the mission's own time of day and sun angle (default: the canvas's)
+  replace        {SUID: structure}: other buildings for starting actions of the canvas
   testAt, testPlay   see --test
 """
 import argparse
@@ -50,6 +64,13 @@ ROOT = Path(__file__).resolve().parent.parent
 DUMP = ROOT.parent / "dow4-mods" / "dumps" / "build-27447005"
 BP = "KingArt.BattleLib.BattlePlan."
 LIB = ", KingArt.BattleLib.Public"
+LIGHTS = ("Dawn", "Morning", "Noon", "Afternoon", "Dusk", "Night")
+# name: (explosion, impact damage, blast damage, force, radius, armour penetration), numbers from the shipped missions
+BLASTS = {"plasma": ("aoe_prjctl_adm_knightcastellan_plasmadecimator", 120, 20, 20, 8, 10),
+          "laser": ("aoe_prjctl_spm_repulsorexec_heavylaserdestroyer", 280, 15, 17, 10, 10),
+          "doomsday": ("aoe_prjctl_nec_doomstalker_doomsdayblaster", 240, 15, 19, 7, 9),
+          "void": ("expl_nec_voiddragon_destruction", 0, 0, 60, 30, 8),
+          "barrel": ("destructible_explosion_01", 0, 0, 0, 0, 0)}
 
 
 sys.path.insert(0, str(ROOT.parent / "dow4-mods" / "tools"))
@@ -64,6 +85,12 @@ class SpecError(Exception):
 def known_units():
     return " ".join(sorted(set(re.findall(r'"unit_[a-z0-9_\\-]+"', "".join(
         p.read_text() for p in (DUMP / "battleplans").glob("*_c0*.json"))))))
+
+
+@functools.cache
+def known_structures():
+    return set(re.findall(r'"(bdg_[a-z0-9_]+)"', "".join(
+        p.read_text() for p in (DUMP / "battleplans").glob("*_c0*.json"))))
 
 
 def world(p):
@@ -162,7 +189,16 @@ class Mission:
     def sequence(self, todo):
         """Actions in order; after a {"wait": s} the rest goes into the steps of an action sequence (delays add up)."""
         now, steps = [], []
+        flat = []
         for d in todo:
+            if "bombard" in d:
+                for i, at in enumerate(d["bombard"]):
+                    flat += ([{"wait": d.get("every", 1)}] if i else []) + [{"blast": at, "as": d.get("as", "plasma")}]
+                    if d.get("shake"):
+                        flat.append({"shake": d["shake"], "seconds": 1})
+            else:
+                flat.append(d)
+        for d in flat:
             if "wait" in d:
                 steps.append({"Delay": int(d["wait"]), "Actions": []})
             else:
@@ -176,7 +212,10 @@ class Mission:
             raise SpecError(f"{what} at {x}, {y} is on blocked ground")
 
     def spawn(self, unit, x, y, slot, group):
-        self.room(x, y, unit)
+        if x is None:
+            x = y = 0  # the caller gives the place
+        else:
+            self.room(x, y, unit)
         if not re.search('"%s"' % re.escape(unit), known_units()):
             raise SpecError(f"no shipped mission spawns a unit '{unit}'")
         a = self.make("SpawnUnitScriptingActionConfig", ScriptGroupSUIDs=[], BattleSlotId=slot, PositionType=0,
@@ -186,6 +225,26 @@ class Mission:
                       Stance={"Enabled": False, "Value": 0}, Style={"Enabled": False, "Value": 0}, HealthPercent=100,
                       Invulnerable=False, DealNoDamage=False, BehaviourSUID=-1, UnlockForAI=False, VisualBattleSlot=-100,
                       UnitIdentifier=unit, Unaware=False, EnterCover=False, VeterancyLevel=0, ModelCount=-1)
+        if group:
+            g = self.group(group)
+            a["ScriptGroupSUIDs"] = [g["SUID"]]
+            g["Members"].append(a["SUID"])
+        return a
+
+    def cue_name(self, name):
+        self.look(self.s.get("cues", {}), name, "cue")
+        return f"cue_{self.key(name)}"
+
+    def structure(self, identifier, x, y, slot, group):
+        if identifier not in known_structures():
+            raise SpecError(f"no shipped mission has a building '{identifier}'")
+        self.room(x, y, identifier)
+        a = self.make("SpawnStructureScriptingActionConfig", ScriptGroupSUIDs=[], BattleSlotId=slot, PositionType=0,
+                      SpawnPosition=world((x, y)), Position={"X": float(x), "Y": float(y)}, PositionScriptGroupSUID=-1,
+                      PositionVariableSUID=-1, ScriptGroupPositionMethod=0, Direction=0.0, StructurePhaseToSpawnIn=6,
+                      SkipTransitionAnimation=True, StructureIdentifier=identifier, HasPreappliedUpgrade=False,
+                      PreapliedUpgradeIdentifiers=[], InstantUpgrade=False, HasPreappliedResearch=False, InstantResearch=False,
+                      PreappliedResearchIdentifier="", Invulnerable=False, EnabledForCampaignAI=True, VisualBattleSlotId=-100)
         if group:
             g = self.group(group)
             a["ScriptGroupSUIDs"] = [g["SUID"]]
@@ -211,6 +270,45 @@ class Mission:
             return out
         if "order" in d:
             return [self.order(d["order"], d["attack"])]
+        if "cue" in d:
+            return self.actions({"set": self.cue_name(d["cue"])})
+        if "possess" in d:
+            return [self.make("SwitchEntityBattleSlotScriptingActionConfig", Source=0, ScriptGroupSUID=self.group(d["possess"])["SUID"],
+                              NewBattleSlotId=d["slot"], ShowIngameNotification=True, ShouldRemoveBehaviour=True, UnlockForAI=False)]
+        if "turn" in d:
+            old, out = self.group(d["turn"])["SUID"], []
+            for u in d["into"]:
+                a = self.spawn(u, None, None, d["slot"], d.get("group"))
+                a["SpawnPosition"] = {"$type": BP + "ScriptGroupScriptingPosition" + LIB, "ScriptGroupSUID": old, "Method": 0}
+                out.append(a)
+            out.append(self.make("RemoveEntitiesScriptingActionConfig", Source=0, ScriptGroupSUIDs=[old], RemovalType=1))
+            if "attack" in d:
+                out.append(self.order(d["group"], d["attack"]))
+            return out
+        if "blast" in d:
+            kind, impact, blast, force, radius, ap = self.look(BLASTS, d["as"], "blast")
+            value = lambda v: {"Overridden": False, "Value": float(v)}
+            return [self.make("SpawnExplosionScriptingActionConfig", ConfigIdentifier=kind, OriginType=0, Origin={"X": 0.0, "Y": 0.0},
+                              Position=world(d["blast"]), OriginScriptGroupSUID=-1, OriginVariableSUID=-1, ScriptGroupOriginMethod=0,
+                              ImpactDamageValue=value(impact), BlastDamageValue=value(blast), ForceValue=value(force),
+                              ImpactRadiusValue=value(radius), ArmorPenetrationValue=value(ap),
+                              InvulnerabilitySavePenetrationValue=value(0))]
+        if "stratagem" in d:
+            return [self.make("ExecuteStratagemScriptingActionConfig", BattleSlot=d["slot"], StratagemIdentifier=d["stratagem"],
+                              ForceExecute=True, WithoutDelay=False, Position=world(d["at"]),
+                              TargetData={"Source": 0, "TargetSUID": 0, "Position": world(d["at"])["Position"], "PositionMethod": 0})]
+        if "shake" in d:
+            return [self.make("CameraShakeScriptingActionConfig", Duration=float(d.get("seconds", 2)), Intensity=float(d["shake"]))]
+        if "fade" in d:
+            return [self.make("FadeCameraScriptingActionConfig", StateTime=float(d.get("seconds", 1.5)),
+                              FadeOut={"out": True, "in": False}[d["fade"]])]
+        if "area" in d:
+            return [self.make("ModifyPlayableAreaScriptingActionConfig",
+                              ModifiedPlayableArea=[{"X": float(x), "Y": float(y)} for x, y in d["area"]])]
+        if "fog" in d:
+            return [self.make("ToggleFogOfWarScriptingActionConfig", ToggleValue=bool(d["fog"]))]
+        if "build" in d:
+            return [self.structure(s, x, y, d["slot"], d.get("group")) for s, x, y in d["build"]]
         if "set" in d:
             return [self.make("SetOrAdjustGlobalVariableScriptingActionConfig", VariableSUID=self.flag(d["set"]), VariableName="",
                               AdjustmentType=2, SetType=0, LocalVariableType=0, TargetVariableSUID=-1,
@@ -354,8 +452,33 @@ class Mission:
             part["Identifier"] = new
         keep = s.get("keepUnits", {"1": True, "2": True})
         gone = set(s.get("removeActions", []))
-        d["InstantActions"] = [a for a in d["InstantActions"] if a["SUID"] not in gone and not (
+        empty = set(s.get("clearSlots", []))
+        d["InstantActions"] = [a for a in d["InstantActions"] if a["SUID"] not in gone and a.get("BattleSlotId") not in empty and not (
             "SpawnUnitScripting" in a["$type"] and not keep.get(str(a["BattleSlotId"]), True))]
+        swaps = {int(k): v for k, v in s.get("replace", {}).items()}
+        if not set(swaps) <= {a["SUID"] for a in d["InstantActions"]}:
+            raise SpecError("replace: not a starting action of the canvas (or removed)")
+        for a in d["InstantActions"]:
+            if a["SUID"] in swaps:
+                if swaps[a["SUID"]] not in known_structures() or "StructureIdentifier" not in a:
+                    raise SpecError(f"replace: {a['SUID']} cannot become '{swaps[a['SUID']]}'")
+                a["StructureIdentifier"] = swaps[a["SUID"]]
+        for slot, pack in s.get("slotPacks", {}).items():
+            own = next(b for b in self.scenario["BattleSlotsConfig"]["BattleSlotConfigs"]["items"] if b["BattleSlotId"] == int(slot))
+            word = {1: "spm", 2: "ork", 3: "nec", 4: "adm"}[own["ChosenFaction"]]
+            odd = sorted({i for a in d["InstantActions"] if a.get("BattleSlotId") == int(slot)
+                          for i in [a.get("UnitIdentifier") or a.get("StructureIdentifier") or ""]
+                          if re.match(r"(unit|bdg)_(spm|ork|nec|adm)_", i) and f"_{word}_" not in i})
+            if odd:
+                raise SpecError(f"slot {slot} plays '{pack}' on {word} rules, but the canvas gives it {', '.join(odd)}: "
+                                "use replace or removeActions")
+        if "light" in s:
+            self.field["SceneLightingAsInt"] = LIGHTS.index(s["light"])
+        if "sun" in s:
+            self.scenario["LightRotation"] = float(s["sun"])
+        for name, cue in s.get("cues", {}).items():
+            if cue.get("light", "Night") not in LIGHTS:
+                raise SpecError(f"cue '{name}': light is one of {', '.join(LIGHTS)}")
         for a in d["InstantActions"]:
             a["ScriptGroupSUIDs"] = [self.group(n)["SUID"] for n, m in self.canvas_groups.items() if a["SUID"] in m]
             if "BehaviourSUID" in a and a["BehaviourSUID"] not in {b["SUID"] for b in d["Behaviours"]}:
@@ -378,6 +501,8 @@ class Mission:
         for o in s["objectives"]:
             for end in ("_Title", "_title"):
                 self.texts[self.key("objective", o["id"]) + end] = o["text"]
+        for team in self.scenario["TeamConfigs"][2:]:
+            team["Outcomes"] = []  # a third side's goals point at scripting that is gone
         self.scenario["TeamConfigs"][0]["Outcomes"] = mine
         self.scenario["TeamConfigs"][1]["Outcomes"] = [self.outcome(self.id(), self.key("lost"),
                                                                    self.condition({"flag": "defeat"}), visible=False)]
@@ -414,6 +539,9 @@ class Mission:
         dump(out / "battleplan.json", self.plan)
         dump(out / "meta.json", {"title": self.s["title"], "description": self.s["description"], "source": self.s["canvas"],
                                  "texts": self.texts})
+        if self.s.get("slotPacks") or self.s.get("cues"):
+            dump(out / "stage.json", {"packs": self.s.get("slotPacks", {}),
+                                      "cues": {self.cue_name(n): c for n, c in self.s.get("cues", {}).items()}})
         for n, o in self.dialogs.items():
             dump(home / "Dialog" / f"{n}.json", o)
         for n, o in self.timelines.items():

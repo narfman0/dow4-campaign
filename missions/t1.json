@@ -1,0 +1,326 @@
+{
+ "id": "DesertWasteland_DesertIndustries_LastDawn_t1",
+ "canvas": "DesertWasteland_DesertIndustries_c04m12_WaaaghNoMore",
+ "title": "Last Dawn: stage test",
+ "description": "Engine test: Chaos slots, moving sun, a squad that falls, bombardment.",
+ "slotPacks": {
+  "2": "dae",
+  "4": "csm"
+ },
+ "clearSlots": [
+  3
+ ],
+ "keepUnits": {
+  "1": true,
+  "2": false,
+  "4": false
+ },
+ "removeActions": [
+  95,
+  96,
+  97,
+  107,
+  108,
+  109,
+  110,
+  111
+ ],
+ "replace": {
+  "101": "bdg_spm_listeningpost_s1",
+  "102": "bdg_spm_listeningpost_s3",
+  "104": "bdg_spm_listeningpost_s3",
+  "106": "bdg_spm_hq_s1",
+  "112": "bdg_spm_turretlarge_base_s1",
+  "113": "bdg_spm_production2_s1",
+  "115": "bdg_spm_production1_s1",
+  "365": "bdg_spm_production3_s1"
+ },
+ "resources": {
+  "Requisition": 600.0,
+  "Power": 100.0
+ },
+ "light": "Afternoon",
+ "sun": 322,
+ "cues": {
+  "omen": {
+   "sun": 240,
+   "seconds": 20
+  },
+  "night": {
+   "light": "Night"
+  },
+  "fire": {
+   "light": "Dawn",
+   "sun": 120,
+   "seconds": 8
+  }
+ },
+ "objectives": [
+  {
+   "id": "hold",
+   "text": "Stage test: watch",
+   "start": true,
+   "win": true,
+   "done": {
+    "flag": "over"
+   }
+  }
+ ],
+ "events": [
+  {
+   "id": "setup",
+   "when": {
+    "at": 2
+   },
+   "do": [
+    {
+     "fog": false
+    },
+    {
+     "spawn": [
+      [
+       "unit_spm_intercessor_boltrifle_default",
+       -490,
+       392
+      ],
+      [
+       "unit_spm_asintercessor_chainswd_default",
+       -480,
+       398
+      ]
+     ],
+     "slot": 1,
+     "group": "brothers"
+    },
+    {
+     "spawn": [
+      [
+       "unit_spm_bladeguard_default",
+       -496,
+       372
+      ]
+     ],
+     "slot": 1,
+     "group": "guard"
+    }
+   ]
+  },
+  {
+   "id": "omen",
+   "when": {
+    "at": 10
+   },
+   "do": [
+    {
+     "message": "1: the sun moves"
+    },
+    {
+     "cue": "omen"
+    }
+   ]
+  },
+  {
+   "id": "night",
+   "when": {
+    "at": 34
+   },
+   "do": [
+    {
+     "message": "2: night, Daemons"
+    },
+    {
+     "fade": "out",
+     "seconds": 1
+    },
+    {
+     "wait": 2
+    },
+    {
+     "cue": "night"
+    },
+    {
+     "wait": 1
+    },
+    {
+     "fade": "in",
+     "seconds": 1
+    },
+    {
+     "spawn": [
+      [
+       "unit_ork_choppaboy_choppa_default",
+       -484,
+       340
+      ],
+      [
+       "unit_ork_shootaboy_shoota_default",
+       -494,
+       344
+      ],
+      [
+       "unit_ork_deffdread_bigshoota_default",
+       -480,
+       326
+      ]
+     ],
+     "slot": 2,
+     "group": "daemons",
+     "attack": [
+      -480,
+      372
+     ]
+    }
+   ]
+  },
+  {
+   "id": "fall",
+   "when": {
+    "at": 52
+   },
+   "do": [
+    {
+     "message": "3: brothers fall to Chaos, the guard changes sides"
+    },
+    {
+     "turn": "brothers",
+     "into": [
+      "unit_spm_intercessor_boltrifle_default",
+      "unit_spm_chaplainuniq_default"
+     ],
+     "slot": 4,
+     "group": "traitors"
+    },
+    {
+     "possess": "guard",
+     "slot": 4
+    }
+   ]
+  },
+  {
+   "id": "fire",
+   "when": {
+    "at": 72
+   },
+   "do": [
+    {
+     "message": "4: Exterminatus"
+    },
+    {
+     "cue": "fire"
+    },
+    {
+     "stratagem": "strat_spm_attack_orbitalbeam",
+     "at": [
+      -484,
+      340
+     ],
+     "slot": 1
+    },
+    {
+     "bombard": [
+      [
+       -500,
+       400
+      ],
+      [
+       -480,
+       340
+      ],
+      [
+       -460,
+       390
+      ],
+      [
+       -490,
+       360
+      ],
+      [
+       -470,
+       410
+      ],
+      [
+       -480,
+       372
+      ],
+      [
+       -500,
+       350
+      ],
+      [
+       -450,
+       380
+      ]
+     ],
+     "every": 1,
+     "as": "plasma",
+     "shake": 0.6
+    },
+    {
+     "wait": 1
+    },
+    {
+     "bombard": [
+      [
+       -480,
+       360
+      ],
+      [
+       -490,
+       390
+      ],
+      [
+       -465,
+       385
+      ]
+     ],
+     "every": 2,
+     "as": "void",
+     "shake": 1.0
+    }
+   ]
+  },
+  {
+   "id": "small",
+   "when": {
+    "at": 92
+   },
+   "do": [
+    {
+     "message": "5: the map closes"
+    },
+    {
+     "area": [
+      [
+       -552,
+       505
+      ],
+      [
+       -552,
+       300
+      ],
+      [
+       -360,
+       300
+      ],
+      [
+       -360,
+       505
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "over",
+   "when": {
+    "at": 104
+   },
+   "do": [
+    {
+     "set": "over"
+    }
+   ]
+  }
+ ],
+ "dialogs": {}
+}
