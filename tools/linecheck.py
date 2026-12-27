@@ -2,17 +2,14 @@
 """Was every line spoken as written?  tools/linecheck.py [share of wrong words that counts as bad, default .25] [--drop]
 Two recognisers listen; the better one counts. Results are remembered in build/linecheck.json. --drop deletes the bad takes, so that
 "SEED=8 tools/voice.py lines" speaks them again.   (~/.cache/clap-venv/bin/python)"""
-import difflib, glob, json, re, sys
+import glob, json, sys
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 import soundfile as sf
 R = Path(__file__).resolve().parent.parent; sys.path[:0] = [str(R / "tools"), str(R / "story")]
 from casting import spoken  # noqa: E402
 from voice_files import line_file  # noqa: E402
-from voicecheck import hear  # noqa: E402
-NUM = {"1": "one", "2": "two", "3": "three", "4": "four", "6": "six", "9": "nine", "11": "eleven", "19": "nineteen", "39": "thirty nine", "100": "a hundred", "101": "a hundred and one", "104": "a hundred and four", "200": "two hundred", "600": "six hundred", "900": "nine hundred"}
-words = lambda s: " ".join(NUM.get(w, w) for w in re.findall(r"[a-z0-9]+", s.lower().replace("'", "").replace("-", " ").replace(",", "") if not re.search(r"\d,\d", s) else re.sub(r"[^a-z0-9 ]", "", s.lower().replace("-", " ")))).split()
-def wrong(a, b): m = difflib.SequenceMatcher(None, a, b, False); return 1 - sum(x.size for x in m.get_matching_blocks()) * 2 / max(1, len(a) + len(b))
+from voicecheck import hear, words, wrong  # noqa: E402
 mem = R / "build/linecheck.json"; seen = json.loads(mem.read_text()) if mem.exists() else {}; todo = {}
 for f in sorted(glob.glob(str(R / "missions/ld_m?.json"))):
     for name, d in json.loads(Path(f).read_text())["dialogs"].items():

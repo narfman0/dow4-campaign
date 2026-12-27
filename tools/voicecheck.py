@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 """What a voice clip is like, for somebody who cannot hear it:  tools/voicecheck.py voices/*.wav
 pitch (median, spread), pace, how even the level is, and what two speech recognisers understand."""
+import difflib
 import json
+import re
 import subprocess
 import sys
 
@@ -30,6 +32,11 @@ def hear(f, model="Systran/faster-whisper-small"):
         return json.loads(r)["text"].strip()
     except Exception:
         return "?? " + r[:80]
+
+
+NUM = {"1": "one", "2": "two", "3": "three", "4": "four", "6": "six", "9": "nine", "11": "eleven", "19": "nineteen", "39": "thirty nine", "100": "a hundred", "101": "a hundred and one", "104": "a hundred and four", "200": "two hundred", "600": "six hundred", "900": "nine hundred"}
+words = lambda s: " ".join(NUM.get(w, w) for w in re.findall(r"[a-z0-9]+", s.lower().replace("'", "").replace("-", " ").replace(",", "") if not re.search(r"\d,\d", s) else re.sub(r"[^a-z0-9 ]", "", s.lower().replace("-", " ")))).split()
+def wrong(a, b): m = difflib.SequenceMatcher(None, a, b, False); return 1 - sum(x.size for x in m.get_matching_blocks()) * 2 / max(1, len(a) + len(b))
 
 
 if __name__ == "__main__":

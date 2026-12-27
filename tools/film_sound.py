@@ -210,7 +210,7 @@ def stretch(x, tempo=1.0, semi=0.0):
     return np.frombuffer(p.stdout, "<f4").reshape(-1, 2).astype(float)
 
 
-def voices(m, lines, scene, where):
+def voices(m, lines, scene, where, hits=()):
     """every line at its second; a line that is too long for its place is spoken a little faster"""
     t, starts = 0, []
     for sp, text, n in lines:
@@ -232,6 +232,9 @@ def voices(m, lines, scene, where):
             k = min(1.2, d / space)
             x = stretch(x, tempo=k)
             m.notes.append(f"line at {at}: {d:.1f} s in {space:.1f} s, sped up {k:.2f}" + ("" if d / k <= space + .25 else "  STILL TOO LONG"))
+        if who == "bells":  # a whisper is lost in a blow: it comes when the blow has passed
+            blow = max((h[0] for h in hits if -.5 < h[0] - at < 1.5), default=None)
+            at = at if blow is None else min(blow + 1.5, at + max(0, n - d))
         pan = {"vael": -.08, "ossian": .1, "marek": .12, "tal": .1}.get(who, 0)
         m.put("voice", x, at + .15 - lead, -2 if who == "bells" else 0, pan, wet={"bells": .8, "vox": .03}.get(who), where=where(at))
 
@@ -344,7 +347,7 @@ def effects(m, f, where):
             m.put("fx", fade(filt(rng.standard_normal((int(.35 * SR), 2)), 250, 1800) * .2, .05, .28), at, -14, rng.uniform(-.4, .4), where=s)
             last = at
     for at, on, s in sorted(lamps):
-        m.put("fx", snd("sfx_step_knightcastellan_single_%02d" % (int(at * 3) % 9 + 1), 3), at, -16 if on else -14, rng.uniform(-.6, .6), where=s, peak=True)
+        m.put("fx", snd("sfx_step_knightcastellan_single_%02d" % (int(at * 3) % 9 + 1), 3), at, -26 if on else -16, rng.uniform(-.6, .6), where=s, peak=True)
         if on:
             m.put("fx", fade(level(loop(snd("sfx_engine_servoskull_single_loop_01", -12), 5), -40), .05, 3), at, 0, where=s)
     # the fleet's lances: light first, the blow with the shake of the camera
@@ -481,7 +484,7 @@ def mix_film(spec, short, d, stems=None):
             m.put("bed", fade(level(loop(snd(name, semi), z - a + 1, skip), lev), 1.2 if i == 0 else .25, .8), a, 0, wet=0, where=w)
     effects(m, f, where)
     score(m, SCORE.get(short, []), f)
-    voices(m, d["lines"], short, where)
+    voices(m, d["lines"], short, where, f.get("hits", []))
     if stems:
         for k, v in m.bus.items():
             sf.write(stems / f"{short}_{k}.wav", np.clip(v[:m.N], -1, 1), SR)

@@ -6,3 +6,6 @@ obj/
 bin/
 # film workshop copies
 missions/ld_workshop*.json
+
+# spoken lines: 1 h of computing, made by tools/voice.py lines from the clips in voices/
+voices/lines/
